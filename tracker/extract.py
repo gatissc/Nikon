@@ -96,6 +96,19 @@ def og_title(body):
     return Offer(m[1], to_price(m[2]))
 
 
+def fotofoto(body):
+    """fotofoto.lt: cena ir vienīgajā <span class="kaina">, nosaukums ir og:title."""
+    soup = BeautifulSoup(body, "html.parser")
+    prices = soup.select("span.kaina")
+    if len(prices) != 1:
+        raise ExtractError(f"gaidīta viena cena, atrastas {len(prices)}")
+    og = soup.find("meta", property="og:title")
+    title = (og.get("content") if og else "") or (soup.title.get_text() if soup.title else "")
+    # "+ EU garantija 24 mėn." nosaukumā nav komplekts
+    title = re.sub(r"\s*\+\s*EU (garantija|warranty).*", "", title, flags=re.I)
+    return Offer(title, to_price(prices[0].get_text()))
+
+
 def aio_md(body):
     title = re.search(r"^#\s+(.+)$", body, re.M)
     price = re.search(r"^\W*Price:\W*([\d\s.,]+)\s*EUR", body, re.M)
@@ -126,12 +139,12 @@ def woo_api(body):
     return Offer(items[0]["name"], price, regular if regular and regular > price else None)
 
 
-STRATEGIES = {f.__name__: f for f in (jsonld, meta, og_title, aio_md, woo_api)}
+STRATEGIES = {f.__name__: f for f in (jsonld, meta, og_title, aio_md, woo_api, fotofoto)}
 
 # Komplekti, piederumi un lietotas preces nav tā pati prece.
 _NOT_BODY = re.compile(r"\+|\bkit\b|\bwith\b|\bftz|\bar objekt|\d{2,3}\s*(-\s*\d{2,3}\s*)?mm\b", re.I)
 _NOT_LENS = re.compile(r"\+|\bkit\b|\bwith\b|\bbody\b|\bkorpuss\b|\bfilt", re.I)
-_USED = re.compile(r"\bused\b|\blietot|\bkasutatud\b|\brefurbished\b|\bopen.?box\b", re.I)
+_USED = re.compile(r"\bused\b|\bkundenretoure\b|\beinzelst|\bgebraucht|\bnaudot|\blietot|\bkasutatud\b|\brefurbished\b|\bopen.?box\b", re.I)
 
 
 def verify(offer, product):

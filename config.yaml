@@ -6,6 +6,8 @@
 #   og_title  - cena lapas og:title virsrakstā ("Z6 III Body - 1991.39 €")
 #   aio_md    - aio.lv teksta datu lapa (.md)
 #   woo_api   - WooCommerce publiskais veikala API
+#   fotofoto  - fotofoto.lt lapas uzbūve
+# enabled: false - veikals netiek apmeklēts un lapā nav redzams
 
 settings:
   delay_seconds: 3          # pauze starp pieprasījumiem vienam veikalam
@@ -14,10 +16,13 @@ settings:
 shops:
   mpphoto:    {name: mpPhoto,        strategy: woo_api}
   masterfoto: {name: Master Foto,    strategy: meta}
-  "220":      {name: 220.lv,         strategy: jsonld}
-  rdveikals:  {name: RD Electronics, strategy: og_title}
-  photopoint: {name: Photopoint,     strategy: meta}
-  aio:        {name: AiO.lv,         strategy: aio_md}
+  fotofoto:   {name: FotoFoto.lt,    strategy: fotofoto}
+  erhardt:    {name: Foto Erhardt,   strategy: jsonld}
+  # Šie veikali 2026-12-26 GitHub serveru pieprasījumus noraidīja ar HTTP 403.
+  "220":      {name: 220.lv,         strategy: jsonld,   enabled: false}
+  rdveikals:  {name: RD Electronics, strategy: og_title, enabled: false}
+  photopoint: {name: Photopoint,     strategy: meta,     enabled: false}
+  aio:        {name: AiO.lv,         strategy: aio_md,   enabled: false}
 
 # match:   nosaukumā (bez atstarpēm, mazajiem burtiem) jāatrod šī izteiksme
 # range:   ticama cena EUR; ārpus tās rezultāts netiek ierakstīts
@@ -30,6 +35,8 @@ products:
     urls:
       mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z50-ii-body
       masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/42896-nikon-z50-ii-mirrorless-camera-body-209mp-4k-video-1784.html
+      fotofoto: https://www.fotofoto.lt/en/cameras/mirrorless-cameras/nikon-z50-ii-body32283
+      erhardt: https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-z50ii-gehaeuse.html
       "220": https://220.lv/lv/mobilie-telefoni-un-plansetdatori/foto-un-video-kameras/digitalas-fotokameras/digitala-fotokamera-nikon-z50-ii-z-50-ii-z50?id=68274623
       photopoint: https://www.photopoint.ee/en/cameras/5603093-nikon-z50-ii-body
       aio: https://aio.lv/en/product--nikon-voa150ae--11395212.md
@@ -42,6 +49,8 @@ products:
     urls:
       mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z5-ii-body
       masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/59513-nikon-z5ii-body.html
+      fotofoto: https://www.fotofoto.lt/en/cameras/mirrorless-cameras/nikon-z5-ii-body32774
+      erhardt: https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-z5ii-gehaeuse.html
       rdveikals: https://www.rdveikals.lv/products/lv/520/762386/sort/5/filter/0_0_0_0/Z5-II-Black-hibr%C4%ABdkamera.html
       photopoint: https://www.photopoint.ee/en/cameras/6072603-nikon-z5-ii-body
       aio: https://aio.lv/en/product--nikon-voa170ae--11433507.md
@@ -54,6 +63,8 @@ products:
     urls:
       mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z6-iii-body
       masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/5711-nikon-z6-iii-body-mirrorless-camera-245mp-6k-video-1890.html
+      fotofoto: https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z6-iii-body
+      erhardt: https://www.foto-erhardt.de/kameras/vollformat-kameras/nikon-z6-iii-gehaeuse.html
       rdveikals: https://www.rdveikals.lv/products/lv/520/654713/sort/5/filter/0_0_0_0/Z6-III-Body-hibr%C4%ABdkamera.html
       photopoint: https://www.photopoint.ee/en/cameras/4906673-nikon-z6-iii-body
       aio: https://aio.lv/en/product--nikon-voa130ae--11395211.md
@@ -66,6 +77,8 @@ products:
     urls:
       mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z-f-body
       masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/59393-nikon-zf-body-black-fullframe-retro-z-f-mirrorless-camera.html
+      fotofoto: https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z-f-body
+      erhardt: https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-z-f-gehaeuse.html
       "220": https://220.lv/lv/mobilie-telefoni-un-plansetdatori/foto-un-video-kameras/digitalas-fotokameras/digitala-fotokamera-nikon-zf?id=27637856
       photopoint: https://www.photopoint.ee/en/cameras/4167684-nikon-z-f-zf-body-black
 
@@ -77,6 +90,8 @@ products:
     urls:
       mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z8-body
       masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/52603-nikon-z8-body-457-mpix-full-frame-mirrorless-camera.html
+      fotofoto: https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z8-body
+      erhardt: https://www.foto-erhardt.de/kameras/vollformat-kameras/nikon-z8-gehaeuse.html
       "220": https://220.lv/lv/mobilie-telefoni-un-plansetdatori/foto-un-video-kameras/digitalas-fotokameras/digitala-fotokamera-nikon-z8-korpuss?id=34105487
       photopoint: https://www.photopoint.ee/en/cameras/3915230-nikon-z8-body-black
 
@@ -88,6 +103,7 @@ products:
     urls:
       mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z9-body
       masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/54714-nikon-z9-mirrorless-camera-body-457mp-8k-video-20fps.html
+      fotofoto: https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z9-body
       "220": https://220.lv/lv/mobilie-telefoni-un-plansetdatori/foto-un-video-kameras/digitalas-fotokameras/digitala-fotokamera-nikon-z-9-body-black?id=14094777
 
   - id: zr
@@ -107,6 +123,8 @@ products:
     urls:
       mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-24-120mm-f-4-s
       masterfoto: https://www.masterfoto.lv/lv/mirrorless-objektivi/52091-nikon-nikkor-z-24120mm-f4-s-wide-telephoto-zoom-lens.html
+      fotofoto: https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/nikon-objektyvas-nikkor-z-24-120mm-f-4-s
+      erhardt: https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-24-120mm-f4-s.html
       "220": https://220.lv/lv/mobilie-telefoni-plansetdatori-foto/foto-un-video-kameras/objektivi/objektivs-nikon-nikkor-z-24-120mm-f4-s?id=14082780
       photopoint: https://www.photopoint.ee/en/lenses/2351993-nikon-nikkor-z-24-120mm-f-40-s-lens
 
@@ -118,4 +136,6 @@ products:
     urls:
       mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-180-600mm-f-5-6-6-3-vr
       masterfoto: https://www.masterfoto.lv/en/mirrorless-lenses/54876-nikkor-z-180-600mm-f56-63-vr.html
+      fotofoto: https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/nikon-objektyvas-nikkor-z-180-600mm-f-5-6-6-3-vr
+      erhardt: https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-180-600mm-f5-6-6-3-vr.html
       photopoint: https://www.photopoint.ee/en/lenses/3853646-nikon-nikkor-z-180-600mm-f-56-63-vr-lens

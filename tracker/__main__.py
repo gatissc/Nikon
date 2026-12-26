@@ -33,6 +33,15 @@ def save_history(path, rows):
         w.writerows(rows)
 
 
+def load_config(path):
+    """Izslēgtos veikalus (enabled: false) izņem gan no savākšanas, gan no lapas."""
+    config = yaml.safe_load(path.read_text(encoding="utf-8"))
+    config["shops"] = {k: v for k, v in config["shops"].items() if v.get("enabled", True)}
+    for p in config["products"]:
+        p["urls"] = {s: u for s, u in p["urls"].items() if s in config["shops"]}
+    return config
+
+
 def collect(config, fetcher, today):
     """Atgriež (jaunās rindas, kļūdas). Viena veikala kļūme neaptur pārējos."""
     rows, errors = [], []
@@ -113,7 +122,8 @@ def build_site(path, config, history, status):
                      for p in config["products"]],
         "history": [[r["date"], r["product"], r["shop"], float(r["price"]),
                      float(r["regular_price"]) if r["regular_price"] else None]
-                    for r in sorted(history, key=lambda r: r["date"])],
+                    for r in sorted(history, key=lambda r: r["date"])
+                    if r["shop"] in config["shops"]],
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -123,7 +133,7 @@ def main(argv=None, root=ROOT, fetcher=None):
     args = argparse.ArgumentParser()
     args.add_argument("--build", action="store_true", help="nesavākt cenas, tikai pārbūvēt lapu")
     args = args.parse_args(argv)
-    config = yaml.safe_load((root / "config.yaml").read_text(encoding="utf-8"))
+    config = load_config(root / "config.yaml")
     csv_path, status_path = root / "data/prices.csv", root / "data/status.json"
     history = load_history(csv_path)
     status = (json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists()

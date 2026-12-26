@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from tracker import extract
-from tracker.__main__ import ROOT, find_alerts, main, merge, shop_link
+from tracker.__main__ import ROOT, find_alerts, load_config, main, merge, shop_link
 from tracker.extract import ExtractError, Offer, to_price, verify
 from tracker.fetch import Fetcher, FetchError
 
@@ -56,6 +56,14 @@ def test_woo():
         extract.woo_api("[]")
 
 
+def test_fotofoto():
+    page = '<title>x</title><meta property="og:title" content="Nikon Z6 III Body + EU garantija 24 mėn."><span class="kaina">1 798.00 €</span>'
+    o = extract.fotofoto(page)
+    assert (o.title, o.price) == ("Nikon Z6 III Body", D("1798.00"))
+    with pytest.raises(ExtractError):
+        extract.fotofoto(page + '<span class="kaina">9.00 €</span>')
+
+
 @pytest.mark.parametrize("pid,title", [
     ("z6iii", "Z6 III Body"), ("z6iii", "Nikon Z6 III Body Mirrorless Camera 24.5MP 6K Video 1890"),
     ("z5ii", "MILC Body Nikon Z5 II 24.5 MP"), ("z5ii", "Z5 II Black"),
@@ -73,7 +81,7 @@ def test_accepts_right_product(pid, title):
     ("z6iii", "Nikon Z6 II Body"), ("z5ii", "Nikon Z50 II body"), ("zf", "Nikon Z fc Body"),
     ("z6iii", "Nikon Z6 III + FTZ II"), ("z6iii", "Nikon Z6 III Kit 24-200mm"),
     ("z8", "Nikon Z8 Mirrorless Camera Body with NIKKOR Z 24-120mm f/4 S Lens"),
-    ("z8", "Nikon Z8 body (used)"), ("z24-120f4", "Nikon Z8 Body + Z 24-120mm")])
+    ("z8", "Nikon Z8 body (used)"), ("z8", "Nikon Z8 Gehäuse Einzelstück"), ("z24-120f4", "Nikon Z8 Body + Z 24-120mm")])
 def test_rejects_wrong_product(pid, title):
     with pytest.raises(ExtractError, match="cita prece"):
         verify(Offer(title, D(sum(P[pid]["range"]) // 2)), P[pid])
@@ -131,8 +139,12 @@ def test_robots_and_delay():
 
 
 def test_blocked_shop():
-    with pytest.raises(FetchError, match="noraidīja"):
-        Fetcher(0, Web(Resp(404), Resp(403)), lambda s: None).get("https://x.lv/a")
+    web = Web(Resp(404), Resp(403))
+    f = Fetcher(0, web, lambda s: None)
+    for _ in range(3):
+        with pytest.raises(FetchError, match="noraidīja"):
+            f.get("https://x.lv/a")
+    assert len(web.seen) == 2      # robots.txt un viena lapa; pēc atteikuma vairs neprasa
 
 
 def test_links_and_config():
@@ -154,4 +166,4 @@ def test_failed_run_keeps_history(tmp_path):
     assert main([], tmp_path, Down()) == 1
     assert sorted((tmp_path / "data/prices.csv").read_text().splitlines()) == sorted(before)
     site = json.loads((tmp_path / "docs/data/data.json").read_text())
-    assert len(site["errors"]) == sum(len(p["urls"]) for p in CONFIG["products"])
+    assert len(site["errors"]) == sum(len(p["urls"]) for p in load_config(ROOT / "config.yaml")["products"])

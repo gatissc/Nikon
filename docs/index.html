@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikon cenu trekeris</title>
+<meta name="description" content="Nikon kameru un objektīvu cenas interneta veikalos un to izmaiņas laikā.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181a);--ink:light-dark(#17181a,#f0f0ee);--mute:light-dark(#5e6166,#a4a7ac);--line:light-dark(#dfe1e4,#34373b);
+--barrel:light-dark(#17181a,#050506);--engrave:#f0f0ee;--dim:#a4a7ac;--yellow:#ffd400;--good:light-dark(#006c10,#53c556);--bad:light-dark(#b3261e,#ff8a80);
+--s0:light-dark(#257de0,#338ced);--s1:light-dark(#f47230,#e76624);--s2:light-dark(#00b894,#00a888);--s3:light-dark(#f2a600,#d28e05);--s4:light-dark(#ee7fac,#e24d8b);--s5:light-dark(#008a17,#0aac23)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",system-ui,sans-serif}
+h1,h2,.big{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{background:var(--barrel);color:var(--engrave);padding-block:22px 34px}
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.top h1{font-size:22px;font-weight:600}
+label{display:grid;gap:4px;font-size:14px;color:var(--dim)}
+select{font:600 17px Barlow,sans-serif;color:var(--engrave);background:#2a2c30;border:1px solid #55585e;border-radius:4px;min-height:44px;padding:0 12px;max-width:100%}
+.lead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;margin-top:34px}
+.big{font-size:clamp(52px,9vw,92px);font-weight:700;color:var(--yellow);font-variant-numeric:lining-nums;white-space:nowrap}
+.lead p{margin:0 0 8px;font-size:18px;max-width:36ch}
+#ring{display:block;width:100%;margin-top:22px;overflow:visible}
+#ring text{fill:var(--engrave);font:500 14px Barlow,sans-serif}#ring .t{fill:var(--dim);font-size:13px}
+main{padding-block:36px 56px}
+section+section{margin-top:44px}
+.row{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-bottom:14px}
+h2{font-size:28px;font-weight:700}
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{font:500 15px Barlow,sans-serif;background:none;color:var(--ink);border:0;min-height:44px;padding:0 14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid #338ced;outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:8px;font-size:15px}
+.key{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle;background:var(--c)}
+.plot{position:relative}
+#chart{display:block;width:100%;height:340px;touch-action:pan-y}
+#chart text{fill:var(--mute);font:13px Barlow,sans-serif;font-variant-numeric:tabular-nums}
+#tip{position:absolute;top:8px;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;font-size:14px;box-shadow:0 4px 14px #0003;white-space:nowrap}
+#tip b{font-variant-numeric:tabular-nums;margin-right:8px}#tip span{color:var(--mute)}
+.note{color:var(--mute);margin:10px 0 0;max-width:75ch;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:500;font-size:14px;color:var(--mute)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td a{color:inherit;text-underline-offset:3px}
+td s{color:var(--mute);margin-right:8px}
+td button{font:inherit;color:inherit;background:none;border:0;padding:6px 0;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.good{color:var(--good)}.bad{color:var(--bad)}.old{color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding-block:20px 40px}
+details{margin-top:10px}summary{cursor:pointer;min-height:32px}li{margin:4px 0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:600px){td:first-child{white-space:normal;min-width:104px}#chart{height:270px}th,td{padding-inline:8px}.seg{width:100%}.seg button{flex:1;padding:0 6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>Nikon cenu trekeris</h1><label for="product">Prece<select id="product"></select></label></div>
+  <div class="lead"><div class="big" id="best">…</div><p id="where">Ielādē cenas</p></div>
+  <svg id="ring" height="150" role="img" aria-label="Veikalu cenas uz vienas skalas; precīzie skaitļi ir tabulā zemāk"></svg>
+</div></header>
+<main class="wrap">
+  <section>
+    <div class="row"><h2>Cenu izmaiņas</h2><div class="seg" id="range" role="group" aria-label="Laika posms"></div></div>
+    <div class="legend" id="legend"></div>
+    <div class="plot"><svg id="chart" tabindex="0" role="img" aria-label="Cenu līknes pa veikaliem; ar bultiņām var pārvietoties pa datumiem"></svg><div id="tip" hidden></div></div>
+    <p class="note" id="chartnote"></p>
+  </section>
+  <section><h2>Cenas pa veikaliem</h2><div class="scroll"><table id="shops"></table></div>
+    <p class="note" id="shopnote"></p></section>
+  <section><h2>Visas preces</h2><div class="scroll"><table id="all"></table></div></section>
+</main>
+<footer><div class="wrap">
+  <div id="run"></div>
+  <details id="errs" hidden><summary></summary><ul></ul></details>
+  <p class="note">Neatkarīgs projekts, nav saistīts ar Nikon. Cenas ir informatīvas, un piegāde nav ieskaitīta. Pirms pirkuma pārbaudi cenu veikalā.</p>
+</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',DAY=864e5;
+const el=(tag,props={},...kids)=>{const e=document.createElement(tag);Object.assign(e,props);e.append(...kids);return e};
+const sv=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e};
+const nf=d=>new Intl.NumberFormat('lv-LV',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});
+const eur=v=>nf(Number.isInteger(v)?0:2).format(v),eur0=v=>nf(0).format(v);
+const t=s=>Date.parse(s+'T00:00Z'),iso=n=>new Date(n).toISOString().slice(0,10);
+const day=s=>s.split('-').reverse().join('.')+'.';
+const RANGES=[['30 dienas',30],['90 dienas',90],['Gads',365],['Viss',0]];
+let D,pid,range=0,hover=null;
+const color=s=>`var(--s${D.shops.findIndex(x=>x.id===s)%6})`,shopName=s=>D.shops.find(x=>x.id===s)?.name||s;
+const store={get(k){try{return localStorage.getItem(k)}catch{}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+
+function series(id){ // veikals -> [{d,p,r}] hronoloģiski
+  const m={};for(const[d,p,s,price,reg]of D.history)if(p===id)(m[s]??=[]).push({d,p:price,r:reg});
+  return D.shops.filter(s=>m[s.id]).map(s=>({id:s.id,pts:m[s.id],last:m[s.id].at(-1)}));
+}
+// "Tagad" ir tikai pēdējo 7 dienu cenas: sen nenolasīts veikals nedrīkst izskatīties lētākais.
+const latest=()=>D.history.length?D.history.at(-1)[0]:null;
+const fresh=s=>t(latest())-t(s.last.d)<=7*DAY;
+const cheapest=S=>S.filter(fresh).sort((a,b)=>a.last.p-b.last.p)[0];
+function change(a,b){
+  const pc=(b-a)/a*100;if(Math.abs(pc)<.05)return el('span',{},'0 %');
+  return el('span',{className:pc<0?'good':'bad'},(pc<0?'▼ ':'▲ ')+Math.abs(pc).toLocaleString('lv-LV',{maximumFractionDigits:1})+' %');
+}
+
+function ring(S){
+  const g=$('ring');g.replaceChildren();const W=g.clientWidth;S=S.filter(fresh).sort((a,b)=>a.last.p-b.last.p);
+  if(!S.length)return;
+  const lo=S[0].last.p,hi=S.at(-1).last.p,pad=Math.max((hi-lo)*.06,lo*.02),a=lo-pad,b=hi+pad;
+  const x=v=>10+(v-a)/(b-a)*(W-20),step=nice((b-a)/(W<600?4:8)),y=96;
+  // Nosaukumi vairākās rindās, lai nesaskaras
+  const ends=[];
+  for(const s of S){
+    const label=shopName(s.id)+' '+eur0(s.last.p),w=label.length*7.3+8,cx=x(s.last.p);
+    const left=Math.min(Math.max(cx-w/2,0),W-w);let row=0;while(ends[row]>left)row++;ends[row]=left+w;s.lab={label,mid:left+w/2,row,cx};
+  }
+  const rows=ends.length,top=22*rows+12;g.setAttribute('height',top+58);
+  g.append(sv('line',{x1:0,x2:W,y1:top+14,y2:top+14,stroke:'#f0f0ee','stroke-width':1.5}));
+  for(let v=Math.ceil(a/(step/5))*(step/5);v<=b;v+=step/5){
+    const major=Math.abs(v/step-Math.round(v/step))<1e-6;
+    g.append(sv('line',{x1:x(v),x2:x(v),y1:top+14,y2:top+(major?30:21),stroke:major?'#f0f0ee':'#777a80'}));
+    if(major&&x(v)>24&&x(v)<W-24)g.append(sv('text',{x:x(v),y:top+48,'text-anchor':'middle',class:'t'},eur0(v)));
+  }
+  S.forEach((s,i)=>{const{label,mid,row,cx}=s.lab,ly=16+(rows-1-row)*22;
+    g.append(sv('line',{x1:cx,x2:cx,y1:ly+5,y2:top+14,stroke:i?'#777a80':'#ffd400','stroke-width':i?1:2}),
+      sv('circle',{cx,cy:top+14,r:i?5:7,fill:i?'#f0f0ee':'#ffd400',stroke:'#050506','stroke-width':2}));
+    const tx=sv('text',{x:mid,y:ly,'text-anchor':'middle',stroke:'#111214','stroke-width':5,'paint-order':'stroke'},label);if(!i)tx.style.fill='#ffd400';g.append(tx)});
+}
+function nice(v){const p=10**Math.floor(Math.log10(v)),f=v/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p}
+
+let geo;
+function chart(S){
+  const g=$('chart');g.replaceChildren();const W=g.clientWidth,H=g.clientHeight,L=66,R=16,T=12,B=28;
+  const end=t(latest()),first=Math.min(...S.map(s=>t(s.pts[0].d)));
+  let from=range?Math.max(end-range*DAY,first):first;const one=from>=end;if(one)from=end-DAY;const to=one?end+DAY:end;
+  // Posma sākumā izmanto pēdējo zināmo cenu pirms tā
+  const V=S.map(s=>{const before=s.pts.filter(p=>t(p.d)<from).at(-1),pts=s.pts.filter(p=>t(p.d)>=from);
+    if(before)pts.unshift({...before,d:iso(from)});return{...s,pts}}).filter(s=>s.pts.length);
+  const all=V.flatMap(s=>s.pts.map(p=>p.p));let lo=Math.min(...all),hi=Math.max(...all);const pad=Math.max((hi-lo)*.1,hi*.02);lo-=pad;hi+=pad;
+  const step=nice((hi-lo)/4);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+  const x=n=>L+(n-from)/(to-from)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  for(let v=lo;v<=hi+1e-6;v+=step)g.append(sv('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--line)'}),sv('text',{x:L-10,y:y(v)+4,'text-anchor':'end'},eur0(v)));
+  const n=one?1:Math.min(W<600?3:6,Math.round((to-from)/DAY)+1);
+  for(let i=0;i<n;i++){const d=one?end:from+Math.round((to-from)/DAY*i/(n-1))*DAY;
+    g.append(sv('text',{x:x(d),y:H-6,'text-anchor':one?'middle':i==0?'start':i==n-1?'end':'middle'},day(iso(d))))}
+  for(const s of V){let d='';s.pts.forEach((p,i)=>{d+=i?`H${x(t(p.d))}V${y(p.p)}`:`M${x(t(p.d))},${y(p.p)}`});
+    const z=s.pts.at(-1);if(t(z.d)<end&&fresh(s))d+=`H${x(end)}`;
+    g.append(sv('path',{d,fill:'none',stroke:color(s.id),'stroke-width':2,'stroke-linejoin':'round'}),
+      sv('circle',{cx:x(t(z.d)),cy:y(z.p),r:4.5,fill:color(s.id),stroke:'var(--bg)','stroke-width':2}))}
+  const hair=sv('line',{y1:T,y2:H-B,stroke:'var(--mute)',visibility:'hidden'});g.append(hair);
+  geo={V,x,W,L,hair,days:[...new Set(V.flatMap(s=>s.pts.map(p=>p.d)))].sort()};
+  $('legend').replaceChildren(...V.map(s=>{const k=el('span',{className:'key'});k.style.setProperty('--c',color(s.id));return el('span',{},k,shopName(s.id))}));
+  $('chartnote').textContent=one?'Pagaidām ir vienas dienas dati. Līknes veidosies, kad trekeris būs savācis cenas vairākās dienās.':'';
+}
+function tip(d){
+  hover=d;$('tip').hidden=!d;geo.hair.setAttribute('visibility',d?'visible':'hidden');if(!d)return;
+  const px=geo.x(t(d));geo.hair.setAttribute('x1',px);geo.hair.setAttribute('x2',px);
+  const rows=geo.V.map(s=>[s,s.pts.filter(p=>p.d<=d).at(-1)]).filter(r=>r[1]).sort((a,b)=>a[1].p-b[1].p);
+  $('tip').replaceChildren(el('span',{},day(d)),...rows.map(([s,p])=>{const k=el('i',{className:'key'});k.style.setProperty('--c',color(s.id));return el('div',{},k,el('b',{},eur(p.p)),el('span',{},shopName(s.id)))}));
+  const w=$('tip').offsetWidth;$('tip').style.left=(px+w+14>geo.W?Math.max(0,px-w-12):px+12)+'px';
+}
+$('chart').addEventListener('pointermove',e=>{if(!geo)return;const mx=e.clientX-$('chart').getBoundingClientRect().left;
+  tip(geo.days.reduce((a,b)=>Math.abs(geo.x(t(b))-mx)<Math.abs(geo.x(t(a))-mx)?b:a))});
+for(const ev of['pointerleave','blur'])$('chart').addEventListener(ev,()=>geo&&tip(null));
+$('chart').addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!k||!geo)return;e.preventDefault();
+  const i=hover?geo.days.indexOf(hover)+k:geo.days.length-1;tip(geo.days[Math.min(Math.max(i,0),geo.days.length-1)])});
+
+const head=(...h)=>el('thead',{},el('tr',{},...h.map(x=>el('th',{scope:'col'},x))));
+function shopsTable(S,P){
+  $('shops').replaceChildren(head('Veikals','Cena','Kopš sākuma','Zemākā','Nolasīta'),el('tbody',{},...[...S].sort((a,b)=>fresh(b)-fresh(a)||a.last.p-b.last.p).map(s=>{
+    const k=el('span',{className:'key'});k.style.setProperty('--c',color(s.id));
+    const url=P.links[s.id]||'',name=/^https:/.test(url)?el('a',{href:url,rel:'noopener'},shopName(s.id)):shopName(s.id);
+    const price=el('td');if(s.last.r)price.append(el('s',{title:'Veikala norādītā parastā cena'},eur(s.last.r)));price.append(el('strong',{},eur(s.last.p)));
+    return el('tr',{},el('td',{},k,name),price,el('td',{},s.pts.length>1?change(s.pts[0].p,s.last.p):'–'),el('td',{},eur(Math.min(...s.pts.map(p=>p.p)))),
+      el('td',{className:fresh(s)?'':'old'},day(s.last.d)))})));
+  const miss=Object.keys(P.links).filter(id=>!S.some(s=>s.id===id)).map(shopName);
+  $('shopnote').textContent=miss.length?`Cena vēl nav nolasīta: ${miss.join(', ')}.`:'';
+}
+function allTable(){
+  $('all').replaceChildren(head('Prece','Zemākā cena tagad','Veikals','30 dienās','Zemākā līdz šim'),el('tbody',{},...D.products.map(p=>{
+    const S=series(p.id),c=cheapest(S),b=el('button',{type:'button',onclick(){pick(p.id);scrollTo({top:0})}},p.name);
+    if(!c)return el('tr',{},el('td',{},b),el('td',{colSpan:4},'nav aktuālu datu'));
+    // zemākā cena pirms 30 dienām: katra veikala tobrīd pēdējā zināmā
+    const cut=iso(t(latest())-30*DAY),then=S.map(s=>s.pts.filter(q=>q.d<=cut&&t(cut)-t(q.d)<=7*DAY).at(-1)?.p).filter(Boolean);
+    return el('tr',{},el('td',{},b),el('td',{},el('strong',{},eur(c.last.p))),el('td',{},shopName(c.id)),
+      el('td',{},then.length?change(Math.min(...then),c.last.p):'–'),el('td',{},eur(Math.min(...S.flatMap(s=>s.pts.map(q=>q.p))))))})));
+}
+function render(){
+  const P=D.products.find(p=>p.id===pid),S=series(pid),c=cheapest(S);
+  $('product').value=pid;$('best').textContent=c?eur(c.last.p):'Nav datu';
+  const F=S.filter(fresh),gap=F.length>1?Math.max(...F.map(s=>s.last.p))-c.last.p:0;
+  $('where').textContent=c?`${P.name} lētākais ir veikalā ${shopName(c.id)}.`+(gap?` Starpība līdz dārgākajam: ${eur0(gap)}.`:''):`${P.name}: neviens veikals pēdējās 7 dienās nav nolasīts.`;
+  ring(S);geo=null;$('tip').hidden=true;hover=null;
+  if(S.length)chart(S);else{$('chart').replaceChildren();$('legend').replaceChildren();$('chartnote').textContent='Šai precei vēl nav datu.'}
+  shopsTable(S,P);
+  [...$('range').children].forEach((b,i)=>b.setAttribute('aria-pressed',RANGES[i][1]===range));
+}
+function pick(id){pid=id;store.set('prece',id);history.replaceState(null,'','#'+id);render()}
+$('range').append(...RANGES.map(([n,v])=>el('button',{type:'button',onclick(){range=v;render()}},n)));
+
+fetch('data/data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  D=d;
+  for(const[k,n]of[['body','Kameras'],['lens','Objektīvi']])$('product').append(el('optgroup',{label:n},...D.products.filter(p=>p.kind===k).map(p=>el('option',{value:p.id},p.name))));
+  $('product').onchange=e=>pick(e.target.value);
+  const ok=id=>D.products.some(p=>p.id===id)&&id;
+  pid=ok(location.hash.slice(1))||ok(store.get('prece'))||ok('z6iii')||D.products[0].id;
+  addEventListener('hashchange',()=>{const id=ok(location.hash.slice(1));if(id&&id!==pid)pick(id)});
+  $('run').textContent=D.last_run?'Pēdējā automātiskā savākšana: '+new Date(D.last_run).toLocaleString('lv-LV',{dateStyle:'medium',timeStyle:'short'}):'Automātiskā savākšana vēl nav palaista. Redzamās cenas ir sākuma dati ('+(latest()?day(latest()):'–')+').';
+  if(D.errors.length){$('errs').hidden=false;$('errs').firstChild.textContent=`Pēdējā reizē neizdevās nolasīt: ${D.errors.length}`;
+    $('errs').lastChild.append(...D.errors.map(e=>el('li',{},`${D.products.find(p=>p.id===e.product)?.name||e.product}, ${shopName(e.shop)}: ${e.error}`)))}
+  allTable();render();
+  let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;render()}});document.fonts?.ready.then(render);
+}).catch(e=>{console.error(e);$('best').textContent='Nav datu';$('where').textContent='Neizdevās ielādēt data/data.json. Palaid darbplūsmu “Cenu savākšana” vai atver lapu caur vietējo serveri, nevis kā failu.'});
+}
+</script>
+</body>
+</html>

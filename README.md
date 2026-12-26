@@ -3,7 +3,7 @@
 Katru dienu nolasa Nikon fototehnikas cenas interneta veikalos, krāj vēsturi un parāda to lapā ar grafikiem. Viss darbojas GitHub vidē; atsevišķs serveris nav vajadzīgs.
 
 - **9 preces:** Z50II, Z5II, Z6III, Zf, Z8, Z9, ZR, Nikkor Z 24-120mm f/4 S, Nikkor Z 180-600mm f/5.6-6.3 VR
-- **6 veikali:** mpPhoto, Master Foto, 220.lv, RD Electronics, Photopoint, AiO.lv (ne katrā ir visas preces)
+- **4 veikali:** mpPhoto, Master Foto, FotoFoto.lt un Foto Erhardt (Vācija); ne katrā ir visas preces
 - **Paziņojumi:** ja cena krītas par 5 % vai vairāk, vai ir vismaz 1 % zem līdzšinējā minimuma, repozitorijā tiek izveidots "Issue". GitHub par to var atsūtīt e-pastu.
 
 ## Uzstādīšana
@@ -20,7 +20,7 @@ Papildini `config.yaml`. Precei vajag nosaukuma izteiksmi (`match`), ticamu cenu
 
 ## Kur ir dati
 
-- `data/prices.csv`: visa vēsture, viena rinda precei veikalā dienā. `source` ir `auto` trekera nolasītām cenām un `manual` 2026-12-26 sākuma datiem, kas savākti bez trekera.
+- `data/prices.csv`: visa vēsture, viena rinda precei veikalā dienā. `source` ir `auto`, ja cenu nolasīja trekeris; `manual` vari lietot rindām, ko pievieno pats.
 - `data/status.json`: pēdējās palaišanas laiks un kļūdas. Tās redzamas arī lapas apakšā.
 
 ## Kā cenas tiek pārbaudītas
@@ -30,7 +30,7 @@ Pirms ierakstīšanas trekeris salīdzina preces nosaukumu un cenu ar `config.ya
 ## Ierobežojumi
 
 - Tiek ņemta lapā publiski redzamā cena. Lojalitātes programmu cenas, kuponi un piegāde nav ieskaitīti.
-- Trekeris ievēro `robots.txt` un pauzes, un neapiet robotu aizsardzību. Tāpēc nav iekļauti 1a.lv un KurPirkt.lv. Arī kāds no iekļautajiem veikaliem var noraidīt GitHub serverus; tad kļūda redzama lapas apakšā, bet pārējie turpina darboties.
+- Trekeris ievēro `robots.txt` un pauzes, un neapiet robotu aizsardzību. Tāpēc nav iekļauti 1a.lv un KurPirkt.lv, bet 220.lv, RD Electronics, Photopoint un AiO.lv ir sagatavoti `config.yaml` un izslēgti (`enabled: false`), jo GitHub serverus noraida.
 - Ja veikals maina lapas uzbūvi vai produkta adresi, attiecīgais ieraksts jāatjauno `config.yaml`.
 
 ## Darbināšana savā datorā

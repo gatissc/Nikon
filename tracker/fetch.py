@@ -21,7 +21,7 @@ class Fetcher:
         contact = f" (+https://github.com/{repo})" if repo else ""
         self.session.headers.update({"User-Agent": f"{AGENT}/1.0{contact}",
                                      "Accept-Language": "lv,en;q=0.8"})
-        self.robots, self.last = {}, {}
+        self.robots, self.last, self.refused = {}, {}, {}
 
     def _get(self, url):
         try:
@@ -32,11 +32,14 @@ class Fetcher:
     def _rules(self, url):
         parts = urlsplit(url)
         host = f"{parts.scheme}://{parts.netloc}"
+        if host in self.refused:      # ja veikals atteica, šajā reizē vairs netraucējam
+            raise FetchError(self.refused[host])
         if host not in self.robots:
             r = self._get(host + "/robots.txt")
             self.last[host] = time.monotonic()
             if r.status_code in (401, 403, 429) or r.status_code >= 500:
-                raise FetchError(f"robots.txt nav pieejams (HTTP {r.status_code})")
+                self.refused[host] = f"robots.txt nav pieejams (HTTP {r.status_code})"
+                raise FetchError(self.refused[host])
             self.robots[host] = Protego.parse(r.text if r.ok else "")
         return host, self.robots[host]
 
@@ -49,7 +52,8 @@ class Fetcher:
         r = self._get(url)
         self.last[host] = time.monotonic()
         if r.status_code in (403, 429, 503):
-            raise FetchError(f"veikals noraidīja pieprasījumu (HTTP {r.status_code})")
+            self.refused[host] = f"veikals noraidīja pieprasījumu (HTTP {r.status_code})"
+            raise FetchError(self.refused[host])
         if not r.ok:
             raise FetchError(f"lapa nav atrasta (HTTP {r.status_code})")
         if "charset" not in r.headers.get("Content-Type", "").lower():

@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from tracker import extract
-from tracker.__main__ import ROOT, find_alerts, load_config, main, merge, shop_link
+from tracker.__main__ import ROOT, best_offer, find_alerts, load_config, main, merge, shop_link
 from tracker.extract import ExtractError, Offer, to_price, verify
 from tracker.fetch import Fetcher, FetchError
 
@@ -189,6 +189,17 @@ def test_blocked_shop():
         with pytest.raises(FetchError, match="noraidīja"):
             f.get("https://x.lv/a")
     assert len(web.seen) == 2      # robots.txt un viena lapa; pēc atteikuma vairs neprasa
+
+
+def test_cheapest_available_listing_wins():
+    pages = {"a": Offer("Nikon Z8 Body", D(3000)), "b": Offer("Nikon Z8 Body", D(2800), stock="nav"),
+             "c": Offer("Nikon Z8 Body", D(2900)), "d": Offer("Cits", D(2700))}
+
+    class F:
+        get = staticmethod(pages.get)
+    assert best_offer(lambda o: o, F, P["z8"], ["a", "b", "c", "d"])[0] == "c"
+    with pytest.raises(ExtractError):
+        best_offer(lambda o: o, F, P["z8"], ["d"])
 
 
 def test_links_and_config():

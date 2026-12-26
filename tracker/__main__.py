@@ -32,7 +32,7 @@ def load_history(path):
 def save_history(path, rows):
     rows.sort(key=lambda r: (r["product"], r["shop"], r["first"]))
     with path.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, FIELDS, lineterminator="\n")
+        w = csv.DictWriter(f, FIELDS, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
 
@@ -46,6 +46,25 @@ def load_config(path):
     return config
 
 
+def url_list(urls):
+    return urls if isinstance(urls, list) else [urls]
+
+
+def best_offer(read, fetcher, product, urls):
+    """Ja veikalā precei ir vairāki ieraksti, ņem lētāko pieejamo."""
+    found, error = [], None
+    for url in urls:
+        try:
+            offer = read(fetcher.get(url))
+            verify(offer, product)
+            found.append((offer.stock == "nav", offer.price, url, offer))
+        except (FetchError, ExtractError) as e:
+            error = error or e
+    if not found:
+        raise error
+    return min(found, key=lambda x: x[:2])[2:]
+
+
 def collect_shop(shop, config, fetcher, today):
     """Viena veikala kļūme neaptur pārējos."""
     rows, errors = [], []
@@ -55,15 +74,14 @@ def collect_shop(shop, config, fetcher, today):
             continue
         key = {"product": product["id"], "shop": shop}
         try:
-            offer = read(fetcher.get(product["urls"][shop]))
-            verify(offer, product)
+            url, offer = best_offer(read, fetcher, product, url_list(product["urls"][shop]))
         except (FetchError, ExtractError) as e:
             errors.append({**key, "error": str(e)})
         except Exception as e:  # negaidīts lapas formāts
             errors.append({**key, "error": f"negaidīta kļūda ({type(e).__name__})"})
         else:
             rows.append({**key, "first": today, "last": today, "price": str(offer.price),
-                         "regular_price": str(offer.regular or ""), "stock": offer.stock})
+                         "regular_price": str(offer.regular or ""), "stock": offer.stock, "url": url})
             print(f"OK    {shop:12} {product['id']:16} {offer.price} {offer.stock}", flush=True)
             continue
         print(f"KĻŪDA {shop:12} {product['id']:16} {errors[-1]['error']}", flush=True)
@@ -126,7 +144,7 @@ def write_alerts(path, alerts, config):
     for a in sorted(alerts, key=lambda a: -a["drop"]):
         p = products[a["product"]]
         lines.append(f"| {p['name']} | [{config['shops'][a['shop']]['name']}]"
-                     f"({shop_link(p['urls'][a['shop']])}) | {a['previous']} € | **{a['price']} €** "
+                     f"({shop_link(a['url'])}) | {a['previous']} € | **{a['price']} €** "
                      f"| {-a['drop']:.1f} % | {'zemākā līdz šim' if a['lowest'] else ''} |")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -153,6 +171,7 @@ def build_site(root, config, history, status, today):
         for shop, url in p["urls"].items():
             h = runs.get((p["id"], shop))
             if h:
+                url = status.get("chosen", {}).get(f"{p['id']}/{shop}", url_list(url)[0])
                 offers.append({"v": shop, "u": shop_link(url), "akt": h[-1]["last"] >= fresh,
                                "r": float(h[-1]["regular_price"] or 0),
                                "h": [[r["first"], r["last"], float(r["price"]), r["stock"], int(i > 0)]
@@ -188,12 +207,15 @@ def main(argv=None, root=ROOT, make_fetcher=None):
     new = []
     if not args.build:
         settings = config["settings"]
+        products = {p["id"]: p for p in config["products"]}
         new, errors = collect(config, make_fetcher or (lambda: Fetcher(settings["delay_seconds"])), today)
         write_alerts(root / "alerts.md",
                      find_alerts(history, new, settings["alert_drop_percent"]), config)
         history = merge(history, new)
         save_history(csv_path, history)
-        status = {"last_run": now.isoformat(timespec="seconds"), "errors": errors}
+        chosen = {**status.get("chosen", {}), **{f"{r['product']}/{r['shop']}": r["url"] for r in new
+                                                if isinstance(products[r["product"]]["urls"][r["shop"]], list)}}
+        status = {"last_run": now.isoformat(timespec="seconds"), "errors": errors, "chosen": chosen}
         status_path.write_text(json.dumps(status, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"\nNolasītas {len(new)} cenas, kļūdas: {len(errors)}")
     build_site(root, config, history, status, today)

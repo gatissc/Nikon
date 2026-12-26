@@ -20,7 +20,7 @@ Papildini `config.yaml`. Precei vajag nosaukuma izteiksmi (`match`), ticamu cenu
 
 ## Kur ir dati
 
-- `data/prices.csv`: visa vēsture, viena rinda precei veikalā dienā. `source` ir `auto` trekera nolasītām cenām un `manual` 2026-12-26 sākuma datiem, kas savākti bez trekera.
+- `data/prices.csv`: visa vēsture, viena rinda precei veikalā dienā. `source` ir `auto`, ja cenu nolasīja trekeris; `manual` vari lietot rindām, ko pievieno pats.
 - `data/status.json`: pēdējās palaišanas laiks un kļūdas. Tās redzamas arī lapas apakšā.
 
 ## Kā cenas tiek pārbaudītas

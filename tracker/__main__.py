@@ -1,10 +1,12 @@
-"""Palaišana: python -m tracker            (savāc cenas un atjauno lapas datus)
-              python -m tracker --build    (tikai pārbūvē lapas datus)"""
+"""Palaišana: python -m tracker            (savāc cenas un pārbūvē lapu)
+              python -m tracker --build    (tikai pārbūvē lapu)"""
 import argparse
 import csv
 import json
+import os
 import sys
-from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -15,7 +17,9 @@ from .extract import STRATEGIES, ExtractError, verify
 from .fetch import Fetcher, FetchError
 
 ROOT = Path(__file__).resolve().parent.parent
-FIELDS = ["date", "product", "shop", "price", "regular_price", "source"]
+# Viena rinda = laika posms, kurā cena un pieejamība veikalā nemainījās.
+FIELDS = ["product", "shop", "first", "last", "price", "regular_price", "stock"]
+STALE_DAYS = 7
 
 
 def load_history(path):
@@ -26,7 +30,7 @@ def load_history(path):
 
 
 def save_history(path, rows):
-    rows.sort(key=lambda r: (r["date"], r["product"], r["shop"]))
+    rows.sort(key=lambda r: (r["product"], r["shop"], r["first"]))
     with path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, FIELDS, lineterminator="\n")
         w.writeheader()
@@ -42,48 +46,69 @@ def load_config(path):
     return config
 
 
-def collect(config, fetcher, today):
-    """Atgriež (jaunās rindas, kļūdas). Viena veikala kļūme neaptur pārējos."""
+def collect_shop(shop, config, fetcher, today):
+    """Viena veikala kļūme neaptur pārējos."""
     rows, errors = [], []
+    read = STRATEGIES[config["shops"][shop]["strategy"]]
     for product in config["products"]:
-        for shop, url in product["urls"].items():
-            key = {"product": product["id"], "shop": shop}
-            try:
-                offer = STRATEGIES[config["shops"][shop]["strategy"]](fetcher.get(url))
-                verify(offer, product)
-            except (FetchError, ExtractError) as e:
-                errors.append({**key, "error": str(e)})
-            except Exception as e:  # negaidīts lapas formāts
-                errors.append({**key, "error": f"negaidīta kļūda ({type(e).__name__})"})
-            else:
-                rows.append({"date": today, **key, "price": str(offer.price),
-                             "regular_price": str(offer.regular or ""), "source": "auto"})
-                print(f"OK    {product['id']:10} {shop:10} {offer.price}")
-                continue
-            print(f"KĻŪDA {product['id']:10} {shop:10} {errors[-1]['error']}")
+        if shop not in product["urls"]:
+            continue
+        key = {"product": product["id"], "shop": shop}
+        try:
+            offer = read(fetcher.get(product["urls"][shop]))
+            verify(offer, product)
+        except (FetchError, ExtractError) as e:
+            errors.append({**key, "error": str(e)})
+        except Exception as e:  # negaidīts lapas formāts
+            errors.append({**key, "error": f"negaidīta kļūda ({type(e).__name__})"})
+        else:
+            rows.append({**key, "first": today, "last": today, "price": str(offer.price),
+                         "regular_price": str(offer.regular or ""), "stock": offer.stock})
+            print(f"OK    {shop:12} {product['id']:16} {offer.price} {offer.stock}", flush=True)
+            continue
+        print(f"KĻŪDA {shop:12} {product['id']:16} {errors[-1]['error']}", flush=True)
     return rows, errors
 
 
+def collect(config, make_fetcher, today):
+    """Veikalus apstaigā vienlaikus, bet katrā veikalā lapas lasa pa vienai."""
+    with ThreadPoolExecutor(max_workers=len(config["shops"])) as pool:
+        done = list(pool.map(lambda s: collect_shop(s, config, make_fetcher(), today), config["shops"]))
+    return [r for rows, _ in done for r in rows], [e for _, errs in done for e in errs]
+
+
 def merge(history, new):
-    """Vienai precei vienā veikalā dienā ir viena rinda; jaunākā aizstāj veco."""
-    table = {(r["date"], r["product"], r["shop"]): r for r in history}
-    table.update({(r["date"], r["product"], r["shop"]): r for r in new})
-    return list(table.values())
+    """Ja nekas nav mainījies, pagarina posmu; citādi sāk jaunu."""
+    rows = [dict(r) for r in history]
+    latest = {}
+    for r in rows:
+        k = (r["product"], r["shop"])
+        if k not in latest or r["last"] > latest[k]["last"]:
+            latest[k] = r
+    for n in new:
+        old = latest.get((n["product"], n["shop"]))
+        if old and Decimal(old["price"]) == Decimal(n["price"]) and old["stock"] == n["stock"]:
+            old.update(last=n["last"], regular_price=n["regular_price"])
+        elif old and old["first"] == n["first"]:      # atkārtota palaišana tajā pašā dienā
+            old.update(n)
+        else:
+            if old and old["last"] == n["first"]:
+                old["last"] = (date.fromisoformat(n["first"]) - timedelta(days=1)).isoformat()
+            rows.append(dict(n))
+    return rows
 
 
 def find_alerts(history, new, threshold):
-    """Kritumi pret iepriekšējo dienu ar datiem un jauni zemākie rādītāji."""
+    """Kritumi pret iepriekšējo cenu un jauni zemākie rādītāji."""
     alerts = []
     for r in new:
-        past = [h for h in history if h["product"] == r["product"] and h["date"] < r["date"]]
-        same = sorted((h for h in past if h["shop"] == r["shop"]), key=lambda h: h["date"])
-        if not same:
-            continue
-        # Ja šodien jau bija palaists ar to pašu cenu, neatkārtojam.
-        if any(h["date"] == r["date"] and h["product"] == r["product"] and h["shop"] == r["shop"]
-               and Decimal(h["price"]) == Decimal(r["price"]) for h in history):
+        past = [h for h in history if h["product"] == r["product"]]
+        same = sorted((h for h in past if h["shop"] == r["shop"]), key=lambda h: h["last"])
+        if not same or r["stock"] == "nav":
             continue
         price, prev = Decimal(r["price"]), Decimal(same[-1]["price"])
+        if price >= prev:
+            continue
         drop = (prev - price) / prev * 100
         # Vismaz 1 % zem līdzšinējā minimuma, lai centu svārstības neradītu paziņojumus.
         lowest = price <= min(Decimal(h["price"]) for h in past) * Decimal("0.99")
@@ -113,23 +138,43 @@ def shop_link(url):
     return url.removesuffix(".md")
 
 
-def build_site(path, config, history, status):
-    data = {
-        **status,
-        "shops": [{"id": k, "name": v["name"]} for k, v in config["shops"].items()],
-        "products": [{"id": p["id"], "name": p["name"], "kind": p["kind"],
-                      "links": {s: shop_link(u) for s, u in p["urls"].items()}}
-                     for p in config["products"]],
-        "history": [[r["date"], r["product"], r["shop"], float(r["price"]),
-                     float(r["regular_price"]) if r["regular_price"] else None]
-                    for r in sorted(history, key=lambda r: r["date"])
-                    if r["shop"] in config["shops"]],
-    }
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+def build_site(root, config, history, status, today):
+    fresh = (date.fromisoformat(today) - timedelta(days=STALE_DAYS)).isoformat()
+    runs = {}
+    for r in sorted(history, key=lambda r: r["first"]):
+        runs.setdefault((r["product"], r["shop"]), []).append(r)
+    errors = {}
+    for e in status["errors"]:
+        errors.setdefault(e["shop"], []).append(e)
+    names = {p["id"]: p["name"] for p in config["products"]}
+    products = []
+    for p in config["products"]:
+        offers = []
+        for shop, url in p["urls"].items():
+            h = runs.get((p["id"], shop))
+            if h:
+                offers.append({"v": shop, "u": shop_link(url), "akt": h[-1]["last"] >= fresh,
+                               "r": float(h[-1]["regular_price"] or 0),
+                               "h": [[r["first"], r["last"], float(r["price"]), r["stock"], int(i > 0)]
+                                     for i, r in enumerate(h)]})
+        products.append({"k": p["id"], "n": p["name"], "g": p["kind"], "p": offers})
+    shops = []
+    for k, v in config["shops"].items():
+        mine = [h[-1]["last"] for (_, s), h in runs.items() if s == k]
+        errs = errors.get(k, [])
+        shops.append({"k": k, "n": v["name"], "c": v["country"], "u": v["home"], "imp": v.get("import", False),
+                      "z": v.get("note", ""), "sk": sum(d >= fresh for d in mine),
+                      "nn": sum(k in p["urls"] for p in config["products"]), "d": max(mine, default=""),
+                      "kl": [[names[e["product"]], e["error"]] for e in errs if e["product"] in names]})
+    data = {"t": status["last_run"], "repo": os.environ.get("GITHUB_REPOSITORY", "gatissc/Nikon"),
+            "skirnes": products, "veikali": shops}
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    page = (root / "tracker/sablons.html").read_text(encoding="utf-8").replace("/*DATI*/null", text, 1)
+    (root / "docs").mkdir(exist_ok=True)
+    (root / "docs/index.html").write_text(page, encoding="utf-8")
 
 
-def main(argv=None, root=ROOT, fetcher=None):
+def main(argv=None, root=ROOT, make_fetcher=None):
     args = argparse.ArgumentParser()
     args.add_argument("--build", action="store_true", help="nesavākt cenas, tikai pārbūvēt lapu")
     args = args.parse_args(argv)
@@ -138,12 +183,12 @@ def main(argv=None, root=ROOT, fetcher=None):
     history = load_history(csv_path)
     status = (json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists()
               else {"last_run": None, "errors": []})
+    now = datetime.now(timezone.utc)
+    today = now.astimezone(ZoneInfo("Europe/Riga")).date().isoformat()
     new = []
     if not args.build:
-        now = datetime.now(timezone.utc)
-        today = now.astimezone(ZoneInfo("Europe/Riga")).date().isoformat()
         settings = config["settings"]
-        new, errors = collect(config, fetcher or Fetcher(settings["delay_seconds"]), today)
+        new, errors = collect(config, make_fetcher or (lambda: Fetcher(settings["delay_seconds"])), today)
         write_alerts(root / "alerts.md",
                      find_alerts(history, new, settings["alert_drop_percent"]), config)
         history = merge(history, new)
@@ -151,7 +196,7 @@ def main(argv=None, root=ROOT, fetcher=None):
         status = {"last_run": now.isoformat(timespec="seconds"), "errors": errors}
         status_path.write_text(json.dumps(status, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"\nNolasītas {len(new)} cenas, kļūdas: {len(errors)}")
-    build_site(root / "docs/data/data.json", config, history, status)
+    build_site(root, config, history, status, today)
     return 0 if new or args.build else 1
 
 

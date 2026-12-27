@@ -125,6 +125,26 @@ def fotofoto(body):
     return Offer(title, to_price(prices[0].get_text()))
 
 
+def promix(body):
+    """pro-mix.lv: cena ir .price, kurā iekļauta arī pārsvītrotā .old-price."""
+    soup = BeautifulSoup(body, "html.parser")
+    box = soup.select_one(".product-main-block")
+    price = box and box.select_one(".price")
+    if not price or not soup.h1:
+        raise ExtractError("lapā nav cenas")
+    old = price.select_one(".old-price")
+    regular = to_price(old.extract().get_text()) if old else None
+    value = to_price(price.get_text())
+    if not value:
+        raise ExtractError("cena nav norādīta (0 €)")
+    m = re.search(r"ID:\s*\d+\s*(.*?)\s*Skaits", box.get_text(" ", strip=True), re.S)
+    state = m[1].lower() if m else ""
+    stock = ("pasūtāma" if "pasūt" in state else "nav" if "nav " in state
+             else "ir" if re.search(r"noliktav|veikal|pieejam|izpārdošana", state) else "")
+    title = re.sub(r"\s*\(new\)\s*$", "", soup.h1.get_text(" ", strip=True))
+    return Offer(title, value, regular if regular and regular > value else None, stock)
+
+
 def aio_md(body):
     title = re.search(r"^#\s+(.+)$", body, re.M)
     price = re.search(r"^\W*Price:\W*([\d\s.,]+)\s*EUR", body, re.M)
@@ -158,7 +178,7 @@ def woo_api(body):
                  regular if regular and regular > price else None, stock)
 
 
-STRATEGIES = {f.__name__: f for f in (jsonld, meta, og_title, aio_md, woo_api, fotofoto)}
+STRATEGIES = {f.__name__: f for f in (jsonld, meta, og_title, aio_md, woo_api, fotofoto, promix)}
 
 # Komplekti, piederumi un lietotas preces nav tā pati prece.
 _SET = re.compile(r"\+|\bkit\b|\bwith\b|\bplus\b|\bbundle\b|\bar objekt", re.I)
@@ -190,12 +210,13 @@ def lens_matches(text, spec):
 
 
 def matches(text, product):
-    if product["match"].startswith("="):
-        return same_title(text, product["match"][1:])
-    if product["kind"] == "lens3":
-        return lens_key(text) == product["match"] and "nikon" in text.lower()
+    if product["kind"] in ("lens3", "adapter"):
+        z_mount = re.search(r"nikon|z.mount", text, re.I)
+        return any(same_title(text, m[1:]) if m.startswith("=") else lens_key(text) == m and bool(z_mount)
+                   for m in product["match"].split(" | "))
     if product["kind"] == "lens":
-        return lens_matches(text, product["match"])
+        # Cita ražotāja objektīvs ar tādu pašu fokusu un diafragmu nav Nikon objektīvs.
+        return not lens_key(text) and lens_matches(text, product["match"])
     return bool(re.search(product["match"], re.sub(r"[\s_]+", "", text.lower())))
 
 
@@ -207,6 +228,6 @@ def verify(offer, product):
     if (not matches(title, product) or is_set or _USED.search(title)
             or (wrong and wrong.search(title))):
         raise ExtractError(f"lapā ir cita prece: {title[:70]}")
-    low, high = product["ref"] * 0.45, product["ref"] * 1.8
+    low, high = product["ref"] * 0.45, product["ref"] * 2.2
     if not low <= offer.price <= high:
         raise ExtractError(f"neticama cena {offer.price} € (gaidīts {low:.0f}-{high:.0f} €)")

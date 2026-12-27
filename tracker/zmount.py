@@ -8,9 +8,9 @@ from difflib import SequenceMatcher
 
 BRANDS = ("viltrox", "sigma", "tamron", "samyang", "laowa", "ttartisan", "7artisans", "meike", "sirui",
           "voigtlander", "yongnuo", "zeiss", "songraw", "thypoch", "astrhori", "irix", "rollei",
-          "lensbaby", "meyer", "nisi", "polarpro")
+          "lensbaby", "meyer", "nisi", "polarpro", "mitakon", "tokina")
 _NUM = r"\d{1,3}(?:[.,]\d)?"
-_AP = r"(?:0[.,]95|1[.,]05|2[.,]82|\d{1,2}[.,]\d|\d{1,2})"
+_AP = r"(?:0[.,]95|1[.,]05|1[.,]25|2[.,]82|\d{1,2}[.,]\d|\d{1,2})"
 
 
 def _n(x):
@@ -25,6 +25,8 @@ def lens_key(title):
     t = t.replace("7artisans", "7artisans ")
     zoom = re.search(rf"(?<![\w.,])({_NUM})(?:\s*-\s*|\s)({_NUM})\s*(?:mm|(?=f/))", t)
     prime = re.search(rf"(?<![\d.,])({_NUM})\s*(?:mm|(?=f/?\d))", t)
+    if zoom and float(_n(zoom[1])) >= float(_n(zoom[2])):      # "MK-60 60mm" nav tālummaiņa
+        zoom = None
     m = zoom or prime
     if not m:
         return None
@@ -33,7 +35,7 @@ def lens_key(title):
           or re.search(rf"\b([ft])[\s/]*({_AP})", rest))
     if not ap:
         return None
-    aperture = _n(ap[2])
+    aperture = _n(ap[2]).replace("2.82", "2.8")       # "f/2.82 X" ir salipis "f/2.8 2X"
     if zoom:
         second = re.match(r"\s*[-\s]\s*(\d(?:[.,]\d)?)(?![\d.,]*x)\b", rest[ap.end():])
         if second:
@@ -50,7 +52,7 @@ def lens_key(title):
     if re.search(r"4[.,]5r\b", t):
         key.append("r")
     for w in ("iii", "ii"):
-        if w in words and brand in ("viltrox", "7artisans", "voigtlander"):
+        if w in words and brand not in ("tamron", "sigma", "laowa", "lensbaby", "irix"):
             key.append(w)
     if brand == "viltrox" and key[1:3] == ["35", "f1.8"] and "evo" in words and "ii" not in words:
         key.append("ii")
@@ -63,8 +65,11 @@ def lens_key(title):
             key.append("coaxial")
         if "nanomorph" in t:
             key.append("nanomorph")
-    if "moonlit" in words:
-        key.append("moonlit")
+    for w in ("moonlit", "ultron"):
+        if w in words:
+            key.append(w)
+    if brand in ("7artisans", "meike"):
+        key += [w for w in ("lite", "max", "pro", "se") if w in words]
     if brand == "irix" and "macro" in words:
         key.append("macro")
     return " ".join(key)
@@ -73,4 +78,5 @@ def lens_key(title):
 def same_title(a, b):
     """Precēm bez fokusa un diafragmas (adapteriem) salīdzina visu nosaukumu."""
     a, b = (re.sub(r"[^a-z0-9]+", " ", x.lower()).strip() for x in (a, b))
-    return SequenceMatcher(None, a, b).ratio() >= 0.8
+    numbers = [set(re.findall(r"\d+", x)) for x in (a, b)]      # "Velvet 56" nav "Velvet 85", M42 nav M39
+    return numbers[0] == numbers[1] and SequenceMatcher(None, a, b).ratio() >= 0.8

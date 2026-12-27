@@ -1,4 +1,5 @@
 """Cenas nolasīšana no veikalu atbildēm un preces identitātes pārbaude."""
+import html
 import json
 import re
 from dataclasses import dataclass
@@ -16,6 +17,7 @@ class Offer:
     title: str
     price: Decimal
     regular: Decimal | None = None
+    stock: str = ""          # ir / pasūtāma / nav / tukšs, ja lapā nav norādīts
 
 
 def to_price(text) -> Decimal:
@@ -35,6 +37,15 @@ def to_price(text) -> Decimal:
 def _check_currency(cur):
     if cur and str(cur).upper() != "EUR":
         raise ExtractError(f"cena nav eiro: {cur}")
+
+
+def _stock(value):
+    v = re.sub(r"[^a-z]", "", str(value or "").lower().rsplit("/", 1)[-1])
+    if v in ("instock", "limitedavailability", "onlineonly", "instoreonly"):
+        return "ir"
+    if v in ("preorder", "backorder", "presale", "availablefororder", "madetoorder"):
+        return "pasūtāma"
+    return "nav" if v in ("outofstock", "soldout", "discontinued", "oos") else ""
 
 
 def _nodes(data):
@@ -69,7 +80,8 @@ def jsonld(body):
             price = offer.get("price") or offer.get("lowPrice")
             if price:
                 _check_currency(offer.get("priceCurrency"))
-                return Offer(node.get("name") or _title(soup), to_price(price))
+                return Offer(node.get("name") or _title(soup), to_price(price),
+                             stock=_stock(offer.get("availability")))
     raise ExtractError("lapā nav schema.org cenas")
 
 
@@ -83,7 +95,9 @@ def meta(body):
                    or soup.find("meta", property="product:price:currency")
                    or soup.find("meta", itemprop="priceCurrency"))
             _check_currency(cur.get("content") if cur else None)
-            return Offer(_title(soup), to_price(tag["content"]))
+            av = soup.find("meta", property="product:availability") or soup.find(itemprop="availability")
+            return Offer(_title(soup), to_price(tag["content"]),
+                         stock=_stock(av and (av.get("content") or av.get("href"))))
     raise ExtractError("lapā nav <meta> cenas")
 
 
@@ -136,24 +150,55 @@ def woo_api(body):
     price, regular = money(p.get("price")), money(p.get("regular_price"))
     if not price:
         raise ExtractError("API atbildē nav cenas")
-    return Offer(items[0]["name"], price, regular if regular and regular > price else None)
+    stock = "nav" if not items[0].get("is_in_stock", True) else (
+        "pasūtāma" if items[0].get("is_on_backorder") else "ir")
+    return Offer(html.unescape(items[0]["name"]), price,
+                 regular if regular and regular > price else None, stock)
 
 
 STRATEGIES = {f.__name__: f for f in (jsonld, meta, og_title, aio_md, woo_api, fotofoto)}
 
 # Komplekti, piederumi un lietotas preces nav tā pati prece.
-_NOT_BODY = re.compile(r"\+|\bkit\b|\bwith\b|\bftz|\bar objekt|\d{2,3}\s*(-\s*\d{2,3}\s*)?mm\b", re.I)
-_NOT_LENS = re.compile(r"\+|\bkit\b|\bwith\b|\bbody\b|\bkorpuss\b|\bfilt", re.I)
-_USED = re.compile(r"\bused\b|\bkundenretoure\b|\beinzelst|\bgebraucht|\bnaudot|\blietot|\bkasutatud\b|\brefurbished\b|\bopen.?box\b", re.I)
+_SET = re.compile(r"\+|\bkit\b|\bwith\b|\bplus\b|\bbundle\b|\bar objekt", re.I)
+_NOT_BODY = re.compile(r"\bftz|\bgrip\b|\d{2,3}\s*(-\s*\d{2,3}\s*)?mm\b", re.I)
+_NOT_LENS = re.compile(r"\bbody\b|\bkorpuss\b|\bfilt|\bhood\b|\bgegenlicht"
+                       r"|\bz(5|6|7|8|9|30|50|fc?|r)\b|\bz f\b|\bz ?\d i", re.I)
+_USED = re.compile(r"\bused\b|\bkundenretoure\b|\beinzelst|\bgebraucht|\bnaudot|\blietot|\bkasutatud\b"
+                   r"|\brefurbished\b|\bopen.?box\b|\bwhite.?box\b|\bdemo\b", re.I)
+
+
+def lens_matches(text, spec):
+    """spec: '24-70 2.8 II', '180-600 5.6-6.3', '28 2.8 SE'. Der gan nosaukumam, gan adresei.
+
+    Veikali diafragmu raksta dažādi (f/4-6.3, f4,0-6,3, 1:1,8, f28), tāpēc salīdzina tikai ciparus.
+    """
+    focal, aperture, *flags = spec.split()
+    f = r"\s*[-–_]\s*".join(map(re.escape, focal.split("-")))
+    variants = {""}
+    for a in aperture.split("-"):
+        d = a.replace(".", "")
+        variants = {v + x for v in variants for x in ({d} if "." in a else {d, d + "0"})}
+    variants |= {"1" + v for v in variants}
+    found = False
+    for m in re.finditer(rf"(?<![\d.,])(?<!\d[-–_ ]){f}[\s_-]*(?:mm)?[\s_/-]*f?[\s_/:-]*((?:\d[\s.,:/_–-]*)+)", text, re.I):
+        found |= re.sub(r"\D", "", m[1]) in variants
+    words = {w.upper() for w in re.split(r"[^A-Za-z]+", text)}
+    return found and "Z" in words and all((x in words) == (x in flags) for x in ("II", "SE"))
+
+
+def matches(text, product):
+    if product["kind"] == "lens":
+        return lens_matches(text, product["match"])
+    return bool(re.search(product["match"], re.sub(r"[\s_]+", "", text.lower())))
 
 
 def verify(offer, product):
     """Pārliecinās, ka lapā tiešām ir meklētā prece par ticamu cenu."""
     title = offer.title
-    compact = re.sub(r"\s+", "", title.lower())
-    wrong_kind = (_NOT_BODY if product["kind"] == "body" else _NOT_LENS).search(title)
-    if not re.search(product["match"], compact) or wrong_kind or _USED.search(title):
+    wrong = {"body": _NOT_BODY, "lens": _NOT_LENS}.get(product["kind"])
+    if (not matches(title, product) or _SET.search(title) or _USED.search(title)
+            or (wrong and wrong.search(title))):
         raise ExtractError(f"lapā ir cita prece: {title[:70]}")
-    low, high = product["range"]
+    low, high = product["ref"] * 0.45, product["ref"] * 1.8
     if not low <= offer.price <= high:
-        raise ExtractError(f"neticama cena {offer.price} € (gaidīts {low}-{high} €)")
+        raise ExtractError(f"neticama cena {offer.price} € (gaidīts {low:.0f}-{high:.0f} €)")

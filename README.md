@@ -2,8 +2,8 @@
 
 Katru dienu nolasa Nikon fototehnikas cenas interneta veikalos, krāj vēsturi un parāda to lapā ar grafikiem. Viss darbojas GitHub vidē; atsevišķs serveris nav vajadzīgs.
 
-- **9 preces:** Z50II, Z5II, Z6III, Zf, Z8, Z9, ZR, Nikkor Z 24-120mm f/4 S, Nikkor Z 180-600mm f/5.6-6.3 VR
-- **4 veikali:** mpPhoto, Master Foto, FotoFoto.lt un Foto Erhardt (Vācija); ne katrā ir visas preces
+- **70 preces:** Nikon Z kameras (bez objektīva), Nikkor Z objektīvi, FTZ II, telekonverteri, Coolpix P950 un P1100
+- **6 veikali:** mpPhoto, Master Foto, FotoFoto.lt, Foto Erhardt, E-Infinity un CamerasDori (pēdējie divi preces ieved no valstīm ārpus ES); ne katrā ir visas preces
 - **Paziņojumi:** ja cena krītas par 5 % vai vairāk, vai ir vismaz 1 % zem līdzšinējā minimuma, repozitorijā tiek izveidots "Issue". GitHub par to var atsūtīt e-pastu.
 
 ## Uzstādīšana
@@ -16,28 +16,33 @@ Lapas adrese būs `https://<lietotājs>.github.io/<repozitorijs>/`.
 
 ## Kā pievienot preci vai veikalu
 
-Papildini `config.yaml`. Precei vajag nosaukuma izteiksmi (`match`), ticamu cenu robežas (`range`) un produktu lapu adreses. Veikalam vajag nolasīšanas veidu (`strategy`); parasti der `jsonld` vai `meta`. Pēc izmaiņu saglabāšanas cenas tiek savāktas uzreiz.
+Papildini `config.yaml`; faila sākumā ir paskaidrots katrs lauks. Precei vajag nosaukuma pazīmi (`match`), aptuveno cenu (`ref`) un produktu lapu adreses. Veikalam vajag nolasīšanas veidu (`strategy`); parasti der `jsonld` vai `meta`. Pēc izmaiņu saglabāšanas cenas tiek savāktas uzreiz.
 
 ## Kur ir dati
 
-- `data/prices.csv`: visa vēsture, viena rinda precei veikalā dienā. `source` ir `auto`, ja cenu nolasīja trekeris; `manual` vari lietot rindām, ko pievieno pats.
-- `data/status.json`: pēdējās palaišanas laiks un kļūdas. Tās redzamas arī lapas apakšā.
+- `data/prices.csv`: visa vēsture. Viena rinda ir laika posms (`first`-`last`), kurā cena un pieejamība veikalā nemainījās.
+- `data/status.json`: pēdējās palaišanas laiks un kļūdas. Tās redzamas arī lapas apakšā, veikalu tabulā.
+- `docs/index.html`: gatavā lapa. To katrreiz pārbūvē no `tracker/sablons.html`, tāpēc labo veidni, nevis šo failu.
+
+## Poga "Atjaunot"
+
+Tā palaiž savākšanu no lapas. Pirmajā reizē jāievada GitHub atslēga, kam ir tikai šī repozitorija Actions atļauja; tā glabājas tikai tavā pārlūkā. Bez atslēgas to pašu var izdarīt GitHub sadaļā Actions.
 
 ## Kā cenas tiek pārbaudītas
 
-Pirms ierakstīšanas trekeris salīdzina preces nosaukumu un cenu ar `config.yaml`. Komplekti, lietotas preces un neticamas cenas netiek ierakstītas. Ja veikals nav nolasīts 7 dienas, tā cena vairs neskaitās "zemākā tagad".
+Pirms ierakstīšanas trekeris salīdzina preces nosaukumu un cenu ar `config.yaml`. Komplekti, lietotas preces un neticamas cenas netiek ierakstītas. Ja prece veikalā nav nolasīta 7 dienas, tās cena vairs neskaitās zemākā.
 
 ## Ierobežojumi
 
 - Tiek ņemta lapā publiski redzamā cena. Lojalitātes programmu cenas, kuponi un piegāde nav ieskaitīti.
-- Trekeris ievēro `robots.txt` un pauzes, un neapiet robotu aizsardzību. Tāpēc nav iekļauti 1a.lv un KurPirkt.lv, bet 220.lv, RD Electronics, Photopoint un AiO.lv ir sagatavoti `config.yaml` un izslēgti (`enabled: false`), jo GitHub serverus noraida.
+- Trekeris ievēro `robots.txt` un pauzes, un neapiet robotu aizsardzību. Tāpēc nav iekļauti 1a.lv, KurPirkt.lv un B&H Photo, bet 220.lv, RD Electronics, Photopoint un AiO.lv ir sagatavoti `config.yaml` un izslēgti (`enabled: false`), jo GitHub serverus noraida.
 - Ja veikals maina lapas uzbūvi vai produkta adresi, attiecīgais ieraksts jāatjauno `config.yaml`.
 
 ## Darbināšana savā datorā
 
 ```bash
 pip install -r requirements.txt pytest
-python -m tracker                      # savākt cenas
+python -m tracker                      # savākt cenas un pārbūvēt docs/index.html
 python -m pytest                       # testi
-python -m http.server -d docs 8000     # lapa: http://localhost:8000
+
 ```

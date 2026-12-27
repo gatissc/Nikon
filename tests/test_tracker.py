@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from tracker import extract
-from tracker.__main__ import ROOT, find_alerts, load_config, main, merge, shop_link
+from tracker.__main__ import ROOT, best_offer, find_alerts, load_config, main, merge, shop_link
 from tracker.extract import ExtractError, Offer, to_price, verify
 from tracker.fetch import Fetcher, FetchError
 
@@ -64,27 +64,53 @@ def test_fotofoto():
         extract.fotofoto(page + '<span class="kaina">9.00 €</span>')
 
 
+def ok(pid, title):
+    verify(Offer(title, D(P[pid]["ref"])), P[pid])
+
+
 @pytest.mark.parametrize("pid,title", [
-    ("z6iii", "Z6 III Body"), ("z6iii", "Nikon Z6 III Body Mirrorless Camera 24.5MP 6K Video 1890"),
-    ("z5ii", "MILC Body Nikon Z5 II 24.5 MP"), ("z5ii", "Z5 II Black"),
-    ("z50ii", "Digitālā fotokamera Nikon Z50 II (Z 50 II), (Z50II)"),
+    ("z6iii", "Z6 III Body"), ("z6iii", "NIKON Z6 III Mirrorless Digital Camera (Body Only)"),
+    ("z5ii", "MILC Body Nikon Z5 II 24.5 MP"), ("z5iic", "Nikon Z5 II C Body(black)"),
+    ("z50ii", "Digitālā fotokamera Nikon Z50 II (Z 50 II), (Z50II)"), ("z30", "Nikon Z 30 Body"),
     ("zf", "Nikon Z f (ZF) Body Black"), ("z9", "Digitālā fotokamera Nikon Z 9 Body, black"),
     ("zr", "Nikon ZR Body Full Frame cinema camera, 24.5Mp, 6K R3D"),
-    ("z24-120f4", "Nikon Nikkor Z 24-120mm f/4.0 S lens"),
-    ("z180-600", "NIKKOR Z 180-600mm f/5.6-6.3 VR")])
+    ("z24-120-f4", "Nikon Nikkor Z 24-120mm f/4.0 S lens"), ("z24-70-f4", "Nikon Nikkor Z 24-70mm 1:4 S"),
+    ("z180-600-f5.6-6.3", "NIKKOR Z 180-600mm f/5.6-6.3 VR"), ("z35-f1.8", "Nikon Nikkor Z 35mm 1:1,8 S"),
+    ("z24-200-f4-6.3", "Nikon Z 24-200mm f4,0-6,3 VR"), ("z40-f2-se", "Nikon Nikkor Z 40mm f2,0 SE"),
+    ("z40-f2", "Nikon NIKKOR Z 40mm f/2 Nikon Z-mount"), ("z35-f1.2", "Nikon Nikkor Z 35mm 1.2 S Wide Angle Lens"),
+    ("z70-200-f2.8-ii", "Nikon NIKKOR Z 70-200mm f/2.8 VR S II"), ("ftz-ii", "Nikon FTZ II Mount Adapter"),
+    ("tc-1.4x", "Nikon Z Teleconverter TC-1.4x"), ("tc-2x", "Nikon Z TC-2x Teleconverter")])
 def test_accepts_right_product(pid, title):
-    verify(Offer(title, D(sum(P[pid]["range"]) // 2)), P[pid])
+    ok(pid, title)
 
 
 @pytest.mark.parametrize("pid,title", [
     ("z6iii", "TELESIN Chest Mount for Sports Cameras"),  # īsts gadījums: adrese pārgāja citai precei
-    ("z6iii", "Nikon Z6 II Body"), ("z5ii", "Nikon Z50 II body"), ("zf", "Nikon Z fc Body"),
+    ("z6iii", "Nikon Z6 II Body"), ("z6ii", "Nikon Z6 III Body"), ("z5ii", "Nikon Z50 II body"),
+    ("z5ii", "Nikon Z5 IIC Mirrorless Camera Body"), ("zf", "Nikon Z fc Body"), ("z5", "Nikon Z5 II Body"),
     ("z6iii", "Nikon Z6 III + FTZ II"), ("z6iii", "Nikon Z6 III Kit 24-200mm"),
     ("z8", "Nikon Z8 Mirrorless Camera Body with NIKKOR Z 24-120mm f/4 S Lens"),
-    ("z8", "Nikon Z8 body (used)"), ("z8", "Nikon Z8 Gehäuse Einzelstück"), ("z24-120f4", "Nikon Z8 Body + Z 24-120mm")])
+    ("z8", "Nikon Z8 body (used)"), ("z8", "Nikon Z8 Gehäuse Einzelstück"),
+    ("z24-120-f4", "Nikon Z8 Body + Z 24-120mm f/4"), ("z24-50-f4-6.3", "Nikon Z5 NIKKOR Z 24-50mm f4-6.3"),
+    ("z24-70-f2.8", "Nikon NIKKOR Z 24-70mm f/2.8 S II"), ("z24-70-f2.8-ii", "Nikon NIKKOR Z 24-70mm f/2.8 S"),
+    ("z24-70-f4", "Nikon NIKKOR Z 24-70mm f/2.8 S"), ("z28-f2.8", "Nikon NIKKOR Z 17-28mm f/2.8"),
+    ("z28-f2.8", "Nikon NIKKOR Z 28mm f/2.8 SE"), ("z50-f1.8", "Nikon Nikkor AF 50mm f/1.8D"),
+    ("z50-f1.8", "Nikon NIKKOR Z 50mm f/1.4"), ("z50-f2.8", "Nikon NIKKOR Z DX 16-50mm f/2.8 VR")])
 def test_rejects_wrong_product(pid, title):
     with pytest.raises(ExtractError, match="cita prece"):
-        verify(Offer(title, D(sum(P[pid]["range"]) // 2)), P[pid])
+        ok(pid, title)
+
+
+def test_every_product_name_matches_only_itself():
+    def fits(title, p):
+        try:
+            verify(Offer(title, D(p["ref"])), p)
+            return True
+        except ExtractError:
+            return False
+    for a in P.values():
+        title = a["name"] + (" Body" if a["kind"] == "body" else "")
+        assert [b["id"] for b in P.values() if fits(title, b)] == [a["id"]]
 
 
 def test_rejects_absurd_price():
@@ -92,25 +118,43 @@ def test_rejects_absurd_price():
         verify(Offer("Nikon Z8 Body", D("19.44")), P["z8"])
 
 
-def row(date, price, shop="aio"):
-    return {"date": date, "product": "z8", "shop": shop, "price": price, "regular_price": "", "source": "auto"}
+def row(first, price, shop="aio", last=None, stock="ir"):
+    return {"product": "z8", "shop": shop, "first": first, "last": last or first, "price": price,
+            "regular_price": "", "stock": stock}
 
 
-def test_merge_keeps_one_row_per_day():
-    assert [r["price"] for r in merge([row("2027-01-01", "10")], [row("2027-01-01", "9")])] == ["9"]
+def spans(rows):
+    return [(r["first"][-2:], r["last"][-2:], r["price"]) for r in rows]
+
+
+def test_merge_runs():
+    h = merge([row("2027-01-01", "10")], [row("2027-01-02", "10.00")])
+    assert spans(h) == [("01", "02", "10")]                                 # tā pati cena: posms pagarinās
+    h = merge(h, [row("2027-01-02", "9")])
+    assert spans(h) == [("01", "01", "10"), ("02", "02", "9")]              # mainījās tajā pašā dienā
+    h = merge(h, [row("2027-01-02", "8")])
+    assert spans(h) == [("01", "01", "10"), ("02", "02", "8")]
+    h = merge(h, [row("2027-01-05", "8", stock="nav")])
+    assert spans(h)[-1] == ("05", "05", "8") and len(h) == 3                # mainījās pieejamība
+    assert len(merge(h, [row("2027-01-05", "8", "erhardt")])) == 4
 
 
 def test_alerts():
     old = [row("2027-01-01", "3000"), row("2027-01-01", "2500", "220")]
-    assert not find_alerts(old, [row("2027-01-02", "2990")], 5)         # neliels kritums, nav zemākā
+    assert not find_alerts(old, [row("2027-01-02", "2990")], 5)             # neliels kritums, nav zemākā
     a, = find_alerts(old, [row("2027-01-02", "2800")], 5)
     assert not a["lowest"]
     a, = find_alerts(old, [row("2027-01-02", "2470", "220")], 5)
     assert a["lowest"]
     assert not find_alerts(old, [row("2027-01-02", "2495", "220")], 5)
-    again = old + [row("2027-01-02", "2800")]
-    assert not find_alerts(again, [row("2027-01-02", "2800")], 5)       # tajā pašā dienā neatkārto
+    assert not find_alerts(old, [row("2027-01-02", "2000", stock="nav")], 5)
+    assert not find_alerts(old, [row("2027-01-02", "3000")], 5)
     assert not find_alerts([], [row("2027-01-02", "1")], 5)
+
+
+def test_stock():
+    page = '<h1>x</h1><meta property="product:price:amount" content="1,379.00"><meta property="product:availability" content="%s">'
+    assert [extract.meta(page % v).stock for v in ("in stock", "out of stock", "preorder", "?")] == ["ir", "nav", "pasūtāma", ""]
 
 
 class Resp:
@@ -147,6 +191,17 @@ def test_blocked_shop():
     assert len(web.seen) == 2      # robots.txt un viena lapa; pēc atteikuma vairs neprasa
 
 
+def test_cheapest_available_listing_wins():
+    pages = {"a": Offer("Nikon Z8 Body", D(3000)), "b": Offer("Nikon Z8 Body", D(2800), stock="nav"),
+             "c": Offer("Nikon Z8 Body", D(2900)), "d": Offer("Cits", D(2700))}
+
+    class F:
+        get = staticmethod(pages.get)
+    assert best_offer(lambda o: o, F, P["z8"], ["a", "b", "c", "d"])[0] == "c"
+    with pytest.raises(ExtractError):
+        best_offer(lambda o: o, F, P["z8"], ["d"])
+
+
 def test_links_and_config():
     assert shop_link(P["z8"]["urls"]["mpphoto"]) == "https://mpphoto.lv/products/nikon-z8-body/"
     for p in CONFIG["products"]:
@@ -155,7 +210,7 @@ def test_links_and_config():
 
 
 def test_failed_run_keeps_history(tmp_path):
-    for d in ("data", "docs"):
+    for d in ("data", "tracker"):
         shutil.copytree(ROOT / d, tmp_path / d)
     shutil.copy(ROOT / "config.yaml", tmp_path)
     before = (tmp_path / "data/prices.csv").read_text().splitlines()
@@ -163,7 +218,8 @@ def test_failed_run_keeps_history(tmp_path):
     class Down:
         def get(self, url):
             raise FetchError("nav savienojuma")
-    assert main([], tmp_path, Down()) == 1
+    assert main([], tmp_path, Down) == 1
     assert sorted((tmp_path / "data/prices.csv").read_text().splitlines()) == sorted(before)
-    site = json.loads((tmp_path / "docs/data/data.json").read_text())
-    assert len(site["errors"]) == sum(len(p["urls"]) for p in load_config(ROOT / "config.yaml")["products"])
+    status = json.loads((tmp_path / "data/status.json").read_text())
+    assert len(status["errors"]) == sum(len(p["urls"]) for p in load_config(ROOT / "config.yaml")["products"])
+    assert "/*DATI*/" not in (tmp_path / "docs/index.html").read_text()

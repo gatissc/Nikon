@@ -1,4 +1,18 @@
 {
- "last_run": "2026-12-26T20:51:59+00:00",
- "errors": []
+ "last_run": "2026-12-27T05:06:12+00:00",
+ "errors": [
+  {
+   "product": "z24-50-f4-6.3",
+   "shop": "erhardt",
+   "error": "lapā nav schema.org cenas"
+  }
+ ],
+ "chosen": {
+  "zfc/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/21681-nikon-z-fc-mirrorless-camera-body-black---209-mp-uhd-4k-voa090ae.html",
+  "z50ii/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/42896-nikon-z50-ii-mirrorless-camera-body-209mp-4k-video-1784.html",
+  "z14-24-f2.8/masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/33789-nikon-nikkor-z-14-24mm-f28-s.html",
+  "z24-120-f4/masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/3983-nikon-nikkor-z-24-120mm-f4-s-lens-jma714da-zoom-lens-jma714da.html",
+  "z105-f2.8/masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/43811-nikon-nikkor-z-mc-105mm-f28-vr-s-macro.html",
+  "z16-50-f3.5-6.3/masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/17439-nikon-nikkor-z-dx-16-50mm-f35-63-vr.html"
+ }
 }

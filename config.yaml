@@ -7,135 +7,479 @@
 #   aio_md    - aio.lv teksta datu lapa (.md)
 #   woo_api   - WooCommerce publiskais veikala API
 #   fotofoto  - fotofoto.lt lapas uzbūve
+# import: true   - veikals preces ieved no valsts ārpus ES; lapā šos veikalus var paslēpt
 # enabled: false - veikals netiek apmeklēts un lapā nav redzams
 
 settings:
-  delay_seconds: 3          # pauze starp pieprasījumiem vienam veikalam
+  delay_seconds: 3          # pauze starp pieprasījumiem vienam veikalam (robots.txt var prasīt vairāk)
   alert_drop_percent: 5     # paziņot, ja cena kopš iepriekšējās reizes kritusies vismaz tik
 
 shops:
-  mpphoto:    {name: mpPhoto,        strategy: woo_api}
-  masterfoto: {name: Master Foto,    strategy: meta}
-  fotofoto:   {name: FotoFoto.lt,    strategy: fotofoto}
-  erhardt:    {name: Foto Erhardt,   strategy: jsonld}
+  mpphoto:     {name: mpPhoto,      country: Latvija,  home: "https://mpphoto.lv/",             strategy: woo_api}
+  masterfoto:  {name: Master Foto,  country: Latvija,  home: "https://www.masterfoto.lv/",      strategy: meta}
+  fotofoto:    {name: FotoFoto.lt,  country: Lietuva,  home: "https://www.fotofoto.lt/",        strategy: fotofoto}
+  erhardt:     {name: Foto Erhardt, country: Vācija,   home: "https://www.foto-erhardt.de/",    strategy: jsonld}
+  einfin:      {name: E-Infinity,   country: Lielbritānija, home: "https://www.e-infin.com/eu/", strategy: meta, import: true,
+                note: "Lapā norādīts, ka ievedmuitas nodoklis ir iekļauts; veikala 12 mēnešu garantija."}
+  camerasdori: {name: CamerasDori,  country: Honkonga, home: "https://camerasdori.com/eu/", strategy: jsonld, import: true,
+                note: "Pēc veikala norādēm ES klientiem papildu nodokļu nav; 18 mēnešu veikala, nevis ražotāja garantija."}
   # Šie veikali 2026-12-26 GitHub serveru pieprasījumus noraidīja ar HTTP 403.
-  "220":      {name: 220.lv,         strategy: jsonld,   enabled: false}
-  rdveikals:  {name: RD Electronics, strategy: og_title, enabled: false}
-  photopoint: {name: Photopoint,     strategy: meta,     enabled: false}
-  aio:        {name: AiO.lv,         strategy: aio_md,   enabled: false}
+  "220":       {name: 220.lv,         country: Latvija,  home: "https://220.lv/",               strategy: jsonld,   enabled: false}
+  rdveikals:   {name: RD Electronics, country: Latvija,  home: "https://www.rdveikals.lv/",     strategy: og_title, enabled: false}
+  photopoint:  {name: Photopoint,     country: Igaunija, home: "https://www.photopoint.ee/",    strategy: meta,     enabled: false}
+  aio:         {name: AiO.lv,         country: Latvija,  home: "https://aio.lv/",               strategy: aio_md,   enabled: false}
 
-# match:   nosaukumā (bez atstarpēm, mazajiem burtiem) jāatrod šī izteiksme
-# range:   ticama cena EUR; ārpus tās rezultāts netiek ierakstīts
+# kind:  body (kamera bez objektīva), lens (objektīvs), other (pārējais)
+# urls:  ja veikalā precei ir vairāki ieraksti, tos raksta sarakstā [a, b]; tiek ņemts lētākais pieejamais
+# match: objektīvam "fokuss diafragma [II] [SE]"; pārējiem regulārā izteiksme nosaukumam bez atstarpēm
+# ref:   aptuvenā cena EUR; cenas zem 45 % vai virs 180 % no tās netiek ierakstītas
 products:
-  - id: z50ii
-    name: Nikon Z50II
-    kind: body
-    match: 'z50ii'
-    range: [450, 1600]
-    urls:
-      mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z50-ii-body
-      masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/42896-nikon-z50-ii-mirrorless-camera-body-209mp-4k-video-1784.html
-      fotofoto: https://www.fotofoto.lt/en/cameras/mirrorless-cameras/nikon-z50-ii-body32283
-      erhardt: https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-z50ii-gehaeuse.html
-      "220": https://220.lv/lv/mobilie-telefoni-un-plansetdatori/foto-un-video-kameras/digitalas-fotokameras/digitala-fotokamera-nikon-z50-ii-z-50-ii-z50?id=68274623
-      photopoint: https://www.photopoint.ee/en/cameras/5603093-nikon-z50-ii-body
-      aio: https://aio.lv/en/product--nikon-voa150ae--11395212.md
-
-  - id: z5ii
-    name: Nikon Z5II
-    kind: body
-    match: 'z5ii'
-    range: [800, 2600]
-    urls:
-      mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z5-ii-body
-      masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/59513-nikon-z5ii-body.html
-      fotofoto: https://www.fotofoto.lt/en/cameras/mirrorless-cameras/nikon-z5-ii-body32774
-      erhardt: https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-z5ii-gehaeuse.html
-      rdveikals: https://www.rdveikals.lv/products/lv/520/762386/sort/5/filter/0_0_0_0/Z5-II-Black-hibr%C4%ABdkamera.html
-      photopoint: https://www.photopoint.ee/en/cameras/6072603-nikon-z5-ii-body
-      aio: https://aio.lv/en/product--nikon-voa170ae--11433507.md
-
-  - id: z6iii
-    name: Nikon Z6III
-    kind: body
-    match: 'z6iii'
-    range: [1000, 3400]
-    urls:
-      mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z6-iii-body
-      masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/5711-nikon-z6-iii-body-mirrorless-camera-245mp-6k-video-1890.html
-      fotofoto: https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z6-iii-body
-      erhardt: https://www.foto-erhardt.de/kameras/vollformat-kameras/nikon-z6-iii-gehaeuse.html
-      rdveikals: https://www.rdveikals.lv/products/lv/520/654713/sort/5/filter/0_0_0_0/Z6-III-Body-hibr%C4%ABdkamera.html
-      photopoint: https://www.photopoint.ee/en/cameras/4906673-nikon-z6-iii-body
-      aio: https://aio.lv/en/product--nikon-voa130ae--11395211.md
-
-  - id: zf
-    name: Nikon Zf
-    kind: body
-    match: 'zf(?!c)'
-    range: [900, 3000]
-    urls:
-      mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z-f-body
-      masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/59393-nikon-zf-body-black-fullframe-retro-z-f-mirrorless-camera.html
-      fotofoto: https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z-f-body
-      erhardt: https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-z-f-gehaeuse.html
-      "220": https://220.lv/lv/mobilie-telefoni-un-plansetdatori/foto-un-video-kameras/digitalas-fotokameras/digitala-fotokamera-nikon-zf?id=27637856
-      photopoint: https://www.photopoint.ee/en/cameras/4167684-nikon-z-f-zf-body-black
-
-  - id: z8
-    name: Nikon Z8
-    kind: body
-    match: 'z8'
-    range: [1600, 5500]
-    urls:
-      mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z8-body
-      masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/52603-nikon-z8-body-457-mpix-full-frame-mirrorless-camera.html
-      fotofoto: https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z8-body
-      erhardt: https://www.foto-erhardt.de/kameras/vollformat-kameras/nikon-z8-gehaeuse.html
-      "220": https://220.lv/lv/mobilie-telefoni-un-plansetdatori/foto-un-video-kameras/digitalas-fotokameras/digitala-fotokamera-nikon-z8-korpuss?id=34105487
-      photopoint: https://www.photopoint.ee/en/cameras/3915230-nikon-z8-body-black
-
-  - id: z9
-    name: Nikon Z9
-    kind: body
-    match: 'z9'
-    range: [2400, 7500]
-    urls:
-      mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z9-body
-      masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/54714-nikon-z9-mirrorless-camera-body-457mp-8k-video-20fps.html
-      fotofoto: https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z9-body
-      "220": https://220.lv/lv/mobilie-telefoni-un-plansetdatori/foto-un-video-kameras/digitalas-fotokameras/digitala-fotokamera-nikon-z-9-body-black?id=14094777
-
-  - id: zr
-    name: Nikon ZR
-    kind: body
-    match: 'nikonzr'
-    range: [1000, 3200]
-    urls:
-      mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-zr-body
-      masterfoto: https://www.masterfoto.lv/en/mirrorless-cameras/59774-nikon-zr-body-full-frame-cinema-camera-245mp-6k-r3d-4k-raw-75-stops-32-bit-float.html
-
-  - id: z24-120f4
-    name: Nikkor Z 24-120mm f/4 S
-    kind: lens
-    match: '24-120mm'
-    range: [550, 1900]
-    urls:
-      mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-24-120mm-f-4-s
-      masterfoto: https://www.masterfoto.lv/lv/mirrorless-objektivi/52091-nikon-nikkor-z-24120mm-f4-s-wide-telephoto-zoom-lens.html
-      fotofoto: https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/nikon-objektyvas-nikkor-z-24-120mm-f-4-s
-      erhardt: https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-24-120mm-f4-s.html
-      "220": https://220.lv/lv/mobilie-telefoni-plansetdatori-foto/foto-un-video-kameras/objektivi/objektivs-nikon-nikkor-z-24-120mm-f4-s?id=14082780
-      photopoint: https://www.photopoint.ee/en/lenses/2351993-nikon-nikkor-z-24-120mm-f-40-s-lens
-
-  - id: z180-600
-    name: Nikkor Z 180-600mm f/5.6-6.3 VR
-    kind: lens
-    match: '180-600mm'
-    range: [950, 3000]
-    urls:
-      mpphoto: https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-180-600mm-f-5-6-6-3-vr
-      masterfoto: https://www.masterfoto.lv/en/mirrorless-lenses/54876-nikkor-z-180-600mm-f56-63-vr.html
-      fotofoto: https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/nikon-objektyvas-nikkor-z-180-600mm-f-5-6-6-3-vr
-      erhardt: https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-180-600mm-f5-6-6-3-vr.html
-      photopoint: https://www.photopoint.ee/en/lenses/3853646-nikon-nikkor-z-180-600mm-f-56-63-vr-lens
+  - {id: "z30", name: "Nikon Z30", kind: body, match: "z30(?!\\d)", ref: 600, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/33078-nikon-z-30-mirrorless-camera-body-209mp-4k-video-voa110ae.html",
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z-30-body",
+      "erhardt": "https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-z30-gehaeuse.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z30-mirrorless-digital-camera-body",
+      "einfin": "https://www.e-infin.com/eu/item/11138/nikon_z30_mirrorless_digital_camera_(body_only)"}}
+  - {id: "zfc", name: "Nikon Z fc", kind: body, match: "zfc", ref: 880, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-cameras/21681-nikon-z-fc-mirrorless-camera-body-black---209-mp-uhd-4k-voa090ae.html",
+        "https://www.masterfoto.lv/en/mirrorless-cameras/40858-nikon-z-fc-mirrorless-camera-body-silver-209-mp-voa090ae.html"],
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z-fc-body",
+      "erhardt": "https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-zfc-gehaeuse.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-zfc-mirrorless-digital-camera-body-black",
+      "einfin": "https://www.e-infin.com/eu/item/4261/nikon_z_fc_mirrorless_digital_camera_(body_only)_(silver)"}}
+  - {id: "z50", name: "Nikon Z50", kind: body, match: "z50(?!i|\\d)", ref: 680, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z50-body",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/33048-nikon-z50-body.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z50-mirrorless-digital-camera-body"}}
+  - {id: "z50ii", name: "Nikon Z50II", kind: body, match: "z50ii", ref: 880, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z50-ii-body",
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-cameras/52081-nikon-z50ii-body.html",
+        "https://www.masterfoto.lv/en/mirrorless-cameras/42896-nikon-z50-ii-mirrorless-camera-body-209mp-4k-video-1784.html"],
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z50-ii-body",
+      "erhardt": "https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-z50ii-gehaeuse.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z50-ii-digital-camera-body",
+      "220": "https://220.lv/lv/mobilie-telefoni-un-plansetdatori/foto-un-video-kameras/digitalas-fotokameras/digitala-fotokamera-nikon-z50-ii-z-50-ii-z50?id=68274623",
+      "photopoint": "https://www.photopoint.ee/en/cameras/5603093-nikon-z50-ii-body",
+      "aio": "https://aio.lv/en/product--nikon-voa150ae--11395212.md"}}
+  - {id: "z70", name: "Nikon Z70", kind: body, match: "z70(?!-|\\d)", ref: 2450, urls: {
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z70-body",
+      "erhardt": "https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-z70-gehaeuse.html",
+      "camerasdori": "https://camerasdori.com/eu/product/preorder-nikon-z70-mirrorless-camera-body"}}
+  - {id: "z5", name: "Nikon Z5", kind: body, match: "z5(?!i|0|\\d)", ref: 850, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z5-body",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/33580-nikon-z5-body-mirrorless-camera-243mp-full-frame.html",
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z5-body",
+      "erhardt": "https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-z5-gehaeuse.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z5-mirrorless-digital-camera-body",
+      "einfin": "https://www.e-infin.com/eu/item/4163/nikon_z5_mirrorless_digital_camera_(body_only)"}}
+  - {id: "z5ii", name: "Nikon Z5II", kind: body, match: "z5ii(?!c)", ref: 1550, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z5-ii-body",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/59513-nikon-z5ii-body.html",
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z5-ii-body",
+      "erhardt": "https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-z5ii-gehaeuse.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z5-ii-mirrorless-digital-camera-body",
+      "einfin": "https://www.e-infin.com/eu/item/19499/nikon_z5_ii_mirrorless_digital_camera_(body_only)",
+      "rdveikals": "https://www.rdveikals.lv/products/lv/520/762386/sort/5/filter/0_0_0_0/Z5-II-Black-hibr%C4%ABdkamera.html",
+      "photopoint": "https://www.photopoint.ee/en/cameras/6072603-nikon-z5-ii-body",
+      "aio": "https://aio.lv/en/product--nikon-voa170ae--11433507.md"}}
+  - {id: "z5iic", name: "Nikon Z5IIC", kind: body, match: "z5iic", ref: 1400, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/61821-nikon-z5-iic-mirrorless-camera-black.html",
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z5-ii-c-bodyblack",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z5-iic-digital-camera-body--black",
+      "einfin": "https://www.e-infin.com/eu/item/21912/nikon_z5_iic_mirrorless_camera_body_only_(black)"}}
+  - {id: "z6ii", name: "Nikon Z6II", kind: body, match: "z6ii(?!i)", ref: 1250, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z6-ii-body",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/5974-nikon-z6-ii-body.html",
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z6-ii-body",
+      "erhardt": "https://www.foto-erhardt.de/kameras/vollformat-kameras/nikon-z6-ii-gehaeuse.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z6-ii-mirrorless-digital-camera-body"}}
+  - {id: "z6iii", name: "Nikon Z6III", kind: body, match: "z6iii", ref: 1850, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z6-iii-body",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/5711-nikon-z6-iii-body-mirrorless-camera-245mp-6k-video-1890.html",
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z6-iii-body",
+      "erhardt": "https://www.foto-erhardt.de/kameras/vollformat-kameras/nikon-z6-iii-gehaeuse.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z6-iii-mirrorless-digital-camera-body",
+      "einfin": "https://www.e-infin.com/eu/item/16436/nikon_z6_iii_mirrorless_digital_camera_(body_only)",
+      "rdveikals": "https://www.rdveikals.lv/products/lv/520/654713/sort/5/filter/0_0_0_0/Z6-III-Body-hibr%C4%ABdkamera.html",
+      "photopoint": "https://www.photopoint.ee/en/cameras/4906673-nikon-z6-iii-body",
+      "aio": "https://aio.lv/en/product--nikon-voa130ae--11395211.md"}}
+  - {id: "z7ii", name: "Nikon Z7II", kind: body, match: "z7ii", ref: 1850, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z7-ii-body",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/32493-nikon-z7-ii-body.html",
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z7-ii-body",
+      "erhardt": "https://www.foto-erhardt.de/kameras/vollformat-kameras/nikon-z7-ii-gehaeuse.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z7-ii-mirrorless-digital-camera-body",
+      "einfin": "https://www.e-infin.com/eu/item/4196/nikon_z7_ii_mirrorless_digital_camera_(body_only)"}}
+  - {id: "zf", name: "Nikon Zf", kind: body, match: "zf(?!c)", ref: 1750, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z-f-body",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/59393-nikon-zf-body-black-fullframe-retro-z-f-mirrorless-camera.html",
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z-f-body",
+      "erhardt": "https://www.foto-erhardt.de/kameras/systemkameras/nikon-systemkameras/nikon-z-f-gehaeuse.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-zf-mirrorless-digital-camera-body-black",
+      "einfin": "https://www.e-infin.com/eu/item/13708/nikon_z_f_mirrorless_digital_camera_(body_only)",
+      "220": "https://220.lv/lv/mobilie-telefoni-un-plansetdatori/foto-un-video-kameras/digitalas-fotokameras/digitala-fotokamera-nikon-zf?id=27637856",
+      "photopoint": "https://www.photopoint.ee/en/cameras/4167684-nikon-z-f-zf-body-black"}}
+  - {id: "z8", name: "Nikon Z8", kind: body, match: "z8(?!\\d)", ref: 3000, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z8-body",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/52603-nikon-z8-body-457-mpix-full-frame-mirrorless-camera.html",
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z8-body",
+      "erhardt": "https://www.foto-erhardt.de/kameras/vollformat-kameras/nikon-z8-gehaeuse.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z8-mirrorless-camera-body",
+      "einfin": "https://www.e-infin.com/eu/item/12901/nikon_z8_mirrorless_digital_camera_(body_only)",
+      "220": "https://220.lv/lv/mobilie-telefoni-un-plansetdatori/foto-un-video-kameras/digitalas-fotokameras/digitala-fotokamera-nikon-z8-korpuss?id=34105487",
+      "photopoint": "https://www.photopoint.ee/en/cameras/3915230-nikon-z8-body-black"}}
+  - {id: "z9", name: "Nikon Z9", kind: body, match: "z9(?!\\d)", ref: 4500, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z9-body",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/54714-nikon-z9-mirrorless-camera-body-457mp-8k-video-20fps.html",
+      "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/nikon-z9-body",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z9-mirrorless-digital-camera-body",
+      "einfin": "https://www.e-infin.com/eu/item/4303/nikon_z9_mirrorless_digital_camera_(body_only)",
+      "220": "https://220.lv/lv/mobilie-telefoni-un-plansetdatori/foto-un-video-kameras/digitalas-fotokameras/digitala-fotokamera-nikon-z-9-body-black?id=14094777"}}
+  - {id: "zr", name: "Nikon ZR", kind: body, match: "nikonzr", ref: 1950, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-zr-body",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/59774-nikon-zr-body-full-frame-cinema-camera-245mp-6k-r3d-4k-raw-75-stops-32-bit-float.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-zr-cinema-camera-body",
+      "einfin": "https://www.e-infin.com/eu/item/20094/nikon_zr_cinema_camera_(body_only)"}}
+  - {id: "z14-24-f2.8", name: "Nikkor Z 14-24mm f/2.8 S", kind: lens, match: "14-24 2.8", ref: 1800, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-14-24mm-f-2-8-s",
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/33789-nikon-nikkor-z-14-24mm-f28-s.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/52086-nikon-nikkor-z-14-24mm-f28-s-ultra-wide-angle-zoom-lens.html"],
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-objektyvai/nikon-objektyvas-z-nikkor-14-24mm-f-2-8-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-14-24mm-f2-8-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-14-24mm-f-2-8-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/4212/nikon_nikkor_z_14-24mm_f/2.8_s_lens"}}
+  - {id: "z14-30-f4", name: "Nikkor Z 14-30mm f/4 S", kind: lens, match: "14-30 4", ref: 1050, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-14-30mm-f-4-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/17365-nikon-nikkor-z-14-30mm-f4-s.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-objektyvai/nikon-objektyvas-z-nikkor-14-30mm-f-4-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-14-30mm-1-4-0-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-14-30mm-f-4-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/3851/nikon_nikkor_z_14-30mm_f/4_s_lens"}}
+  - {id: "z17-28-f2.8", name: "Nikkor Z 17-28mm f/2.8", kind: lens, match: "17-28 2.8", ref: 900, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-17-28mm-f-2-8",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/32538-nikon-nikkor-z-17-28mm-f28-wide-angle-zoom-lens-jma718da.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-nikkor-z-17-28mm-f-2-8",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-17-28mm-f2-8.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-17-28mm-f-2-8-lens",
+      "einfin": "https://www.e-infin.com/eu/item/11657/nikon_nikkor_z_17-28mm_f/2.8_lens"}}
+  - {id: "z24-50-f4-6.3", name: "Nikkor Z 24-50mm f/4-6.3", kind: lens, match: "24-50 4-6.3", ref: 330, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-24-50mm-f-4-6-3",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/33698-nikon-nikkor-z-24-50mm-f4-63.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-nikkor-z-24-50mm-f-4-6-3-lens",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-z-24-50mm-f4-0-6-3.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z-24-50mm-f4-6-3-lens"}}
+  - {id: "z24-70-f4", name: "Nikkor Z 24-70mm f/4 S", kind: lens, match: "24-70 4", ref: 650, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-24-70mm-f-4-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/31163-nikon-nikkor-z-24-70mm-f4-s.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-z-nikkor-24-70mm-f-4-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-24-70mm-1-4-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-24-70mm-f-4-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/3857/nikon_nikkor_z_24-70mm_f/4_s_lens"}}
+  - {id: "z24-70-f2.8", name: "Nikkor Z 24-70mm f/2.8 S", kind: lens, match: "24-70 2.8", ref: 2000, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-24-70mm-f-2-8-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/40535-nikon-nikkor-z-24-70mm-f28-s.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-nikkor-z-24-70mm-f2-8-s",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-24-70mm-f-2-8-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/3841/nikon_nikkor_z_24-70mm_f/2.8_s_lens"}}
+  - {id: "z24-70-f2.8-ii", name: "Nikkor Z 24-70mm f/2.8 S II", kind: lens, match: "24-70 2.8 II", ref: 2300, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-24-70mm-f-2-8-s-ii-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/59757-nikon-nikkor-z-24-70mm-f28-s-ii-lens.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-nikkor-z-24-70mm-f-2-8-s-ii",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-24-70mm-f2-8-s-ii.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-24-70mm-f-2-8-s-ii-lens",
+      "einfin": "https://www.e-infin.com/eu/item/20763/nikon_nikkor_z_24-70mm_f/2.8_s_ii_lens"}}
+  - {id: "z24-105-f4-7.1", name: "Nikkor Z 24-105mm f/4-7.1", kind: lens, match: "24-105 4-7.1", ref: 530, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-24-105mm-f-4-7-1",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-nikkor-z-24-105mm-f-4-7-1",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-24-105mm-f4-7-1.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-24-105mm-f-4-7-1-lens"}}
+  - {id: "z24-120-f4", name: "Nikkor Z 24-120mm f/4 S", kind: lens, match: "24-120 4", ref: 1050, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-24-120mm-f-4-s",
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/52091-nikon-nikkor-z-24-120mm-f4-s-wide-telephoto-zoom-lens.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/3983-nikon-nikkor-z-24-120mm-f4-s-lens-jma714da-zoom-lens-jma714da.html"],
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/nikon-objektyvas-nikkor-z-24-120mm-f-4-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-24-120mm-f4-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-24-120mm-f-4-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/11049/nikon_nikkor_z_24-120mm_f/4_s_lens",
+      "220": "https://220.lv/lv/mobilie-telefoni-plansetdatori-foto/foto-un-video-kameras/objektivi/objektivs-nikon-nikkor-z-24-120mm-f4-s?id=14082780",
+      "photopoint": "https://www.photopoint.ee/en/lenses/2351993-nikon-nikkor-z-24-120mm-f-40-s-lens"}}
+  - {id: "z24-200-f4-6.3", name: "Nikkor Z 24-200mm f/4-6.3 VR", kind: lens, match: "24-200 4-6.3", ref: 730, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-24-200mm-f-4-6-3-vr",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/33530-nikon-nikkor-z-24-200mm-f4-63-vr.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/tele-objektyvai/nikon-objektyvas-nikkor-z-24-200mm-f-4-6-3-vr",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-z-24-200mm-f4-0-6-3-vr.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-24-200mm-f-4-6-3-vr-lens",
+      "einfin": "https://www.e-infin.com/eu/item/4164/nikon_nikkor_z_24-200mm_f/4-6.3_vr_lens"}}
+  - {id: "z28-75-f2.8", name: "Nikkor Z 28-75mm f/2.8", kind: lens, match: "28-75 2.8", ref: 800, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-28-75mm-f-2-8",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/52601-nikon-nikkor-z-28-75mm-f28.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-nikkor-z-28-75mm-f-2-8",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-28-75mm-f2-8.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-28-75mm-f-2-8-lens",
+      "einfin": "https://www.e-infin.com/eu/item/10312/nikon_nikkor_z_28-75mm_f/2.8_lens"}}
+  - {id: "z28-135-f4", name: "Nikkor Z 28-135mm f/4 PZ", kind: lens, match: "28-135 4", ref: 2400, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-28-135mm-f-4-pz",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/52078-nikon-nikkor-z-28-135mm-f4-pz-power-zoom-lens.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-nikkor-z-28-135mm-f-4-pz",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-28-135mm-f4-pz.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-28-135mm-f-4-pz-lens",
+      "einfin": "https://www.e-infin.com/eu/item/19793/nikon_nikkor_z_28-135mm_f/4_pz_lens"}}
+  - {id: "z28-400-f4-8", name: "Nikkor Z 28-400mm f/4-8 VR", kind: lens, match: "28-400 4-8", ref: 1220, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-28-400mm-f-4-8-vr",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/34077-nikon-nikkor-z-28-400mm-f4-8-vr-lens-jma722da.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-nikkor-z-28-400mm-f-4-8-vr",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-28-400mm-f4-0-8-0-vr.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-28-400mm-f-4-8-vr-lens",
+      "einfin": "https://www.e-infin.com/eu/item/16722/nikon_nikkor_z_28-400mm_f/4-8_vr_lens"}}
+  - {id: "z70-180-f2.8", name: "Nikkor Z 70-180mm f/2.8", kind: lens, match: "70-180 2.8", ref: 980, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-70-180mm-f-2-8",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/3207-nikon-nikkor-z-70-180mm-f28-telephoto-zoom-lens-20120.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-70-180mm-f2-8.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-70-180mm-f-2-8-lens",
+      "einfin": "https://www.e-infin.com/eu/item/13512/nikon_nikkor_z_70-180mm_f/2.8_lens"}}
+  - {id: "z70-200-f2.8", name: "Nikkor Z 70-200mm f/2.8 VR S", kind: lens, match: "70-200 2.8", ref: 2150, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-70-200mm-f-2-8-vr-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/33787-nikon-nikkor-z-70-200mm-f28-vr-s.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-70-200mm-f2-8-vr-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-70-200mm-f-2-8-vr-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/4168/nikon_nikkor_z_70-200mm_f/2.8_vr_s_lens"}}
+  - {id: "z70-200-f2.8-ii", name: "Nikkor Z 70-200mm f/2.8 VR S II", kind: lens, match: "70-200 2.8 II", ref: 2850, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-70-200mm-f-2-8-vr-s-ii",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/60157-nikkor-z-70-200mm-f28-vr-s-ii.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-70-200mm-f2-8-vr-s-ii.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-70-200mm-f-2-8-vr-s-ii-lens",
+      "einfin": "https://www.e-infin.com/eu/item/20840/nikon_nikkor_z_70-200mm_f/2.8_vr_s_ii_lens"}}
+  - {id: "z100-400-f4.5-5.6", name: "Nikkor Z 100-400mm f/4.5-5.6 VR S", kind: lens, match: "100-400 4.5-5.6", ref: 2500, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-100-400mm-f-4-5-5-6-vr-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/43790-nikkor-z-100-400-f45-56-vr-s.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-100-400mm-f4-5-5-6-vr-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-100-400mm-f-4-5-5-6-vr-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/4299/nikon_nikkor_z_100-400mm_f/4.5-5.6_vr_s_lens"}}
+  - {id: "z180-600-f5.6-6.3", name: "Nikkor Z 180-600mm f/5.6-6.3 VR", kind: lens, match: "180-600 5.6-6.3", ref: 1750, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-180-600mm-f-5-6-6-3-vr",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/54876-nikkor-z-180-600mm-f56-63-vr.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/nikon-objektyvas-nikkor-z-180-600mm-f-5-6-6-3-vr",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-180-600mm-f5-6-6-3-vr.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-180-600mm-f-5-6-6-3-vr-lens",
+      "einfin": "https://www.e-infin.com/eu/item/13486/nikon_nikkor_z_180-600mm_f/5.6-6.3_vr_lens",
+      "photopoint": "https://www.photopoint.ee/en/lenses/3853646-nikon-nikkor-z-180-600mm-f-56-63-vr-lens"}}
+  - {id: "z120-300-f2.8", name: "Nikkor Z 120-300mm f/2.8 TC VR S", kind: lens, match: "120-300 2.8", ref: 15700, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-120-300mm-f2-8-tc-vr-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-120-300mm-f-2-8-tc-vr-s-lens"}}
+  - {id: "z20-f1.8", name: "Nikkor Z 20mm f/1.8 S", kind: lens, match: "20 1.8", ref: 960, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-20mm-f-1-8-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/4354-nikon-nikkor-z-20mm-f18-s-lens-for-mirrorless-cameras-20093.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-z-nikkor-20mm-f-1-8-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-z-20mm-f1-8-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-20mm-f-1-8-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/4110/nikon_nikkor_z_20mm_f/1.8_s_lens"}}
+  - {id: "z24-f1.8", name: "Nikkor Z 24mm f/1.8 S", kind: lens, match: "24 1.8", ref: 930, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-24mm-f-1-8-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/33050-nikon-nikkor-z-24mm-f18-s.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-z-nikkor-z-24mm-f-1-8-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-24mm-f-1-8-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-24mm-f-1-8-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/4064/nikon_nikkor_z_24mm_f/1.8_s_lens"}}
+  - {id: "z26-f2.8", name: "Nikkor Z 26mm f/2.8", kind: lens, match: "26 2.8", ref: 480, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-26mm-f-2-8",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/41244-nikon-nikkor-z-26mm-f28-pancake-lens-jma108da-jma108da.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-nikkor-z-26mm-f-2-8-pancake",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-26mm-f2-8.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-26mm-f-2-8-lens"}}
+  - {id: "z28-f2.8", name: "Nikkor Z 28mm f/2.8", kind: lens, match: "28 2.8", ref: 215, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-28mm-f-2-8",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/42678-nikkor-z-28mm-f28-lens.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-nikkor-z-28mm-f-2-8",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-28mm-f2-8.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-28mm-f-2-8-lens",
+      "einfin": "https://www.e-infin.com/eu/item/4305/nikon_nikkor_z_28mm_f/2.8_lens"}}
+  - {id: "z28-f2.8-se", name: "Nikkor Z 28mm f/2.8 SE", kind: lens, match: "28 2.8 SE", ref: 270, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-28mm-f-2-8-se-2",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/9782-nikon-nikkor-z-28mm-f28-se-prime-lens-for-z-series-jma107da.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-z-nikkor-z-28mm-f-2-8-se",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-28mm-f2-8-se.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-28mm-f-2-8-se-lens"}}
+  - {id: "z35-f1.2", name: "Nikkor Z 35mm f/1.2 S", kind: lens, match: "35 1.2", ref: 2550, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-35mm-f-1-2-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/52065-nikon-nikkor-z-35mm-12-s-wide-angle-lens.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-nikkor-z-35mm-f-1-2-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-35mm-f1-2-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-35mm-f-1-2-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/19253/nikon_nikkor_z_35mm_f/1.2_s_lens"}}
+  - {id: "z35-f1.4", name: "Nikkor Z 35mm f/1.4", kind: lens, match: "35 1.4", ref: 580, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-35mm-f-1-4",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-nikkor-z-35mm-f-1-4",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-35mm-f1-4.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-35mm-f-1-4-lens",
+      "einfin": "https://www.e-infin.com/eu/item/21471/nikon_nikkor_z_35mm_f/1.4_lens"}}
+  - {id: "z35-f1.8", name: "Nikkor Z 35mm f/1.8 S", kind: lens, match: "35 1.8", ref: 720, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-35mm-f-1-8-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/17311-nikon-nikkor-z-35mm-f18-s.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-z-nikkor-35mm-f-1-8-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-35mm-1-1-8-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-35mm-f-1-8-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/3820/nikon_nikkor_z_35mm_f/1.8_s_lens"}}
+  - {id: "z40-f2", name: "Nikkor Z 40mm f/2", kind: lens, match: "40 2", ref: 230, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-40mm-f-2-nikon-z-mount",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/4254-nikon-nikkor-z-40mm-f2-prime-lens-for-z-mount-cameras-jma106da.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/nikon-nikkor-objektyvas-z-40mm-f-2",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-40mm-f2-0.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-40mm-f-2-lens",
+      "einfin": "https://www.e-infin.com/eu/item/10915/nikon_nikkor_z_40mm_f/2_lens"}}
+  - {id: "z40-f2-se", name: "Nikkor Z 40mm f/2 SE", kind: lens, match: "40 2 SE", ref: 280, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-40mm-f-2-se",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/42296-nikon-nikkor-z-40mm-f2-se-prime-lens-for-z-cameras-jma110da.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-nikkor-z-40mm-f-2-se",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-40mm-f2-0-se.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-40mm-f-2-se-lens"}}
+  - {id: "z50-f1.2", name: "Nikkor Z 50mm f/1.2 S", kind: lens, match: "50 1.2", ref: 1900, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-50mm-f-1-2-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/33918-nikon-nikkor-z-50mm-f12-s.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-z-nikkor-50mm-f-1-2-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-50mm-f1-2-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-50mm-f-1-2-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/4271/nikon_nikkor_z_50mm_f/1.2_s_lens"}}
+  - {id: "z50-f1.4", name: "Nikkor Z 50mm f/1.4", kind: lens, match: "50 1.4", ref: 450, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-50mm-f-1-4",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-nikkor-z-50mm-f-1-4",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-50mm-f1-4.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-50mm-f-1-4-lens"}}
+  - {id: "z50-f1.8", name: "Nikkor Z 50mm f/1.8 S", kind: lens, match: "50 1.8", ref: 470, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-50mm-f-1-8-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/42135-nikon-nikkor-z-50mm-f18-s.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-z-nikkor-50mm-f-1-8-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-50mm-1-1-8-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-50mm-f-1-8-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/3821/nikon_nikkor_z_50mm_f/1.8_s_lens"}}
+  - {id: "z58-f0.95", name: "Nikkor Z 58mm f/0.95 S Noct", kind: lens, match: "58 0.95", ref: 8200, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/17425-nikon-nikkor-z-58mm-f095-s-noct.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-z-58mm-f-0-95-s-noct",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-z-58mm-f0-95-s-noct.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-58mm-f-0-95-s-noct-lens"}}
+  - {id: "z85-f1.2", name: "Nikkor Z 85mm f/1.2 S", kind: lens, match: "85 1.2", ref: 2600, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-85mm-f-1-2-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/30695-nikon-nikkor-z-85mm-f12-s-portrait-lens-for-z-series-jma302da.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-nikkor-z-85mm-f1-2-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-85mm-f1-2-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-85mm-f-1-2-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/13502/nikon_nikkor_z_85mm_f/1.2_s_lens"}}
+  - {id: "z85-f1.8", name: "Nikkor Z 85mm f/1.8 S", kind: lens, match: "85 1.8", ref: 670, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-85mm-f-1-8-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/17427-nikon-nikkor-z-85mm-f18-s.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/tele-fiksuoto-zidinio-objektyvai/nikon-objektyvas-z-nikkor-85mm-f-1-8-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-z-85mm-f1-8-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-85mm-f-1-8-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/4010/nikon_nikkor_z_85mm_f/1.8_s_lens"}}
+  - {id: "z135-f1.8", name: "Nikkor Z 135mm f/1.8 S Plena", kind: lens, match: "135 1.8", ref: 2430, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-135mm-f-1-8-s-plena",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-nikkor-z-135mm-f-1-8-s-plena",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-135mm-f1-8-s-plena.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-135mm-f-1-8-s-plena-lens",
+      "einfin": "https://www.e-infin.com/eu/item/13641/nikon_nikkor_z_135mm_f/1.8_s_plena_lens"}}
+  - {id: "z400-f2.8", name: "Nikkor Z 400mm f/2.8 TC VR S", kind: lens, match: "400 2.8", ref: 13000, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-400mm-f-2-8-tc-vr-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/20970-nikon-nikkor-z-400mm-f28-tc-vr-s-lens-20111.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-400mm-f2-8-tc-vr-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-400mm-f-2-8-tc-vr-s-lens"}}
+  - {id: "z400-f4.5", name: "Nikkor Z 400mm f/4.5 VR S", kind: lens, match: "400 4.5", ref: 3000, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-400mm-f-4-5-vr-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/29663-nikon-nikkor-z-400mm-f45-vr-s-super-telephoto-lens-jma503da.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-z-400mm-f4-5-vr-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-400mm-f-4-5-vr-s-lens",
+      "einfin": "https://www.e-infin.com/eu/item/11074/nikon_nikkor_z_400mm_f/4.5_vr_s_lens"}}
+  - {id: "z600-f4", name: "Nikkor Z 600mm f/4 TC VR S", kind: lens, match: "600 4", ref: 15000, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-600mm-f-4-tc-vr-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/32894-nikon-nikkor-z-600mm-f4-tc-vr-s-lens-20113-20113.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-600mm-f4-tc-vr-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-nikon-z-600mm-f4-tc-vr-s-lens"}}
+  - {id: "z600-f6.3", name: "Nikkor Z 600mm f/6.3 VR S", kind: lens, match: "600 6.3", ref: 5000, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-600mm-f-6-3-vr-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/26162-nikon-nikkor-z-600mm-f63-vr-s-telephoto-lens-jma505da.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/tele-fiksuoto-zidinio-objektyvai/nikon-objektyvas-nikkor-z-600mm-f-6-3-vr-s",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-z-600mm-f6-3-pf-vr-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-600mm-f-6-3-vr-s-lens"}}
+  - {id: "z800-f6.3", name: "Nikkor Z 800mm f/6.3 VR S", kind: lens, match: "800 6.3", ref: 5950, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-800mm-f-6-3-vr-s",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/33436-nikon-nikkor-z-800mm-f63-vr-s-super-telephoto-lens-jma502da.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-800mm-f6-3-vr-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-800mm-f-6-3-s-lens"}}
+  - {id: "z50-f2.8", name: "Nikkor Z MC 50mm f/2.8", kind: lens, match: "50 2.8", ref: 560, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-mc-50mm-f-2-8",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/40847-nikon-nikkor-z-mc-50mm-f28-macro-lens-jma603da-jma603da.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/makro-objektyvai/nikon-objektyvas-nikkor-z-50mm-f-2-8-vr-s-macro",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-mc-50mm-f2-8.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-mc-50mm-f-2-8-lens",
+      "einfin": "https://www.e-infin.com/eu/item/4260/nikon_nikkor_z_mc_50mm_f/2.8_lens"}}
+  - {id: "z105-f2.8", name: "Nikkor Z MC 105mm f/2.8 VR S", kind: lens, match: "105 2.8", ref: 850, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-mc-105mm-f-2-8-vr-s",
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/43811-nikon-nikkor-z-mc-105mm-f28-vr-s-macro.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/12397-nikon-nikkor-z-mc-105mm-f28-vr-s-micro-lens.html"],
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/makro-objektyvai/nikon-objektyvas-nikkor-z-mc-105mm-f2-8-vr-s-macro",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-mc-105mm-f2-8-vr-s.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z-mc-105mm-f2-8-vr-s-lens"}}
+  - {id: "z12-28-f3.5-5.6", name: "Nikkor Z DX 12-28mm f/3.5-5.6 PZ VR", kind: lens, match: "12-28 3.5-5.6", ref: 340, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-12-28mm-f-3-5-5-6-pz-vr",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/30852-nikon-nikkor-z-dx-12-28mm-f35-56-pz-vr-lens-niz1228pz.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-z-dx-12-28mm-f3-5-5-6-pz-vr.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-12-28mm-f-3-5-5-6-dx-pz-vr-lens",
+      "einfin": "https://www.e-infin.com/eu/item/21472/nikon_nikkor_z_dx_12-28mm_f/3.5-5.6_pz_vr_lens"}}
+  - {id: "z16-50-f2.8", name: "Nikkor Z DX 16-50mm f/2.8 VR", kind: lens, match: "16-50 2.8", ref: 700, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-dx-16-50mm-f-2-8-vr",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-nikkor-z-dx-16-50mm-f-2-8-vr",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-dx-16-50mm-f2-8.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z-16-50mm-f-2-8-vr-lens"}}
+  - {id: "z16-50-f3.5-6.3", name: "Nikkor Z DX 16-50mm f/3.5-6.3 VR", kind: lens, match: "16-50 3.5-6.3", ref: 270, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-dx-16-50mm-f-3-5-6-3-vr",
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/17439-nikon-nikkor-z-dx-16-50mm-f35-63-vr.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/40950-nikon-nikkor-z-dx-16-50mm-f35-63-vr-lens-jma715da.html"],
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-nikkor-z-16-50mm-f-3-5-6-3-vr",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-z-dx-16-50mm-f3-5-6-3-vr.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-16-50mm-f-3-5-6-3-dx-vr-lens--black"}}
+  - {id: "z18-140-f3.5-6.3", name: "Nikkor Z DX 18-140mm f/3.5-6.3 VR", kind: lens, match: "18-140 3.5-6.3", ref: 550, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-dx-18-140mm-f-3-5-6-3-vr",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/3707-nikon-nikkor-z-dx-18-140mm-f35-63-vr-lens-jma713da.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-nikkor-z-dx-18-140mm-f-3-5-6-3-vr",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-dx-18-140mm-f3-5-6-3-vr.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-18-140mm-f3-5-6-3-dx-vr-lens",
+      "einfin": "https://www.e-infin.com/eu/item/11706/nikon_nikkor_z_dx_18-140mm_f/3.5-6.3_vr_lens"}}
+  - {id: "z24-f1.7", name: "Nikkor Z DX 24mm f/1.7", kind: lens, match: "24 1.7", ref: 270, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-dx-24mm-f-1-7",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-nikkor-z-24mm-f1-7-dx",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-dx-24mm-f1-7.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-dx-24mm-f-1-7-lens",
+      "einfin": "https://www.e-infin.com/eu/item/13521/nikon_nikkor_z_dx_24mm_f/1.7_lens"}}
+  - {id: "z50-250-f4.5-6.3", name: "Nikkor Z DX 50-250mm f/4.5-6.3 VR", kind: lens, match: "50-250 4.5-6.3", ref: 340, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-nikkor-z-dx-50-250mm-f-4-5-6-3-vr",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/17452-nikon-nikkor-z-dx-50-250mm-f45-63-vr.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/nikon-objektyvas-nikkor-z-dx-50-250mm-f-4-5-6-3-vr",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-z-dx-50-250mm-f4-5-6-3-vr.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-dx-50-250mm-f-4-5-6-3-vr-lens",
+      "einfin": "https://www.e-infin.com/eu/item/4133/nikon_nikkor_z_dx_50-250mm_f/4.5–6.3_vr_lens"}}
+  - {id: "z35-f1.7", name: "Nikkor Z DX MC 35mm f/1.7", kind: lens, match: "35 1.7", ref: 340, urls: {
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/nikon-objektyvas-nikkor-z-dx-mc-35mm-f-1-7",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/nikon-nikkor-z-dx-35mm-f1-7-makro.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-nikkor-z-dx-mc-35mm-f-1-7-lens"}}
+  - {id: "ftz-ii", name: "Nikon FTZ II adapteris", kind: other, match: "ftzii", ref: 210, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-ftz-mount-adapter-z-mount",
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/42677-nikon-ftz-ii-mount-adapter-f-mount-lenses-to-z-series-camera-bodies.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-ftz-ii-mount-adapter",
+      "einfin": "https://www.e-infin.com/eu/item/4301/nikon_ftz_ii_mount_adapter"}}
+  - {id: "tc-1.4x", name: "Nikon Z TC-1.4x telekonverters", kind: other, match: "tc-?14x|tc-?1[.-]4x", ref: 590, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z-tc-1-4x-teleconverter",
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/33783-nikon-z-teleconverter-tc-14x.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z-teleconverter-tc-1-4x",
+      "einfin": "https://www.e-infin.com/eu/item/4272/nikon_z_teleconverter_tc-1.4x_1.4x_extender"}}
+  - {id: "tc-2x", name: "Nikon Z TC-2.0x telekonverters", kind: other, match: "tc-?20x|tc-?2([.-]0)?x", ref: 600, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-z-tc-2x-teleconverter",
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/41161-nikon-z-teleconverter-tc-20x-for-nikkor-z-lenses-jma904da.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-z-teleconverter-tc-2-0x",
+      "einfin": "https://www.e-infin.com/eu/item/4273/nikon_z_teleconverter_tc-2.0x_2x_extender"}}
+  - {id: "p950", name: "Nikon Coolpix P950", kind: other, match: "coolpixp950", ref: 780, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-coolpix-p950",
+      "masterfoto": "https://www.masterfoto.lv/en/compact-cameras/21718-nikon-coolpix-p950.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-coolpix-p950-digital-camera",
+      "einfin": "https://www.e-infin.com/eu/item/4095/nikon_coolpix_p950_digital_camera"}}
+  - {id: "p1100", name: "Nikon Coolpix P1100", kind: other, match: "coolpixp1100", ref: 1000, urls: {
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-coolpix-p1100",
+      "masterfoto": "https://www.masterfoto.lv/en/compact-cameras/43324-nikon-coolpix-p1100-superzoom-digital-camera-16mp-4k-video-26541.html",
+      "camerasdori": "https://camerasdori.com/eu/product/nikon-coolpix-p1100-digital-camera"}}

@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-27T14:31:25+00:00",
+ "last_run": "2026-12-27T16:03:50+00:00",
  "errors": [
   {
    "product": "s-tamron-150-500-f5-6.7",
@@ -7,24 +7,9 @@
    "error": "API atbildē nav cenas"
   },
   {
-   "product": "c-r",
+   "product": "s-100-400-f4.5",
    "shop": "masterfoto",
-   "error": "lapā ir cita prece: Commlite CM-EF-EOS R Canon EF to Canon RF Adapter"
-  },
-  {
-   "product": "c-r10",
-   "shop": "masterfoto",
-   "error": "lapā ir cita prece: Canon EOS R10 body + MT ADP EF-EOS R"
-  },
-  {
-   "product": "c-75-300-f4-5.6",
-   "shop": "masterfoto",
-   "error": "lapā ir cita prece: Canon RF 75-300mm F4-5-6"
-  },
-  {
-   "product": "c-laowa-27-t2.8-nanomorph",
-   "shop": "masterfoto",
-   "error": "lapā ir cita prece: Laowa Nanomorph 27mm T2.8 Canon RF Mount Adapter"
+   "error": "lapā ir cita prece: Sony FE 100 - 400 F4.5 GM OSS (SEL100400MCW)"
   },
   {
    "product": "s-meike-25-f2",
@@ -72,14 +57,19 @@
    "error": "cena nav norādīta (0 €)"
   },
   {
+   "product": "z35-f1.4",
+   "shop": "camerasdori",
+   "error": "lapa nav atrasta (HTTP 500)"
+  },
+  {
+   "product": "c-laowa-9-f2.8",
+   "shop": "camerasdori",
+   "error": "lapa nav atrasta (HTTP 500)"
+  },
+  {
    "product": "s-a7cr",
    "shop": "camerasdori",
    "error": "neticama cena 1649.00 € (gaidīts 1665-8138 €)"
-  },
-  {
-   "product": "s-laowa-17-f4-ts",
-   "shop": "camerasdori",
-   "error": "lapa nav atrasta (HTTP 500)"
   }
  ],
  "chosen": {
@@ -351,7 +341,13 @@
   "s-laowa-24-f14/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/19773#https://www.venuslens.net/product/laowa-24mm-f-14-2x-macro-probe/",
   "s-laowa-33-f0.95/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/61575#https://www.venuslens.net/product/laowa-argus-33mm-f-0-95-cf-apo-e/",
   "s-laowa-10-f4/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/61504#https://www.venuslens.net/product/laowa-10mm-f-4-cookie-silver-rf-e/",
-  "s-laowa-15-f5/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/52548#https://www.venuslens.net/product/laowa-15mm-f-5-cookie-ff/"
+  "s-laowa-15-f5/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/52548#https://www.venuslens.net/product/laowa-15mm-f-5-cookie-ff/",
+  "c-laowa-10-f2.8-mf/center": "https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Objektivi/#https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Objektivi/10152-10mm-F2-8-Zero-D-FF-Manual-Focus-Canon-RF-mount-pi",
+  "c-laowa-12-f2.8-mf-lite/center": "https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Objektivi/#https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Objektivi/10163-12mm-F-2-8-Lite-Zero-D-FF-14-Blades-Manual-Focus-C",
+  "s-a7c/center": "https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Fotokameras/#https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Fotokameras/3309-Alpha-7C-E-mount-pilna-kadra-fotokamera-ILCE-7C-B",
+  "s-a7c-ii/center": "https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Fotokameras/#https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Fotokameras/4228-ILCE-7CM2-E-mount-pilna-kadra-fotokamera-ILCE-7CM2",
+  "s-a7cr/center": "https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Fotokameras/#https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Fotokameras/4230-ILCE-7CR-E-mount-pilna-kadra-fotokamera-ILCE-7CR-S",
+  "s-viltrox-35-f1.2/center": "https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Objektivi/#https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Objektivi/10925-AF-35mm-F-1-2-LAB-N-Sony-E-mount-pilna-kadra-objek"
  },
  "usd": {
   "rate": 1.0695,

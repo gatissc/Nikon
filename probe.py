@@ -3,49 +3,31 @@ from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 from concurrent.futures import ThreadPoolExecutor
 from tracker.fetch import Fetcher, FetchError
-def mpp():
-    f=Fetcher(3); seen=set(); out=[]
-    for q in ("nikon%20z","z-mount","nikon","nikkor"):
-        for p in range(1,20):
-            try: a=json.loads(f.get(f"https://mpphoto.lv/wp-json/wc/store/v1/products?search={q}&per_page=100&page={p}"))
-            except Exception as e: out.append(f"#mpp {q} {p} {e}"); break
-            for x in a:
-                if x["slug"] in seen: continue
-                seen.add(x["slug"]); out.append("@ mpphoto %s | %s | %s | %s | %s"%(x["slug"],x["name"],x["prices"]["price"],x["is_in_stock"],",".join(c["name"] for c in x.get("categories",[]))))
-            if len(a)<100: break
-        out.append(f"#mpp {q} pages {p} total {len(seen)}")
-    return out
-def lst(shop,bases,nexts,maxp):
-    f=Fetcher(3); seen=set(); out=[]
-    for base in bases:
-        for p in range(1,maxp+1):
-            u=base if p==1 else nexts(base,p); n=0
-            try: b=f.get(u)
-            except FetchError as e: out.append(f"#{shop} FAIL {u} {e}"); break
-            d=BeautifulSoup(b,"html.parser")
-            for a in d.find_all("a",href=True):
-                h=urljoin(u,a["href"]).split("#")[0].split("?")[0]; t=(a.get_text(" ",strip=True) or a.get("title") or "")[:140]
-                if (h,)in seen or not re.search(r"nikon[ -]?z|z[ -]mount|nikkor[ -]z|\bz[ -]bajonet",(h+" "+t).lower()): continue
-                seen.add((h,)); n+=1; out.append(f"@ {shop} {h} | {t}")
-            out.append(f"#{shop} {u} new={n}")
-            if n==0: break
-    return out
-FF="https://www.fotofoto.lt/"
-def ff():
-    f=Fetcher(3); out=[]; seen=set()
-    d=BeautifulSoup(f.get(FF+"objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams"),"html.parser")
-    out.append("#ffcats "+" ".join(sorted({a["href"].split("lt/")[-1] for a in d.find_all("a",href=True) if re.search("adapter|perejim|zied|aksesuar",a["href"])}))[:3500])
-    for base,m in ((FF+"objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams",25),):
-        for p in range(1,m+1):
-            try: d=BeautifulSoup(f.get(f"{base}/{p}"),"html.parser")
-            except FetchError as e: out.append(f"#ff {p} {e}"); break
-            n=0
-            for a in d.find_all("a",href=True):
-                h=urljoin(FF,a["href"]).split("#")[0].split("?")[0]; t=(a.get("title") or a.get_text(" ",strip=True) or "")[:150]
-                if h in seen or not re.search(r"nikon|nikkor",(h+t).lower()): continue
-                seen.add(h); n+=1; out.append(f"@ fotofoto {h} | {t}")
-            out.append(f"#ff {p} new={n}")
-    return out
-def erh(): return lst("erhardt",["https://www.foto-erhardt.de/objektive/nikon-z-objektive.html"],lambda b,p:f"{b}/{p}",14)
-with ThreadPoolExecutor(3) as ex:
-    for r in ex.map(lambda g:g(),(mpp,ff,erh)): print("\n".join(r))
+from tracker import extract
+U=json.load(open("urls.json"))
+ST=dict(masterfoto="meta",fotofoto="fotofoto",camerasdori="jsonld",einfin="meta",erhardt="jsonld")
+def more(shop,f):
+    out=[]; urls=[]
+    if shop=="fotofoto":
+        pages=["https://www.fotofoto.lt/foto-priedai/kiti-fotopriedai/adapteriai-ir-perejimo-ziedai/%d"%i for i in range(1,9)]; rx=r"nikon[ -]?z|z[ -]mount"
+    elif shop=="erhardt":
+        pages=["https://www.foto-erhardt.de/objektive/%s-objektive%s.html"%(b,s) for b in("tamron","sigma","viltrox","laowa","samyang","voigtlaender") for s in("/fuer-nikon","")]; rx=r"nikon-z"
+    elif shop=="einfin":
+        try: b=f.get("https://www.e-infin.com/sitemap.xml")
+        except FetchError: return []
+        return [l for l in re.findall(r"<loc>\s*(.*?)\s*</loc>",b) if "/eu/item/" in l and re.search(r"to_z|etz|megadap|techart|nikon_z|z_mount|for_z",l.lower()) and not re.search(r"/\d+/nikon|nikkor",l.lower())]
+    else: return []
+    for p in pages:
+        try: d=BeautifulSoup(f.get(p),"html.parser")
+        except FetchError as e: print("#",shop,p,e,flush=True); continue
+        for a in d.find_all("a",href=True):
+            h=urljoin(p,a["href"]).split("#")[0].split("?")[0]
+            if re.search(rx,(h+" "+(a.get("title") or a.get_text(" "))).lower()) and not re.search(r"plus|nikkor|/fuer-nikon\.html|deckel",h) and h not in urls and h.count("/")>4: urls.append(h)
+    return urls
+def run(shop):
+    f=Fetcher(3); L=list(dict.fromkeys(U[shop]+more(shop,f)))
+    print("#",shop,len(U[shop]),len(L),flush=True)
+    for u in L:
+        try: o=extract.STRATEGIES[ST[shop]](f.get(u)); print("@@",json.dumps([shop,u,o.title,str(o.price),o.stock],ensure_ascii=False),flush=True)
+        except Exception as e: print("#",shop,u,str(e)[:90],flush=True)
+with ThreadPoolExecutor(5) as ex: list(ex.map(run,U))

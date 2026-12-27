@@ -124,6 +124,23 @@ def test_other_brands():
         assert not extract.matches(wrong, P["x-viltrox-35-f1.8"])
 
 
+def test_brand_is_never_confused_with_nikon():
+    for title, pid in (("Viltrox AF 85mm f/1.8 Nikon Z", "z85-f1.8"), ("Zeiss Otus ML 50mm F/1.4 For Nikon Z", "z50-f1.4"),
+                       ("Tamron 28-75mm F/2.8 Di III VXD G2 Nikon Z", "z28-75-f2.8")):
+        with pytest.raises(ExtractError, match="cita prece"):
+            ok(pid, title)
+
+
+def test_promix():
+    page = """<div class="product-main-block"><h1>Nikon Z8 Body <span>(new)</span></h1> ID: 7 %s Skaits:
+      <div class="price">Cena: <span class="old-price">4640.00</span> 3298.70 €</div></div>"""
+    o = extract.promix(page % "Pēc pasūtījuma")
+    assert (o.title, o.price, o.regular, o.stock) == ("Nikon Z8 Body", D("3298.70"), D("4640.00"), "pasūtāma")
+    assert [extract.promix(page % x).stock for x in ("Nav pieejams !", "Izpārdošana !")] == ["nav", "ir"]
+    with pytest.raises(ExtractError):
+        extract.promix((page % "").replace("3298.70", "0.00"))
+
+
 def test_rejects_absurd_price():
     with pytest.raises(ExtractError, match="neticama"):
         verify(Offer("Nikon Z8 Body", D("19.44")), P["z8"])

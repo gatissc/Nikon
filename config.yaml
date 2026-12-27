@@ -29,9 +29,10 @@ shops:
   photopoint:  {name: Photopoint,     country: Igaunija, home: "https://www.photopoint.ee/",    strategy: meta,     enabled: false}
   aio:         {name: AiO.lv,         country: Latvija,  home: "https://aio.lv/",               strategy: aio_md,   enabled: false}
 
-# kind:  body (kamera bez objektīva), lens (objektīvs), other (pārējais)
+# kind:  body (kamera bez objektīva), lens (Nikon objektīvs), lens3 (cita ražotāja objektīvs), adapter, other
 # urls:  ja veikalā precei ir vairāki ieraksti, tos raksta sarakstā [a, b]; tiek ņemts lētākais pieejamais
-# match: objektīvam "fokuss diafragma [II] [SE]"; pārējiem regulārā izteiksme nosaukumam bez atstarpēm
+# match: objektīvam "fokuss diafragma [II] [SE]"; body un other regulārā izteiksme nosaukumam bez atstarpēm;
+#        lens3 atslēga no tracker/zmount.py vai "=pilns nosaukums", adapteriem "=pilns nosaukums"
 # ref:   aptuvenā cena EUR; cenas zem 45 % vai virs 180 % no tās netiek ierakstītas
 products:
   - {id: "z30", name: "Nikon Z30", kind: body, match: "z30(?!\\d)", ref: 600, urls: {
@@ -483,3 +484,752 @@ products:
       "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=nikon-coolpix-p1100",
       "masterfoto": "https://www.masterfoto.lv/en/compact-cameras/43324-nikon-coolpix-p1100-superzoom-digital-camera-16mp-4k-video-26541.html",
       "camerasdori": "https://camerasdori.com/eu/product/nikon-coolpix-p1100-digital-camera"}}
+
+  # --- Citi ražotāji ar Nikon Z bajonetu un adapteri
+  - {id: "x-7artisans-12-f2.8-ii", name: "7Artisans 12mm f/2.8 II", kind: lens3, match: "7artisans 12 f2.8 ii", ref: 187, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/32407-7artisans-12mm-f28-ii-nikon-z.html"}}
+  - {id: "x-7artisans-24-f1.8", name: "7Artisans 24mm f/1.8", kind: lens3, match: "7artisans 24 f1.8", ref: 369, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/62275-7artisans-af-24mm-f18-nikon-z.html"}}
+  - {id: "x-7artisans-25-f1.8", name: "7Artisans 25mm f/1.8", kind: lens3, match: "7artisans 25 f1.8", ref: 77, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/58238-7artisans-25mm-f18-nikon-z.html"}}
+  - {id: "x-7artisans-35-f1.2-ii", name: "7Artisans 35mm f/1.2 II", kind: lens3, match: "7artisans 35 f1.2 ii", ref: 110, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/2217-7artisans-35mm-f12-ii-nikon-z.html"}}
+  - {id: "x-7artisans-35-f1.4-iii", name: "7Artisans 35mm f/1.4 III", kind: lens3, match: "7artisans 35 f1.4 iii", ref: 175, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/7artisans-35mm-f1-4-iii-fuer-nikon-z.html"}}
+  - {id: "x-7artisans-50-f1.05", name: "7Artisans 50mm f/1.05", kind: lens3, match: "7artisans 50 f1.05", ref: 309, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/29415-7artisans-50mm-f105-nikon-z.html"}}
+  - {id: "x-7artisans-55-f1.4-ii", name: "7Artisans 55mm f/1.4 II", kind: lens3, match: "7artisans 55 f1.4 ii", ref: 129, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/41221-7artisans-55mm-f14-ii-nikon-z.html"}}
+  - {id: "x-7artisans-7.5-f2.8-ii", name: "7Artisans 7.5mm f/2.8 II", kind: lens3, match: "7artisans 7.5 f2.8 ii", ref: 209, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/38301-7artisans-75mm-f28-ii-nikon-z.html"}}
+  - {id: "x-astrhori-12-f2.8", name: "AstrHori 12mm f/2.8 Fisheye", kind: lens3, match: "astrhori 12 f2.8", ref: 319, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/61865-astrhori-mf-12-mm-f28-full-frame-fisheye-lens-for-nikon-z.html"}}
+  - {id: "x-astrhori-18-f5.6-shift", name: "AstrHori 18mm f/5.6 APS-C Shift", kind: lens3, match: "astrhori 18 f5.6 shift", ref: 150, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/62100-astrhori-mf-18-mm-f56-aps-c-shift-lens-for-nikon-z.html"}}
+  - {id: "x-astrhori-27-f2.8", name: "AstrHori 27mm f/2.8 APS-C", kind: lens3, match: "astrhori 27 f2.8", ref: 130, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/61864-astrhori-af-27-mm-f28-aps-c-lens-for-nikon-z.html"}}
+  - {id: "x-astrhori-50-f1.4-ts", name: "AstrHori 50mm f/1.4 Tilt", kind: lens3, match: "astrhori 50 f1.4 ts", ref: 234, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/61867-astrhori-mf-50-mm-f14-full-frame-tilt-lens-for-nikon-z.html"}}
+  - {id: "x-astrhori-6-f2.8", name: "AstrHori 6mm f/2.8 Fisheye", kind: lens3, match: "astrhori 6 f2.8", ref: 330, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/61860-astrhori-mf-6-mm-f28-full-frame-circular-fisheye-lens-for-nikon-z.html"}}
+  - {id: "x-astrhori-9-f2.8", name: "AstrHori 9mm f/2.8 APS-C", kind: lens3, match: "astrhori 9 f2.8", ref: 208, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/62087-astrhori-mf-9-mm-f28-aps-c-ultra-wide-angle-lens-for-nikon-z.html"}}
+  - {id: "x-irix-11-t4.3", name: "Irix Cine 11mm T4.3", kind: lens3, match: "irix 11 t4.3", ref: 1090, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/26346-irix-cine-lens-11mm-t43-for-nikon-z-metric-il-c11-z-m.html"}}
+  - {id: "x-irix-150-t3", name: "Irix Cine 150mm T3", kind: lens3, match: "irix 150 t3", ref: 1040, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/14535-irix-cine-lens-150mm-tele-11-t30-for-nikon-z-metric-il-c150t-z-m.html"}}
+  - {id: "x-irix-150-t3-macro", name: "Irix Cine 150mm T3 Macro", kind: lens3, match: "irix 150 t3 macro", ref: 1056, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/26413-irix-cine-lens-150mm-macro-11-t30-for-nikon-z-metric-il-c150-z-m.html"}}
+  - {id: "x-irix-15-t2.6", name: "Irix Cine 15mm T2.6", kind: lens3, match: "irix 15 t2.6", ref: 1056, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/26367-irix-cine-15mm-t26-for-nikon-z-metric-il-c15-z-m.html"}}
+  - {id: "x-irix-21-t1.5", name: "Irix Cine 21mm T1.5", kind: lens3, match: "irix 21 t1.5", ref: 1105, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/16932-irix-cine-lens-21mm-t15-for-nikon-z-metric-21-7619.html"}}
+  - {id: "x-irix-30-t1.5", name: "Irix Cine 30mm T1.5", kind: lens3, match: "irix 30 t1.5", ref: 1105, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/8021-irix-cine-lens-30mm-t15-for-nikon-z-metric-il-c30-z-m.html"}}
+  - {id: "x-irix-45-t1.5", name: "Irix Cine 45mm T1.5", kind: lens3, match: "irix 45 t1.5", ref: 1090, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/26410-irix-cine-lens-45mm-t15-for-nikon-z-metric-il-c45-z-m.html"}}
+  - {id: "x-irix-65-t1.5", name: "Irix Cine 65mm T1.5", kind: lens3, match: "irix 65 t1.5", ref: 1156, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/21959-irix-cine-lens-65mm-t15-for-nikon-z-metric-il-c65-z-m.html"}}
+  - {id: "x-laowa-10-18-f4.5-5.6", name: "Laowa 10-18mm f/4.5-5.6", kind: lens3, match: "laowa 10-18 f4.5-5.6", ref: 682, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8109-laowa-10-18mm-f45-56-zoom-nikon-z-ve1018nz.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-objektyvai/laowa-objektyvas-10-18mm-f-4-5-5-6-zoomnikon-z"}}
+  - {id: "x-laowa-100-f2.8", name: "Laowa 100mm f/2.8 Macro", kind: lens3, match: "laowa 100 f2.8", ref: 568, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-100mm-f-2-8-2x-ultra-macro-apo-lens-for-nikon-z",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/makro-objektyvai/laowa-venus-optics-objektyvas-100mm-f-2-8-2x-ultra-macro-aponikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-100mm-f-2-8-2-1-ultramacro-apo-fuer-nikon-z.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/40593-laowa-ca-dreamer-100-mm-f28-macro-21-for-nikon-z.html"}}
+  - {id: "x-laowa-100-f2.8-ts", name: "Laowa 100mm f/2.8 Macro Tilt-Shift", kind: lens3, match: "laowa 100 f2.8 ts", ref: 1415, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/49239-laowa-100mm-f28-tilt-shift-1x-macro-lens---nikon-z-ve10028ts-nz.html"}}
+  - {id: "x-laowa-10-f2.8-af", name: "Laowa 10mm f/2.8 Zero-D AF", kind: lens3, match: "laowa 10 f2.8 af", ref: 899, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-10mm-f-2-8-zero-d-ff-lens-for-nikon-z-autofocus",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8082-laowa-10mm-f28-zero-d-ff-auto-focus-nikon-z-ve1028afnz.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-objektyvas-10mm-f-2-8-zero-d-ffauto-focusnikon-z"}}
+  - {id: "x-laowa-10-f2.8-mf", name: "Laowa 10mm f/2.8 Zero-D MF", kind: lens3, match: "laowa 10 f2.8 mf", ref: 1075, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/slr-lenses/11701-laowa-10mm-f28-zero-d-ff-14mm-blades-manual-focus-nikon-z-ve1028mf14nz.html"}}
+  - {id: "x-laowa-10-t2.9", name: "Laowa 10mm T2.9 Zero-D", kind: lens3, match: "laowa 10 t2.9", ref: 1950, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/488-laowa-10mm-t29-zero-d-vv-cine-lens-nikon-z-ve1029vvnz.html"}}
+  - {id: "x-laowa-11-f4.5", name: "Laowa 11mm f/4.5 FF RL", kind: lens3, match: "laowa 11 f4.5", ref: 827, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/17379-lens-venus-optics-laowa-11mm-f45-ff-rl-for-nikon-z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-11mm-f-4-5-ff-rl-nikon-zblack"}}
+  - {id: "x-laowa-12-24-f5.6", name: "Laowa 12-24mm f/5.6", kind: lens3, match: "laowa 12-24 f5.6", ref: 705, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8111-laowa-12-24mm-f56-zoom-nikon-z-ve1224nz.html"}}
+  - {id: "x-laowa-12-24-f5.6-shift", name: "Laowa 12-24mm f/5.6 APS-C Shift", kind: lens3, match: "laowa 12-24 f5.6 shift", ref: 779, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/laowa-12-24mm-f5-6-zoom-shift-fuer-nikon-z-aps-c.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/38224-laowa-12-24mm-f56-zoom-shift-cf-lens-nikon-z-ve1224s-nz.html"}}
+  - {id: "x-laowa-12-f2.8-af-lite", name: "Laowa 12mm f/2.8 Zero-D AF Lite", kind: lens3, match: "laowa 12 f2.8 af lite", ref: 727, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-12mm-f-2-8-lite-zero-d-ff-lens-for-nikon-z-autofocus",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/13916-laowa-12mm-f28-lite-zero-d-ff-nikon-z-auto-focus-ve1228afnz.html"}}
+  - {id: "x-laowa-12-f2.8-mf", name: "Laowa 12mm f/2.8 Zero-D MF", kind: lens3, match: "laowa 12 f2.8 mf", ref: 909, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/40598-laowa-d-dreamer-12-mm-f28-zero-d-for-nikon-z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-objektyvas12mm-f-2-8-zero-dnikon-z"}}
+  - {id: "x-laowa-12-f2.8-mf-lite", name: "Laowa 12mm f/2.8 Zero-D MF Lite", kind: lens3, match: "laowa 12 f2.8 mf lite", ref: 737, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-12mm-f-2-8-lite-zero-d-ff-lens-for-nikon-z-manual-focus-14-blade-aperture",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/55277-laowa-12mm-f28-lite-zero-d-ff-nikon-z.html"}}
+  - {id: "x-laowa-12-t2.9", name: "Laowa 12mm T2.9 Zero-D", kind: lens3, match: "laowa 12 t2.9", ref: 1726, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/810-laowa-12mm-t29-lite-zero-d-vv-cine-lens-nikon-z-ve1229vvnz.html"}}
+  - {id: "x-laowa-14-f4", name: "Laowa 14mm f/4 Zero-D FF RL", kind: lens3, match: "laowa 14 f4", ref: 634, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/14874-laowa-14-mm-f40-ff-rl-zero-d-for-nikon-z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-objektyvas-14mm-t-4-ff-rl-zero-dnikon-z"}}
+  - {id: "x-laowa-14-t2.6", name: "Laowa 14mm T2.6 Zero-D", kind: lens3, match: "laowa 14 t2.6", ref: 1726, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/853-laowa-14mm-t26-zero-d-vv-cine-lens-nikon-z-ve1426vvnz.html"}}
+  - {id: "x-laowa-15-f2", name: "Laowa 15mm f/2 Zero-D", kind: lens3, match: "laowa 15 f2", ref: 789, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/10583-laowa-d-dreamer-15-mm-f-20-zero-d-for-nikon-z.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-15mm-f2-zero-d-fuer-nikon-z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-objektyvas-15mm-f-2-zero-dnikon-z"}}
+  - {id: "x-laowa-15-f4.5", name: "Laowa 15mm f/4.5 Macro", kind: lens3, match: "laowa 15 f4.5", ref: 396, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/26487-laowa-15mm-f45-05x-wide-angle-macro-lens---nikon-z-auto-aperture-ven1545nz.html"}}
+  - {id: "x-laowa-15-f4.5-shift", name: "Laowa 15mm f/4.5 Zero-D Shift", kind: lens3, match: "laowa 15 f4.5 shift", ref: 1184, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-15mm-f-4-5-zero-d-shift-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/31077-lens-venus-optics-laowa-15-mm-f_45-zero-d-shift-for-nikon-z.html"}}
+  - {id: "x-laowa-15-f4.5-shift-r", name: "Laowa 15mm f/4.5 Zero-D Shift (R)", kind: lens3, match: "laowa 15 f4.5 shift r", ref: 1309, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8092-laowa-15mm-f45r-zero-d-shift-nikon-z-ve1545nzr.html"}}
+  - {id: "x-laowa-15-t2.1", name: "Laowa 15mm T2.1 Zero-D", kind: lens3, match: "laowa 15 t2.1", ref: 1285, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/12992-laowa-15mm-t21-zero-d-cine-lens---nikon-z-ve1521nzcm.html"}}
+  - {id: "x-laowa-17-f4-shift", name: "Laowa 17mm f/4 Zero-D Shift", kind: lens3, match: "laowa 17 f4 shift", ref: 999, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-17mm-f-4-zero-d-shift-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/56258-laowa-17mm-f4-zero-d-shift-nikon-z.html"}}
+  - {id: "x-laowa-17-f4-ts", name: "Laowa 17mm f/4 Zero-D Tilt-Shift", kind: lens3, match: "laowa 17 f4 ts", ref: 1189, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-17mm-f-4-zero-d-tilt-shift-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/56099-laowa-17mm-f4-zero-d-tilt-shift-nikon-z.html"}}
+  - {id: "x-laowa-180-f4.5", name: "Laowa 180mm f/4.5 Macro", kind: lens3, match: "laowa 180 f4.5", ref: 519, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-180mm-f4.5-1.5x-ultra-macro-apo-af-lens-for-nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-af-180mm-f4-5-1-5x-macro-fuer-nikon-z.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/31416-laowa-180mm-f45-15x-ultra-macro-apo-auto-focus-nikon-z-ve18045afnz.html"}}
+  - {id: "x-laowa-200-f2", name: "Laowa 200mm f/2", kind: lens3, match: "laowa 200 f2", ref: 2069, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-200mm-f-2-af-ff-lens-for-nikon-z-mount",
+      "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-200mm-f2-0-nikon-z.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/25255-laowa-200mm-f2-af-ff-nikon-z-ve20020afnz.html"}}
+  - {id: "x-laowa-20-f4-shift", name: "Laowa 20mm f/4 Zero-D Shift", kind: lens3, match: "laowa 20 f4 shift", ref: 1135, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/27604-lens-venus-optics-laowa-20mm-f40-zero-d-shift-for-nikon-z.html"}}
+  - {id: "x-laowa-24-f14", name: "Laowa 24mm f/14 Macro Probe", kind: lens3, match: "laowa 24 f14", ref: 1060, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/macro-photography/8155-laowa-24mm-f14-2x-macro-probe-standard-nikon-z-ve2414nz.html"}}
+  - {id: "x-laowa-24-f2-ts", name: "Laowa 24mm f/2 Zero-D Tilt-Shift", kind: lens3, match: "laowa 24 f2 ts", ref: 1319, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-24mm-f-2-zero-d-tilt-shift-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/63839-laowa-24mm-f2-zero-d-tilt-shift-lens-for-nikon-z.html"}}
+  - {id: "x-laowa-24-t14", name: "Laowa 24mm T14 Periprobe", kind: lens3, match: "laowa 24 t14", ref: 1672, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-24mm-t-14-2x-periprobe-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/41730-laowa-24mm-t14-2x-periprobe---cine-nikon-z-ve2414p-nz.html"}}
+  - {id: "x-laowa-25-f2.8", name: "Laowa 25mm f/2.8 Macro", kind: lens3, match: "laowa 25 f2.8", ref: 448, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-25mm-f-2-8-2-5-5x-ultra-macro-lens-for-nikon-z",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/makro-objektyvai/laowa-objektyvas-25mm-f-2-8-2-5-5x-ultra-macronikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-25mm-f-2-8-ultra-macro-2-5-5x-fuer-nikon-z.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8078-laowa-25mm-f28-25-5x-ultra-macro-nikon-z-ve2528nz.html"}}
+  - {id: "x-laowa-35-f2.8-ts", name: "Laowa 35mm f/2.8 Zero-D Macro Tilt-Shift", kind: lens3, match: "laowa 35 f2.8 ts", ref: 1157, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-35mm-f-2-8-zero-d-tilt-shift-0-5x-macro-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/31544-laowa-35mm-f28-zero-d-ts-05x-macro-lens---nikon-z-ve3528ts-nz.html"}}
+  - {id: "x-laowa-4.5-10-f2.8", name: "Laowa 4.5-10mm f/2.8 Fisheye APS-C", kind: lens3, match: "laowa 4.5-10 f2.8", ref: 452, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-4-5-10mm-f-2-8-cf-zoom-fisheye-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/47388-laowa-45-10mm-f28-cf-zoom-fisheye-lens---nikon-z.html"}}
+  - {id: "x-laowa-4-f2.8", name: "Laowa 4mm f/2.8 Fisheye", kind: lens3, match: "laowa 4 f2.8", ref: 279, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/slr-lenses/8143-laowa-4mm-f28-circular-fisheye-nikon-z-ve428nz.html"}}
+  - {id: "x-laowa-55-f2.8-ts", name: "Laowa 55mm f/2.8 Macro Tilt-Shift", kind: lens3, match: "laowa 55 f2.8 ts", ref: 1407, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-55mm-f2-8-macro-tilt-shift-nikon-z.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/28058-laowa-55mm-f28-tilt-shift-1x-macro-lens---nikon-z-ve5528ts-nz.html"}}
+  - {id: "x-laowa-58-f2.82", name: "Laowa 58mm f/2.82 Macro", kind: lens3, match: "laowa 58 f2.82", ref: 599, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/slr-lenses/8072-laowa-58mm-f282-x-ultra-macro-apo-nikon-z-ve5828nz.html"}}
+  - {id: "x-laowa-65-f2.8", name: "Laowa 65mm f/2.8 Macro", kind: lens3, match: "laowa 65 f2.8", ref: 427, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-65mm-f-2-8-2x-ultra-macro-apo-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/31144-laowa-65mm-f28-2x-ultra-macro-apo-lens-for-nikon-z.html"}}
+  - {id: "x-laowa-65-t2.9", name: "Laowa 65mm T2.9 Macro", kind: lens3, match: "laowa 65 t2.9", ref: 705, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/10763-laowa-65mm-t29-2x-macro-apo-cine-lens---nikon-z-ve6529nzc.html"}}
+  - {id: "x-laowa-7.5-t2.9", name: "Laowa 7.5mm T2.9 Zero-D APS-C", kind: lens3, match: "laowa 7.5 t2.9", ref: 806, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/49279-laowa-75mm-t29-zero-d-s35-cine-lens---nikon-z-ve7529nz.html"}}
+  - {id: "x-laowa-8-15-f2.8", name: "Laowa 8-15mm f/2.8 Fisheye", kind: lens3, match: "laowa 8-15 f2.8", ref: 689, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-8-15mm-f-2-8-ff-zoom-fisheye-lens-for-nikon-z"}}
+  - {id: "x-laowa-8-16-f3.5-5", name: "Laowa 8-16mm f/3.5-5 APS-C", kind: lens3, match: "laowa 8-16 f3.5-5", ref: 517, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8132-laowa-8-16mm-f35-5-zoom-cf-nikon-z-ve816nz.html"}}
+  - {id: "x-laowa-85-f5.6", name: "Laowa 85mm f/5.6 Macro", kind: lens3, match: "laowa 85 f5.6", ref: 500, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-85mm-f5-6-2x-ultra-macro-apo-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/28948-venus-optics-laowa-85mm-f56-2x-ultra-macro-apo-lens-for-nikon-z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/makro-objektyvai/laowa-objektyvas-85mm-f-5-6-2x-ultra-macro-aponikon-z"}}
+  - {id: "x-laowa-90-f2.8", name: "Laowa 90mm f/2.8 Macro", kind: lens3, match: "laowa 90 f2.8", ref: 579, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-90mm-f-2-8-2x-ultra-macro-apo-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/25549-venus-optics-laowa-90mm-f28-ultra-macro-apo-lens-for-nikon-z.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-90mm-f2-8-2x-ultra-macro-apo-fuer-nikon-z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/makro-objektyvai/laowa-venus-optics-objektyvas-90mm-f-2-8-2x-ultra-macro-apo-nikon-z"}}
+  - {id: "x-laowa-9-f2.8", name: "Laowa 9mm f/2.8 Zero-D", kind: lens3, match: "laowa 9 f2.8", ref: 351, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/29846-venus-optics-laowa-cd-dreamer-9mm-f28-zero-d-lens-for-nikon-z.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-9mm-f2-8-zero-d-fuer-nikon-z.html",
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-9mm-f-2-8-zero-d-lens-for-nikon-z"}}
+  - {id: "x-laowa-9-f5.6", name: "Laowa 9mm f/5.6 FF RL", kind: lens3, match: "laowa 9 f5.6", ref: 897, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/14887-laowa-9-mm-f56-ff-rl-for-nikon-z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-objektyvas-9mm-f-5-6-ff-rl-nikon-z"}}
+  - {id: "x-laowa-9-t2.9", name: "Laowa 9mm T2.9 Zero-D", kind: lens3, match: "laowa 9 t2.9", ref: 690, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/11788-laowa-9mm-t29-zero-d-cine-lens---nikon-z-ve929nzc.html"}}
+  - {id: "x-laowa-9-t5.8", name: "Laowa 9mm T5.8", kind: lens3, match: "laowa 9 t5.8", ref: 1786, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/258-laowa-9mm-t58-vv-cine-lens-nikon-z-ve958vvnz.html"}}
+  - {id: "x-laowa-35-f2.8", name: "Laowa Acris 35mm f/2.8 Macro", kind: lens3, match: "laowa 35 f2.8", ref: 539, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/laowa-acris-af-35mm-f-2-8-1x-macro-nikon-z.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/63256-laowa-acris-35mm-f28-1x-macro-apo-nikon-z.html"}}
+  - {id: "x-laowa-17.5-f1.7", name: "Laowa Aksen 17.5mm f/1.7 Macro", kind: lens3, match: "laowa 17.5 f1.7", ref: 757, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-aksen-17-5mm-f-1-7-5-10x-ultra-macro-apo-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/61479-laowa-aksen-175mm-f17-5-10x-ultra-macro-apo-nikon-z.html"}}
+  - {id: "x-laowa-17.5-f1.7-coaxial", name: "Laowa Aksen 17.5mm f/1.7 Macro Coaxial", kind: lens3, match: "laowa 17.5 f1.7 coaxial", ref: 827, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-aksen-17-5mm-f-1-7-5-10x-ultra-macro-apo-lens-with-coaxial-illumination-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/61488-aksen-175mm-f17-5-10x-ultra-macro-apo-coaxial-illumination-version-nikon-z.html"}}
+  - {id: "x-laowa-45-f2.8", name: "Laowa Aksen 45mm f/2.8 Macro", kind: lens3, match: "laowa 45 f2.8", ref: 757, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/laowa-aksen-45mm-f-2-8-1-5x-ultra-macro-apo-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/61470-aksen-45mm-f-2-8-1-5x-ultra-macro-apo-nikon-z.html"}}
+  - {id: "x-laowa-18-t1", name: "Laowa Argus 18mm T1 APS-C", kind: lens3, match: "laowa 18 t1", ref: 969, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52259-laowa-argus-s35-cine-18mm-t1---nikon-z-ve1810nzc.html"}}
+  - {id: "x-laowa-25-f0.95", name: "Laowa Argus 25mm f/0.95 APS-C", kind: lens3, match: "laowa 25 f0.95", ref: 485, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8149-laowa-argus-25mm-f095-cf-apo-nikon-z-ve2595nz.html"}}
+  - {id: "x-laowa-25-t1", name: "Laowa Argus 25mm T1 APS-C", kind: lens3, match: "laowa 25 t1", ref: 969, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52280-laowa-argus-s35-cine-25mm-t1---nikon-z-ve2510nzc.html"}}
+  - {id: "x-laowa-28-f1.2", name: "Laowa Argus 28mm f/1.2", kind: lens3, match: "laowa 28 f1.2", ref: 513, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/12188-laowa-venus-optics-argus-28mm-f12-ff-lens-for-nikon-z.html"}}
+  - {id: "x-laowa-28-t1", name: "Laowa Argus 28mm T1", kind: lens3, match: "laowa 28 t1", ref: 1709, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52420-laowa-argus-ff-cine-28mm-t1---nikon-z-ve2810nzc.html"}}
+  - {id: "x-laowa-33-f0.95", name: "Laowa Argus 33mm f/0.95 APS-C", kind: lens3, match: "laowa 33 f0.95", ref: 464, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/30133-laowa-venus-optics-argus-33mm-f095-apo-cf-lens-for-nikon-z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/laowa-objektyvas-argus-33mm-f-0-95-cf-aponikon-z"}}
+  - {id: "x-laowa-33-t1", name: "Laowa Argus 33mm T1 APS-C", kind: lens3, match: "laowa 33 t1", ref: 969, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52388-laowa-argus-s35-cine-33mm-t1---nikon-z-ve3310nzc.html"}}
+  - {id: "x-laowa-35-f0.95", name: "Laowa Argus 35mm f/0.95", kind: lens3, match: "laowa 35 f0.95", ref: 890, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/29838-laowa-venus-optics-argus-35mm-f095-apo-ff-lens-for-nikon-z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/laowa-objektyvas-argus-35mm-f-0-95-ffnikon-z"}}
+  - {id: "x-laowa-35-t1", name: "Laowa Argus 35mm T1", kind: lens3, match: "laowa 35 t1", ref: 1709, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52512-laowa-argus-ff-cine-35mm-t1---nikon-z-ve3510nzc.html"}}
+  - {id: "x-laowa-45-f0.95", name: "Laowa Argus 45mm f/0.95", kind: lens3, match: "laowa 45 f0.95", ref: 495, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/28649-laowa-venus-optics-argus-lens-45-mm-f095-apo-ff-for-nikon-z.html"}}
+  - {id: "x-laowa-45-t1", name: "Laowa Argus 45mm T1", kind: lens3, match: "laowa 45 t1", ref: 1709, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52605-laowa-argus-ff-cine-45mm-t1---nikon-z-ve4510nzc.html"}}
+  - {id: "x-laowa-aurogon-lenses-ff-10-50x-supermicro-apo-nikon-z", name: "Laowa Aurogon Lenses FF 10-50x Supermicro APO Nikon Z", kind: lens3, match: "=LAOWA Aurogon Lenses FF 10-50x Supermicro APO Nikon Z", ref: 1589, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/slr-lenses/51715-laowa-aurogon-lenses-ff-10-50x-supermicro-apo-nikon-z.html"}}
+  - {id: "x-laowa-10-f4", name: "Laowa Cookie 10mm f/4", kind: lens3, match: "laowa 10 f4", ref: 408, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/8135-laowa-10mm-f4-cookie-silver-nikon-z-ve1040nzsil.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/24153-laowa-venus-optics10mm-f40-cookie-lens-for-nikon-z.html"],
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-venus-optics-objektyvas-10mm-f-4-cookieblnikon-z"}}
+  - {id: "x-laowa-15-f5", name: "Laowa Cookie 15mm f/5", kind: lens3, match: "laowa 15 f5", ref: 405, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/12897-laowa-15mm-f5-cookie-ff-silver-nikon-z-auto-aperture-ve1550nzaesil.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/38245-laowa-15mm-f5-cookie-ff-black-nikon-z-auto-aperture-ve1550nzaeblk.html"]}}
+  - {id: "x-laowa-27-t2.8-nanomorph", name: "Laowa Nanomorph 27mm T2.8 Anamorphic APS-C", kind: lens3, match: "laowa 27 t2.8 nanomorph", ref: 1099, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/cinema-video-lenses/49286-laowananomorph27mmt2815xs35-blue---nikon-z-ve2728nzb.html",
+        "https://www.masterfoto.lv/en/cinema-video-lenses/49767-laowananomorph27mmt2815xs35-amber---nikon-z-ve2728nza.html",
+        "https://www.masterfoto.lv/en/cinema-video-lenses/49873-laowananomorph27mmt2815xs35-silver---nikon-z-ve2728nzs.html"]}}
+  - {id: "x-laowa-35-t2.4-nanomorph", name: "Laowa Nanomorph 35mm T2.4 Anamorphic APS-C", kind: lens3, match: "laowa 35 t2.4 nanomorph", ref: 1099, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/cinema-video-lenses/49916-laowananomorph35mmt2415xs35-blue---nikon-z-ve3524nzb.html",
+        "https://www.masterfoto.lv/en/cinema-video-lenses/50210-laowananomorph35mmt2415xs35-amber---nikon-z-ve3524nza.html",
+        "https://www.masterfoto.lv/en/cinema-video-lenses/50256-laowa-nanomorph-35mm-t24-15x-s35-silver---nikon-z-ve3524nzs.html"]}}
+  - {id: "x-laowa-50-t2.4-nanomorph", name: "Laowa Nanomorph 50mm T2.4 Anamorphic APS-C", kind: lens3, match: "laowa 50 t2.4 nanomorph", ref: 1099, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/cinema-video-lenses/50373-laowananomorph50mmt2415xs35-blue---nikon-z-ve5024nzb.html",
+        "https://www.masterfoto.lv/en/cinema-video-lenses/50448-laowananomorph50mmt2415xs35-amber---nikon-z-ve5024nza.html",
+        "https://www.masterfoto.lv/en/cinema-video-lenses/50576-laowananomorph50mmt2415xs35-silver---nikon-z-ve5024nzs.html"]}}
+  - {id: "x-laowa-65-t2.4-nanomorph", name: "Laowa Nanomorph 65mm T2.4 Anamorphic APS-C", kind: lens3, match: "laowa 65 t2.4 nanomorph", ref: 1150, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/cinema-video-lenses/50910-laowananomorph65mmt2415xs35-blue---nikon-z-ve6524nzb.html",
+        "https://www.masterfoto.lv/en/cinema-video-lenses/51021-laowananomorph65mmt2415xs35-amber---nikon-z-ve6524nza.html",
+        "https://www.masterfoto.lv/en/cinema-video-lenses/51103-laowananomorph65mmt2415xs35-silver---nikon-z-ve6524nzs.html"]}}
+  - {id: "x-laowa-80-t2.4-nanomorph", name: "Laowa Nanomorph 80mm T2.4 Anamorphic APS-C", kind: lens3, match: "laowa 80 t2.4 nanomorph", ref: 1150, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/cinema-video-lenses/51129-laowananomorph80mmt2415xs35-blue---nikon-z-ve8024nzb.html",
+        "https://www.masterfoto.lv/en/cinema-video-lenses/51167-laowananomorph80mmt2415xs35-amber---nikon-z-ve8024nza.html",
+        "https://www.masterfoto.lv/en/cinema-video-lenses/51259-laowananomorph80mmt2415xs35-silver---nikon-z-ve8024nzs.html"]}}
+  - {id: "x-lensbaby-22mm-sweet-22-kit-for-nikon-z", name: "Lensbaby 22mm Sweet 22 Kit for Nikon Z", kind: lens3, match: "=Lensbaby 22mm Sweet 22 Kit for Nikon Z", ref: 205, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/15121-lensbaby-22mm-sweet-22-kit-for-nikon-z-lbsw22knz.html"}}
+  - {id: "x-lensbaby-28-f2.5", name: "Lensbaby 28mm f/2.5", kind: lens3, match: "lensbaby 28 f2.5", ref: 479, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/655-lensbaby-velvet-28-for-nikon-z-lbv28nz.html"}}
+  - {id: "x-lensbaby-composer-pro-ii-w-double-glass-ii-optic-for-nikon-z", name: "Lensbaby Composer PRO II W/double Glass II Optic For Nikon Z", kind: lens3, match: "=LENSBABY COMPOSER PRO II W/DOUBLE GLASS II OPTIC FOR NIKON Z LBCP2DGIINZ", ref: 325, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/46307-lensbaby-composer-pro-ii-wdouble-glass-ii-optic-for-nikon-z-lbcp2dgiinz.html"}}
+  - {id: "x-lensbaby-composer-pro-ii-with-edge-35-for-nikon-z", name: "Lensbaby Composer Pro II with Edge 35 for Nikon Z", kind: lens3, match: "=Lensbaby Composer Pro II with Edge 35 for Nikon Z", ref: 395, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/32570-lensbaby-composer-pro-ii-with-edge-35-for-nikon-z-lbcp2e35nz.html"}}
+  - {id: "x-lensbaby-composer-pro-ii-with-edge-50-optic-for-nikon-z", name: "Lensbaby Composer Pro II with Edge 50 Optic for Nikon Z", kind: lens3, match: "=Lensbaby Composer Pro II with Edge 50 Optic for Nikon Z", ref: 355, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/32579-lensbaby-composer-pro-ii-with-edge-50-optic-for-nikon-z-lbcp2e50nz.html"}}
+  - {id: "x-lensbaby-composer-pro-ii-with-edge-80-optic-for-nikon-z", name: "Lensbaby Composer Pro II with Edge 80 Optic for Nikon Z", kind: lens3, match: "=Lensbaby Composer Pro II with Edge 80 Optic for Nikon Z", ref: 395, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/32593-lensbaby-composer-pro-ii-with-edge-80-optic-for-nikon-z-lbcp280nz.html"}}
+  - {id: "x-lensbaby-composer-pro-ii-with-soft-focus-ii-for-nikon-z", name: "Lensbaby Composer Pro II with Soft Focus II for Nikon Z", kind: lens3, match: "=Lensbaby Composer Pro II with Soft Focus II for Nikon Z", ref: 316, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/32210-lensbaby-composer-pro-ii-w-soft-focus-ii-for-nikon-z-lbcp2sfiinz.html"}}
+  - {id: "x-lensbaby-composer-pro-ii-with-sweet-35-for-nikon-z", name: "Lensbaby Composer Pro II with Sweet 35 for Nikon Z", kind: lens3, match: "=Lensbaby Composer Pro II with Sweet 35 for Nikon Z", ref: 320, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/28109-lensbaby-composer-pro-ii-with-sweet-35-for-nikon-z-lbcp235nz.html"}}
+  - {id: "x-lensbaby-composer-pro-ii-with-sweet-50-for-nikon-z", name: "Lensbaby Composer Pro II with Sweet 50 for Nikon Z", kind: lens3, match: "=Lensbaby Composer Pro II with Sweet 50 for Nikon Z", ref: 269, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/28490-lensbaby-composer-pro-ii-with-sweet-50-for-nikon-z-lbcp250nz.html"}}
+  - {id: "x-lensbaby-composer-pro-ii-with-sweet-80-optic-for-nikon-z", name: "Lensbaby Composer Pro II with Sweet 80 Optic for Nikon Z", kind: lens3, match: "=Lensbaby Composer Pro II with Sweet 80 Optic for Nikon Z", ref: 339, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/17584-lensbaby-composer-pro-ii-with-sweet-80-optic-for-nikon-z-lbcp2s80nz.html"}}
+  - {id: "x-lensbaby-composer-pro-ii-with-twist-60-optic-and-nd-filter-f", name: "Lensbaby Composer Pro II with Twist 60 Optic and ND Filter for Nikon Z Mount", kind: lens3, match: "=Lensbaby Composer Pro II with Twist 60 Optic and ND Filter for Nikon Z Mount", ref: 320, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/26699-lensbaby-composer-pro-ii-wtwist-60-optic-nd-filter-for-nikon-z-mount-lbcp2t60ndnz.html"}}
+  - {id: "x-lensbaby-mirrorless-22mm-sweet-22-lens-for-nikon-z", name: "Lensbaby Mirrorless 22mm Sweet 22 Lens for Nikon Z", kind: lens3, match: "=Lensbaby Mirrorless 22mm Sweet 22 Lens for Nikon Z", ref: 165, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/15115-lensbaby-mirrorless-22mm-sweet-22-lens-for-nikon-z-lbsw22nz.html"}}
+  - {id: "x-lensbaby-mirrorless-28mm-twist-28-pancake-lens-for-nikon-z", name: "Lensbaby Mirrorless 28mm Twist 28 Pancake Lens for Nikon Z", kind: lens3, match: "=LENSBABY Mirrorless 28mm Twist 28 Pancake Lens for Nikon Z", ref: 196, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/56742-lensbaby-mirrorless-28mm-twist-28-pancake-lens-for-nikon-z.html"}}
+  - {id: "x-lensbaby-soft-focus-macro-kit-with-nikon-z-mount", name: "Lensbaby Soft Focus Macro Kit with Nikon Z Mount", kind: lens3, match: "=LENSBABY Soft Focus Macro Kit with Nikon Z Mount", ref: 430, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/13152-lensbaby-soft-focus-macro-kit-w-nikon-z-mount.html"}}
+  - {id: "x-lensbaby-sol-45-for-nikon-z", name: "Lensbaby Sol 45 for Nikon Z", kind: lens3, match: "=Lensbaby Sol 45 for Nikon Z", ref: 190, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/19896-lensbaby-sol-45-for-nikon-z---lbs45nz-lens.html"}}
+  - {id: "x-lensbaby-spark-2-0-for-nikon-z", name: "Lensbaby Spark 2.0 for Nikon Z", kind: lens3, match: "=Lensbaby Spark 2.0 for Nikon Z", ref: 190, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/22624-lensbaby-spark-20-for-nikon-z-lbsp2nz.html"}}
+  - {id: "x-lensbaby-trio-28-for-nikon-z-mirrorless-cameras", name: "Lensbaby Trio 28 for Nikon Z Mirrorless Cameras", kind: lens3, match: "=Lensbaby Trio 28 for Nikon Z Mirrorless Cameras", ref: 230, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/19881-lensbaby-trio-28-for-nikon-z-mirrorless-cameras.html"}}
+  - {id: "x-lensbaby-velvet-56-for-nikon-z", name: "Lensbaby Velvet 56 for Nikon Z", kind: lens3, match: "=Lensbaby Velvet 56 for Nikon Z", ref: 395, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/2241-lensbaby-velvet-56-for-nikon-z-lbv56bnz.html"}}
+  - {id: "x-lensbaby-velvet-85-for-nikon-z", name: "Lensbaby Velvet 85 for Nikon Z", kind: lens3, match: "=Lensbaby Velvet 85 for Nikon Z", ref: 437, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/special-effects-lenses/10849-lensbaby-velvet-85-for-nikon-z-lbv85nz.html"}}
+  - {id: "x-meike-10-f2", name: "Meike 10mm f/2", kind: lens3, match: "meike 10 f2", ref: 406, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45955-meike-mk-10mm-f20-nikon-z-mount.html"}}
+  - {id: "x-meike-25-f0.95", name: "Meike 25mm f/0.95", kind: lens3, match: "meike 25 f0.95", ref: 349, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/46283-meike-mk-25mm-f095-nikon-z-mount.html"}}
+  - {id: "x-meike-33-f1.4", name: "Meike 33mm f/1.4 APS-C", kind: lens3, match: "meike 33 f1.4", ref: 350, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/38546-meike-aps-c-33mm-f14-af-lens-stm-nikon-z-mount-mk-3314cfstm-z.html"}}
+  - {id: "x-meike-35-f0.95", name: "Meike 35mm f/0.95", kind: lens3, match: "meike 35 f0.95", ref: 265, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/46073-meike-mk-35mm-f095-nikon-z-mount.html"}}
+  - {id: "x-meike-35-f1.4", name: "Meike 35mm f/1.4", kind: lens3, match: "meike 35 f1.4", ref: 105, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45125-meike-mk-35mm-f14-mf-nikon-z-mount.html"}}
+  - {id: "x-meike-50-f0.95", name: "Meike 50mm f/0.95", kind: lens3, match: "meike 50 f0.95", ref: 245, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/46067-meike-mk-50mm-f095-nikon-z-mount.html"}}
+  - {id: "x-meike-50-f1.2", name: "Meike 50mm f/1.2", kind: lens3, match: "meike 50 f1.2", ref: 399, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/44679-meike-mk-50mm-f12-nikon-z-mount.html"}}
+  - {id: "x-meike-55-f1.4", name: "Meike 55mm f/1.4", kind: lens3, match: "meike 55 f1.4", ref: 289, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/11708-meike-55mm-f14-af-lens-nikon-z-mk-5514cfstm-z.html"}}
+  - {id: "x-meike-55-f1.8", name: "Meike 55mm f/1.8", kind: lens3, match: "meike 55 f1.8", ref: 350, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/5473-meike-55mm-f18-ff-stm-z-lens-for-nikon-z-cameras-mk-5518ffstm-z.html"}}
+  - {id: "x-meike-60-f2.8", name: "Meike 60mm f/2.8 Macro", kind: lens3, match: "meike 60 f2.8", ref: 199, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/53947-meike-60mm-f28-aps-c-mf-macro-prime-lens-nikon-z-mk-60mm-f28-aps-c-z.html"}}
+  - {id: "x-meike-85-f1.4", name: "Meike 85mm f/1.4", kind: lens3, match: "meike 85 f1.4", ref: 509, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/slr-lenses/17876-meike-85-mm-f14-ff-stm-af-nikon-z-mk-85mm-f14-af-z.html"}}
+  - {id: "x-meyer-58-f1.5", name: "Meyer Biotar 58mm f/1.5", kind: lens3, match: "meyer 58 f1.5", ref: 1590, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/slr-lenses/17870-meyer-biotar-58-f15-ii-nikon-z.html"}}
+  - {id: "x-nisi-15-f4", name: "NiSi 15mm f/4", kind: lens3, match: "nisi 15 f4", ref: 410, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/282-nisi-lens-15mm-f4-nikon-z-mount.html"}}
+  - {id: "x-polarpro-28-f11", name: "PolarPro LightLeak 28mm f/11", kind: lens3, match: "polarpro 28 f11", ref: 136, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/570-polarpro-lightleak-the-one-28mm-f11-nikon-z-mount-lghtlk-28-z.html"}}
+  - {id: "x-polarpro-lightleak-50mm-nikon-z-mount-lghtlk-50-z", name: "Polarpro Lightleak 50MM Nikon Z-mount LGHTLK-50-Z", kind: lens3, match: "=POLARPRO LIGHTLEAK 50MM NIKON Z-MOUNT LGHTLK-50-Z", ref: 136, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/22573-polarpro-lightleak-50mm-nikon-z-mount-lghtlk-50-z.html"}}
+  - {id: "x-rollei-24-f1.8", name: "Rollei 24mm f/1.8", kind: lens3, match: "rollei 24 f1.8", ref: 199, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/rollei-af-24mm-f1-8-nikon-z.html"}}
+  - {id: "x-rollei-35-f1.8", name: "Rollei 35mm f/1.8", kind: lens3, match: "rollei 35 f1.8", ref: 198, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/rollei-af-35mm-f1-8-nikon-z.html"}}
+  - {id: "x-rollei-85-f1.8", name: "Rollei 85mm f/1.8", kind: lens3, match: "rollei 85 f1.8", ref: 194, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/rollei-af-85mm-f1-8-nikon-z.html"}}
+  - {id: "x-samyang-14-f2.8", name: "Samyang 14mm f/2.8", kind: lens3, match: "samyang 14 f2.8", ref: 398, urls: {
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/filmavimo-objektyvaivdsl/samyang-objektyvas-mf-14mm-f-2-8nikon-z"}}
+  - {id: "x-samyang-85-f1.4", name: "Samyang 85mm f/1.4", kind: lens3, match: "samyang 85 f1.4", ref: 344, urls: {
+      "einfin": "https://www.e-infin.com/eu/item/4038/samyang_mf_85mm_f/1.4_lens_for_nikon_z",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/tele-fiksuoto-zidinio-objektyvai/samyang-objektyvas-mf-85mm-f-1-4nikon-z"}}
+  - {id: "x-saturn-series-anamorphic-lens-v2-75mm-black-nikon-z", name: "Sirui Saturn 75mm Anamorphic V2", kind: lens3, match: "=Saturn Series Anamorphic Lens V2 75mm, Black, Nikon Z", ref: 649, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/63782-saturn-series-anamorphic-lens-v2-75mm-black-nikon-z.html"}}
+  - {id: "x-sigma-16-300-f3.5-6.7", name: "Sigma 16-300mm f/3.5-6.7 DC OS Contemporary", kind: lens3, match: "sigma 16-300 f3.5-6.7", ref: 728, urls: {
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/sigma-objektyvas-16-300mm-f3-5-6-7-dc-os-contemporary-nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/sigma-objektive/fuer-nikon/sigma-16-300mm-f3-5-6-7-dc-os-contemporary-nikon-z-mount.html"}}
+  - {id: "x-sigma-16-f1.4", name: "Sigma 16mm f/1.4 DC DN Contemporary", kind: lens3, match: "sigma 16 f1.4", ref: 485, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/sigma-objektive/fuer-nikon/sigma-16mm-f1-4-dc-dn-c-nikon-z.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/50046-sigma-16mm-f14-dc-dn-contemporary-for-nikon-z-mount.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/sigma-objektyvas-16mm-f1-4-dc-dncontemporaryfor-nikon-z-mount"}}
+  - {id: "x-sigma-30-f1.4", name: "Sigma 30mm f/1.4 DC DN Contemporary", kind: lens3, match: "sigma 30 f1.4", ref: 394, urls: {
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/sigma-objektyvas-30mm-f1-4-dc-dncontemporaryfor-nikon-z-mount",
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=sigma-30mm-f-1-4-dc-dn-nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/sigma-objektive/fuer-nikon/sigma-30mm-f1-4-dc-dn-c-nikon-z.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/50050-sigma-30mm-f14-dc-dn-contemporary-for-nikon-z-mount.html"}}
+  - {id: "x-sigma-56-f1.4", name: "Sigma 56mm f/1.4 DC DN Contemporary", kind: lens3, match: "sigma 56 f1.4", ref: 478, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/sigma-objektive/fuer-nikon/sigma-56mm-f1-4-dc-dn-c-nikon-z.html",
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=sigma-af-56mm-f-1-4-dc-dn-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/50051-sigma-56mm-f14-dc-dn-contemporary-for-nikon-z-mount.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/sigma-objektyvas-56mm-f1-4-dc-dncontemporaryfor-nikon-z-mount"}}
+  - {id: "x-sirui-35-f1.4", name: "Sirui Aurora 35mm f/1.4", kind: lens3, match: "sirui 35 f1.4", ref: 649, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/63700-sirui-aurora-series-35mm-f14-full-frame-autofocus-lens-for-nikon-z.html"}}
+  - {id: "x-sirui-85-f1.4", name: "Sirui Aurora 85mm f/1.4", kind: lens3, match: "sirui 85 f1.4", ref: 499, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/63686-sirui-aurora-85mm-f14-af-lens-for-nikon-z.html"}}
+  - {id: "x-sirui-35-t2.9", name: "Sirui Saturn 35mm T2.9 Anamorphic", kind: lens3, match: "sirui 35 t2.9", ref: 649, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/63774-sirui-saturn-series-anamorphic-lens-v2-35mm-t29-black-nikon-z.html"}}
+  - {id: "x-sirui-50-t2.9", name: "Sirui Saturn 50mm T2.9 Anamorphic", kind: lens3, match: "sirui 50 t2.9", ref: 649, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/63778-sirui-saturn-v2-50mm-t29-anamorphic-lens-black-nikon-z.html"}}
+  - {id: "x-sirui-16-f1.2", name: "Sirui Sniper 16mm f/1.2 APS-C", kind: lens3, match: "sirui 16 f1.2", ref: 329, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/63665-sirui-sniper-16mm-f12-aps-c-af-lens-for-nikon-z-white.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/63666-sirui-sniper-16mm-f12-aps-c-af-lens-for-nikon-z-silver.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/63664-sirui-sniper-16mm-f12-aps-c-af-lens-for-nikon-z-black-carbon.html"]}}
+  - {id: "x-sirui-75-f1.2", name: "Sirui Sniper 75mm f/1.2 APS-C", kind: lens3, match: "sirui 75 f1.2", ref: 329, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/63674-sirui-sniper-75mm-f12-aps-c-af-lens-for-nikon-z-white.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/63675-sirui-sniper-75mm-f12-aps-c-af-lens-for-nikon-z-silver.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/63673-sirui-sniper-75mm-f12-aps-c-af-lens-nikon-z-mount-black-carbon.html"]}}
+  - {id: "x-songraw-50-f1.2", name: "SongRaw 50mm f/1.2", kind: lens3, match: "songraw 50 f1.2", ref: 555, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/songraw-50mm-f-1-2-af-ms-lens-for-nikon-z"}}
+  - {id: "x-songraw-50-f1.2-moonlit", name: "SongRaw 50mm f/1.2 Moonlit", kind: lens3, match: "songraw 50 f1.2 moonlit", ref: 775, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/songraw-50mm-f-1-2-af-moonlit-lens-for-nikon-z"}}
+  - {id: "x-songraw-85-f1.2", name: "SongRaw 85mm f/1.2", kind: lens3, match: "songraw 85 f1.2", ref: 625, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/songraw-85mm-f-1-2-af-ms-lens-for-nikon-z"}}
+  - {id: "x-tamron-12-20-f2.8", name: "Tamron 12-20mm f/2.8", kind: lens3, match: "tamron 12-20 f2.8", ref: 1698, urls: {
+      "einfin": "https://www.e-infin.com/eu/item/21809/tamron_12-20mm_f/2.8_lens_for_nikon_z_mount_(a084z)",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-objektyvai/tamron-objektyvas-12-20mm-f-2-8-nikon-zfull-frame",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-12-20mm-f2-8-nikon-z-mount.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/47852-tamron-12-20mm-f28-nikon-z-full-frame-ultra-wide-zoom-lens.html"}}
+  - {id: "x-tamron-150-500-f5-6.7", name: "Tamron 150-500mm f/5-6.7 Di III VC VXD", kind: lens3, match: "tamron 150-500 f5-6.7", ref: 1048, urls: {
+      "einfin": "https://www.e-infin.com/eu/item/13751/tamron_150-500mm_f/5-6.7_di_iii_vxd_lens_for_nikon_z_(a057z)",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/22738-tamron-150-500-f5-67-di-iii-vc-vxd-nikon-z-a057z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/tamron-150-500mm-f-5-6-7-di-iii-vc-vxd-nikon-z",
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=tamron-150-500mm-f-5-6-7-di-iii-vc-vxd-nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-150-500mm-f5-6-7-di-iii-vc-vxd-nikon-z.html"}}
+  - {id: "x-tamron-16-30-f2.8", name: "Tamron 16-30mm f/2.8 Di III VXD G2", kind: lens3, match: "tamron 16-30 f2.8", ref: 898, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/50840-tamron-16-30mm-f28-di-iii-vxd-g2-nikon-z-a064z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/tamron-objektyvas-af-16-30mm-f-2-8-di-iii-vxd-g2-nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-16-30mm-f2-8-di-iii-vxd-g2-nikon-z-mount.html"}}
+  - {id: "x-tamron-16-50-f2.8", name: "Tamron 16-50mm f/2.8 APS-C", kind: lens3, match: "tamron 16-50 f2.8", ref: 469, urls: {
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/tamron-objektyvas-16-50mm-f-2-8-a-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/63319-tamron-16-50mm-f28-a-nikon-z-aps-c.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-16-50mm-f2-8-a-nikon-z-mount.html"}}
+  - {id: "x-tamron-17-70-f2.8", name: "Tamron 17-70mm f/2.8 Di III-A VC RXD APS-C", kind: lens3, match: "tamron 17-70 f2.8", ref: 598, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/47692-tamron-17-70mm-f28-di-iii-a-vc-rxd-nikon-z-aps-c.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/tamron-objektyvas-17-70mm-f-2-8-di-iii-a-vc-rxd-lens-for-nikon",
+      "einfin": "https://www.e-infin.com/eu/item/21619/tamron_17-70mm_f/2.8_di_iii-a_vc_rxd_lens_for_nikon_z_mount_(b070z)",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-17-70mm-f2-8-di-iii-a-vc-rxd-nikon-z.html"}}
+  - {id: "x-tamron-18-300-f3.5-6.3", name: "Tamron 18-300mm f/3.5-6.3 Di III-A VC VXD APS-C", kind: lens3, match: "tamron 18-300 f3.5-6.3", ref: 534, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-18-300mm-f3-5-6-3-di-iii-a-nikon-z-mount.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/14069-tamron-18-300mm-f35-63-di-iii-a-vc-vxd-nikon-z-aps-c-b061z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/tamron-objektyvas-18-300mm-f-3-5-6-3-di-iii-a-vc-vxd-nikon-zaps-c",
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=tamron-18-300mm-f-3-5-6-3-di-iii-a-vc-vxd-nikon-z-aps-c"}}
+  - {id: "x-tamron-20-40-f2.8", name: "Tamron 20-40mm f/2.8 Di III VXD", kind: lens3, match: "tamron 20-40 f2.8", ref: 649, urls: {
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/tamron-obj20-40mm-f-2-8-di-iii-vxd-nikon-zfull-frame-aps-c",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/63292-tamron-20-40mm-f28-di-iii-vxd-nikon-z-full-frame-aps-c.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-20-40mm-f2-8-di-iii-vxd-nikon-z-mount.html"}}
+  - {id: "x-tamron-28-75-f2.8", name: "Tamron 28-75mm f/2.8 Di III VXD G2", kind: lens3, match: "tamron 28-75 f2.8", ref: 648, urls: {
+      "einfin": "https://www.e-infin.com/eu/item/17241/tamron_28-75mm_f/2.8_di_iii_vxd_g2_lens_for_nikon_z_mount_(a063z)",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/57027-tamron-28-75mm-f28-di-iii-vxd-g2-lens-for-nikon-z-a063z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/tamron-objektyvas-28-75mm-f-2-8-di-iii-vxd-g2-nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-28-75mm-f2-8-di-iii-vxd-g2-nikon-z.html",
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=tamron-28-75mm-f-2-8-di-iii-vxd-g2-nikon-z-full-frame-aps-c"}}
+  - {id: "x-tamron-35-100-f2.8", name: "Tamron 35-100mm f/2.8 Di III VXD", kind: lens3, match: "tamron 35-100 f2.8", ref: 844, urls: {
+      "einfin": "https://www.e-infin.com/eu/item/21006/tamron_35-100mm_f/2.8_di_iii_vxd_lens_for_nikon_z_mount_(a078z)",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/60040-tamron-35-100mm-f28-di-iii-vxd-nikon-z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/tamron-objektyvas-35-100mm-f-2-8-di-iii-vxd-nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-35-100mm-f2-8-di-iii-vxd-nikon-z.html"}}
+  - {id: "x-tamron-35-150-f2-2.8", name: "Tamron 35-150mm f/2-2.8 Di III VXD", kind: lens3, match: "tamron 35-150 f2-2.8", ref: 1388, urls: {
+      "einfin": "https://www.e-infin.com/eu/item/14196/tamron_35-150mm_f/2-2.8_di_iii_vxd_lens_for_nikon_z_mount_(a058z)",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/tamron-objektyvas-35-150mm-f-2-2-8-di-iii-vxd-nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-35-150mm-f2-0-2-8-di-iii-vxd-nikon-z.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/54773-tamron-35-150mm-f2-28-di-iii-vxd-nikon-z.html"}}
+  - {id: "x-tamron-50-400-f4.5-6.3", name: "Tamron 50-400mm f/4.5-6.3 Di III VC VXD", kind: lens3, match: "tamron 50-400 f4.5-6.3", ref: 1250, urls: {
+      "einfin": "https://www.e-infin.com/eu/item/18040/tamron_50-400mm_f/4.5-6.3_di_iii_vc_vxd_lens_for_nikon_z_mount_(a067z)",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-50-400mm-f4-5-6-3-di-iii-vc-vxd-nikon-z.html",
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/14786-tamron-50-400mm-f45-63-di-iii-vc-vxd-lens-for-nikon-z-a067.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/4001-tamron-50-400mm-f45-63-di-iii-vc-vxd-for-nikon-z-a067z.html"],
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-objektyvai/tamron-50-400mm-f-4-5-6-3-di-iii-vc-vxd-nikon-z"}}
+  - {id: "x-tamron-70-180-f2.8", name: "Tamron 70-180mm f/2.8 Di III VC VXD G2", kind: lens3, match: "tamron 70-180 f2.8", ref: 1035, urls: {
+      "einfin": "https://www.e-infin.com/eu/item/20070/tamron_70-180mm_f/2.8_di_iii_vxd_g2_lens_for_nikon_z_mount_(a065z)",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/55521-tamron-70-180mm-f28-di-iii-vc-vxd-g2-nikon-z.html",
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=tamron-70-180mm-f-2-8-di-iii-vc-vxd-g2-nikon-z",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/tele-objektyvai/tamron-objektyvas-70-180mmf-2-8-di-iii-vc-vxd-g2nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-70-180mm-f2-8-di-iii-vc-vxd-g2-nikon-z-mount.html"}}
+  - {id: "x-tamron-70-300-f4.5-6.3", name: "Tamron 70-300mm f/4.5-6.3 Di III RXD", kind: lens3, match: "tamron 70-300 f4.5-6.3", ref: 552, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8575-tamron-70-300mm-f45-63-di-iii-rxd-lens-for-nikon-z-a047z.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-70-300mm-f4-5-6-3-di-iii-rxd-nikon-z.html"}}
+  - {id: "x-tamron-90-f2.8", name: "Tamron 90mm f/2.8 Di III VXD Macro", kind: lens3, match: "tamron 90 f2.8", ref: 625, urls: {
+      "einfin": "https://www.e-infin.com/eu/item/17742/tamron_90mm_f/2.8_di_iii_vxd_macro_lens_for_nikon_z_mount_(f072z)",
+      "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=tamron-90mm-f-2-8-di-iii-macro-vxd-nikon-z",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/makro-objektyvai/tamron-objektyvas-90mm-f-2-8-di-iii-macro-vxd-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/4004-tamron-90mm-f28-di-iii-macro-vxd-nikon-z.html",
+      "erhardt": "https://www.foto-erhardt.de/objektive/tamron-objektive/fuer-nikon/tamron-90mm-f2-8-di-iii-macro-vxd-nikon-z-mount.html"}}
+  - {id: "x-thypoch-50-f1.4", name: "Thypoch Simera 50mm f/1.4", kind: lens3, match: "thypoch 50 f1.4", ref: 505, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/37709-dzo-optics-thypoch-simera-50mm-f14-nikon-z.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/38120-dzo-optics-thypoch-simera-50mm-f14-for-nikon-z-mount-silver.html"]}}
+  - {id: "x-thypoch-24-50-f2.8", name: "Thypoch Voyager 24-50mm f/2.8", kind: lens3, match: "thypoch 24-50 f2.8", ref: 607, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/preorder-thypoch-af-voyager-24-50mm-f-2-8-lens-for-nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/thypoch-voyager-af-24-50mm-f2-8-full-frame-zoom-lens-fuer-nikon-z-mount.html"}}
+  - {id: "x-ttartisan-100-f2.8", name: "TTArtisan 100mm f/2.8 Macro", kind: lens3, match: "ttartisan 100 f2.8", ref: 390, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/14423-ttartisan-100mm-f28-macro-2x-lens-for-nikon-z-f10028-b-z-2x.html"}}
+  - {id: "x-ttartisan-10-f2", name: "TTArtisan 10mm f/2 APS-C", kind: lens3, match: "ttartisan 10 f2", ref: 185, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/51048-ttartisan-aps-c-10mm-f2-nikon-z-mount-c1020-b-z.html"}}
+  - {id: "x-ttartisan-11-f2.8", name: "TTArtisan 11mm f/2.8", kind: lens3, match: "ttartisan 11 f2.8", ref: 279, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/21218-ttartisan-11mm-f28-nikon-z.html"}}
+  - {id: "x-ttartisan-17-f1.4", name: "TTArtisan 17mm f/1.4 APS-C", kind: lens3, match: "ttartisan 17 f1.4", ref: 160, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/23255-ttartisan-17mm-f14-aps-c-nikon-z.html"}}
+  - {id: "x-ttartisan-21-f1.5", name: "TTArtisan 21mm f/1.5", kind: lens3, match: "ttartisan 21 f1.5", ref: 309, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/22765-ttartisan-21mm-f15-nikon-z.html"}}
+  - {id: "x-ttartisan-23-f1.8", name: "TTArtisan 23mm f/1.8 APS-C", kind: lens3, match: "ttartisan 23 f1.8", ref: 140, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/13207-ttartisan-aps-c-af23mm-f18-nikon-z-mount-af2318-x-z.html"}}
+  - {id: "x-ttartisan-24-f5.6-ts", name: "TTArtisan 24mm f/5.6 Tilt-Shift", kind: lens3, match: "ttartisan 24 f5.6 ts", ref: 359, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/ttartisan-24mm-f-5-6-tilt-shift-lens-for-nikon-z"}}
+  - {id: "x-ttartisan-25-f2", name: "TTArtisan 25mm f/2 APS-C", kind: lens3, match: "ttartisan 25 f2", ref: 68, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/51057-ttartisan-aps-c-25mm-f2-nikon-z-mount-c2520-b-z.html"}}
+  - {id: "x-ttartisan-27-f2.8", name: "TTArtisan 27mm f/2.8 APS-C", kind: lens3, match: "ttartisan 27 f2.8", ref: 170, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/51133-ttartisan-aps-c-af27mm-f28-nikon-z-mount-af2728-z-b.html",
+      "camerasdori": "https://camerasdori.com/eu/product/ttartisan-af-27mm-f-2-8-lens--black-for-nikon-z"}}
+  - {id: "x-ttartisan-35-f1.4", name: "TTArtisan 35mm f/1.4 APS-C", kind: lens3, match: "ttartisan 35 f1.4", ref: 80, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/11140-ttartisan-35mm-f14-aps-c-nikon-z.html"}}
+  - {id: "x-ttartisan-35-f1.4-ts", name: "TTArtisan 35mm f/1.4 APS-C Tilt", kind: lens3, match: "ttartisan 35 f1.4 ts", ref: 186, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/25322-ttartisan-aps-c-tilt-35mm-f14-nikon-z-mount.html"}}
+  - {id: "x-ttartisan-35-t2.1", name: "TTArtisan 35mm T2.1", kind: lens3, match: "ttartisan 35 t2.1", ref: 359, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/12711-ttartisan-35mm-t21-cine-lens-for-nikon-z---f3521-z-b-f3521-z-b.html"}}
+  - {id: "x-ttartisan-40-f2", name: "TTArtisan 40mm f/2", kind: lens3, match: "ttartisan 40 f2", ref: 188, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/ttartisan-af-40mm-f2-nikon-z-vollformat-silber.html",
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/32751-ttartisan-af-40mm-f2-nikon-z-mount-silver.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/32744-ttartisan-af-40mm-f2-nikon-z-mount.html"]}}
+  - {id: "x-ttartisan-40-f2.8", name: "TTArtisan 40mm f/2.8 APS-C", kind: lens3, match: "ttartisan 40 f2.8", ref: 120, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/23271-ttartisan-40mm-f28-aps-c-nikon-z.html"}}
+  - {id: "x-ttartisan-50-f1.2", name: "TTArtisan 50mm f/1.2 APS-C", kind: lens3, match: "ttartisan 50 f1.2", ref: 119, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/22760-ttartisan-50mm-f12-aps-c-nikon-z.html"}}
+  - {id: "x-ttartisan-50-f1.4-ts", name: "TTArtisan 50mm f/1.4 Tilt", kind: lens3, match: "ttartisan 50 f1.4 ts", ref: 245, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/10856-ttartisan-tilt-50mm-f14-nikon-z.html"}}
+  - {id: "x-ttartisan-50-f2", name: "TTArtisan 50mm f/2", kind: lens3, match: "ttartisan 50 f2", ref: 83, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/51031-ttartisan-50mm-f2-nikon-z-mount-f5020-b-z.html"}}
+  - {id: "x-ttartisan-56-f1.8", name: "TTArtisan 56mm f/1.8", kind: lens3, match: "ttartisan 56 f1.8", ref: 99, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/13123-ttartisan-apc-c-af56mm-f18-nikon-z-mount-af5618-z-s.html"}}
+  - {id: "x-ttartisan-7.5-f2", name: "TTArtisan 7.5mm f/2 Fisheye", kind: lens3, match: "ttartisan 7.5 f2", ref: 169, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/23263-ttartisan-75mm-f20-nikon-z-fish-eye-lens.html",
+      "camerasdori": "https://camerasdori.com/eu/product/ttartisan-7-5mm-f-2-fisheye-lens--nikon-z"}}
+  - {id: "x-ttartisan-75-f2", name: "TTArtisan 75mm f/2 APS-C", kind: lens3, match: "ttartisan 75 f2", ref: 206, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/13533-ttartisan-aps-c-af-75mm-f2-lens-for-nikon-z-mount-af7520-b-z.html",
+        "https://www.masterfoto.lv/en/mirrorless-lenses/37640-ttartisan-aps-c-af75mm-f2-nikon-z-silver.html"]}}
+  - {id: "x-viltrox-135-f1.8", name: "Viltrox 135mm f/1.8 LAB", kind: lens3, match: "viltrox 135 f1.8", ref: 819, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-135mm-f-1-8-lab-lens-for-nikon-z-mount",
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-135mm-f1-8-nikon-z.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/58365-viltrox-af-135mm-f18-nikon-z-lab-autofocus-lens.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-135mm-1-8-lab-nikon-z-mount"}}
+  - {id: "x-viltrox-13-f1.4", name: "Viltrox 13mm f/1.4 APS-C", kind: lens3, match: "viltrox 13 f1.4", ref: 462, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-13mm-f1-4-nikon-z.html",
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-13mm-f-1-4-aps-c-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45951-viltrox-z-13-f14-af-nikon-z-mount-aps-c.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-13mm-f1-4-af-nikon-z-mount-aps-c"}}
+  - {id: "x-viltrox-14-f4", name: "Viltrox 14mm f/4", kind: lens3, match: "viltrox 14 f4", ref: 155, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-14mm-f4-0-nikon-z.html"}}
+  - {id: "x-viltrox-15-f1.7", name: "Viltrox 15mm f/1.7 Air", kind: lens3, match: "viltrox 15 f1.7", ref: 207, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-15mm-f1-7-nikon-z-mount.html",
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-15mm-f-1-7-air-z-lens-for-nikon-z"}}
+  - {id: "x-viltrox-16-f1.8", name: "Viltrox 16mm f/1.8", kind: lens3, match: "viltrox 16 f1.8", ref: 539, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-16mm-f-1-8-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/slr-lenses/11607-viltrox-af-16mm-f18-nikon-z-af-1618z.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-16mm-f-1-8-nikon-z"}}
+  - {id: "x-viltrox-20-f1.8", name: "Viltrox 20mm f/1.8", kind: lens3, match: "viltrox 20 f1.8", ref: 459, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/5862-viltrox-z-20-f18-mf-nikon-z-mount.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/viltrox-20mm-f1-8-asphnikon-z"}}
+  - {id: "x-viltrox-20-f2.8", name: "Viltrox 20mm f/2.8", kind: lens3, match: "viltrox 20 f2.8", ref: 135, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-20mm-f-2-8-nikon-z.html"}}
+  - {id: "x-viltrox-23-f1.4", name: "Viltrox 23mm f/1.4 APS-C", kind: lens3, match: "viltrox 23 f1.4", ref: 345, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45358-viltrox-z-23-f14-af-nikon-z-mount-aps-c.html"}}
+  - {id: "x-viltrox-24-f1.8", name: "Viltrox 24mm f/1.8", kind: lens3, match: "viltrox 24 f1.8", ref: 420, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45216-viltrox-z-24-f18-af-nikon-z-mount.html"}}
+  - {id: "x-viltrox-25-f1.7", name: "Viltrox 25mm f/1.7", kind: lens3, match: "viltrox 25 f1.7", ref: 145, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-25mm-f1-7-nikon-z.html"}}
+  - {id: "x-viltrox-26-f2.8", name: "Viltrox 26mm f/2.8 EVO", kind: lens3, match: "viltrox 26 f2.8", ref: 279, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-26mm-f-2-8-evo-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/2191-viltrox-af-26mm-f28-evo-for-nikon-z.html"}}
+  - {id: "x-viltrox-27-f1.2", name: "Viltrox 27mm f/1.2 Pro", kind: lens3, match: "viltrox 27 f1.2", ref: 544, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-27mm-f-1-2-lens-for-nikon-z",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-27mm-f1-2-af-pro-nikon-z-mount"}}
+  - {id: "x-viltrox-28-f1.8", name: "Viltrox 28mm f/1.8", kind: lens3, match: "viltrox 28 f1.8", ref: 380, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-28mm-f-1-8-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/1721-viltrox-af-28mm-f18-nikon-z.html"}}
+  - {id: "x-viltrox-28-f4.5", name: "Viltrox 28mm f/4.5", kind: lens3, match: "viltrox 28 f4.5", ref: 130, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/59547-viltrox-af-28mm-f45-nikon-z.html",
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-28mm-f-4-5-lens-for-nikon-z"}}
+  - {id: "x-viltrox-33-f1.4", name: "Viltrox 33mm f/1.4 APS-C", kind: lens3, match: "viltrox 33 f1.4", ref: 185, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/54522-viltrox-33mm-f14-af-aps-c-for-nikon-z-z-mount-viltroxaf33f14z.html"}}
+  - {id: "x-viltrox-35-f1.2", name: "Viltrox 35mm f/1.2 LAB", kind: lens3, match: "viltrox 35 f1.2", ref: 822, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-35mm-f-1-2-lab-z-lens-for-nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-35-mm-f1-2-nikon-z-mount.html"}}
+  - {id: "x-viltrox-35-f1.7", name: "Viltrox 35mm f/1.7 Air APS-C", kind: lens3, match: "viltrox 35 f1.7", ref: 172, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-35-mm-f-1-7-nikon-z-mount.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/46444-viltrox-af-35mm-f17-air-aps-c-lens-for-nikon-z-mount-af-35f17-z.html"}}
+  - {id: "x-viltrox-35-f1.8", name: "Viltrox 35mm f/1.8", kind: lens3, match: "viltrox 35 f1.8", ref: 400, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45359-viltrox-z-35-f18-af-nikon-z-mount.html"}}
+  - {id: "x-viltrox-35-f1.8-ii", name: "Viltrox 35mm f/1.8 II EVO", kind: lens3, match: "viltrox 35 f1.8 ii", ref: 332, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-35mm-f-1-8-ii-full-frame-lens-for-nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-35mm-f1-8-nikon-z-evo.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/58415-viltrox-af-35mm-f18-ii-evo-nikon-z.html"}}
+  - {id: "x-viltrox-40-f1.2", name: "Viltrox 40mm f/1.2 Pro", kind: lens3, match: "viltrox 40 f1.2", ref: 459, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-40mm-f-1-2-pro-z-lens-for-nikon-z"}}
+  - {id: "x-viltrox-50-f1.4", name: "Viltrox 50mm f/1.4 Pro", kind: lens3, match: "viltrox 50 f1.4", ref: 539, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/58422-viltrox-af-50mm-f14-pro-nikon-z-full-frame-prime-lens.html"}}
+  - {id: "x-viltrox-50-f2", name: "Viltrox 50mm f/2", kind: lens3, match: "viltrox 50 f2", ref: 199, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/46450-viltrox-af-50mm-f20-z-lens-for-nikon-z-mount-cameras-af-5020-z.html"}}
+  - {id: "x-viltrox-55-f1.8", name: "Viltrox 55mm f/1.8 EVO", kind: lens3, match: "viltrox 55 f1.8", ref: 309, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-55mm-f1-8-nikon-z-evo.html",
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-55mm-f-1-8-full-frame-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/58424-viltrox-af-55mm-f18-for-nikon-z.html"}}
+  - {id: "x-viltrox-56-f1.2", name: "Viltrox 56mm f/1.2 Pro APS-C", kind: lens3, match: "viltrox 56 f1.2", ref: 542, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-56mm-f-1-2-pro-aps-c-lens-for-nikon-z",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-56mm-f-1-2-pro-nikon-z"}}
+  - {id: "x-viltrox-56-f1.4", name: "Viltrox 56mm f/1.4 APS-C", kind: lens3, match: "viltrox 56 f1.4", ref: 205, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-z-56mm-f1-4-af-nikon-z.html",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45361-viltrox-z-56-f14-af-nikon-z-mount-aps-c.html",
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-56mm-f1-4-af-nikon-z"}}
+  - {id: "x-viltrox-56-f1.7", name: "Viltrox 56mm f/1.7", kind: lens3, match: "viltrox 56 f1.7", ref: 204, urls: {
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-56mm-f-1-7-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8233-viltrox-af-56mm-f17-nikon-z-af-5617-z.html"}}
+  - {id: "x-viltrox-75-f1.2", name: "Viltrox 75mm f/1.2 Pro APS-C", kind: lens3, match: "viltrox 75 f1.2", ref: 520, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/26425-viltrox-75mm-f12-af-lens-for-nikon-z.html"}}
+  - {id: "x-viltrox-75-f1.8", name: "Viltrox 75mm f/1.8 EVO", kind: lens3, match: "viltrox 75 f1.8", ref: 289, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-75mm-f-1-8-evo-lens-for-nikon-z"}}
+  - {id: "x-viltrox-85-f1.4", name: "Viltrox 85mm f/1.4 Pro", kind: lens3, match: "viltrox 85 f1.4", ref: 542, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-85mm-f-1-4-pro-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/58435-viltrox-af-85mm-f14-pro-for-nikon-z-mount.html"}}
+  - {id: "x-viltrox-85-f1.8", name: "Viltrox 85mm f/1.8", kind: lens3, match: "viltrox 85 f1.8", ref: 382, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-85mm-f1.8-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/44832-viltrox-af-85mm-f18-mk-ii-nikon-z.html"}}
+  - {id: "x-viltrox-85-f1.8-ii", name: "Viltrox 85mm f/1.8 II", kind: lens3, match: "viltrox 85 f1.8 ii", ref: 384, urls: {
+      "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/tele-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-85mm-f1-8-mk-iinikon-z"}}
+  - {id: "x-viltrox-85-f2", name: "Viltrox 85mm f/2 EVO", kind: lens3, match: "viltrox 85 f2", ref: 244, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-85mm-f2-0-nikon-z-mount.html",
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-85mm-f-2-evo-full-frame-lens-for-nikon-z"}}
+  - {id: "x-viltrox-90-f2.2", name: "Viltrox 90mm f/2.2 EVO", kind: lens3, match: "viltrox 90 f2.2", ref: 319, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-90mm-f-2-2-evo-lens-for-nikon-z"}}
+  - {id: "x-viltrox-9-f2.8", name: "Viltrox 9mm f/2.8 Air APS-C", kind: lens3, match: "viltrox 9 f2.8", ref: 194, urls: {
+      "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-9mm-f2-8-nikon-z.html",
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-9mm-f-2-8-air-aps-c-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-28-f2", name: "Voigtländer Apo-Lanthar 28mm f/2", kind: lens3, match: "voigtlander 28 f2", ref: 739, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-28mm-f-2-apo-lanthar-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-35-f2", name: "Voigtländer Apo-Lanthar 35mm f/2", kind: lens3, match: "voigtlander 35 f2", ref: 839, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-35mm-f-2-apo-lanthar-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-35-f2-ii", name: "Voigtländer Apo-Lanthar 35mm f/2 II", kind: lens3, match: "voigtlander 35 f2 ii", ref: 679, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-35mm-f-2-apo-lanthar-ii-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-50-f2-ii", name: "Voigtländer Apo-Lanthar 50mm f/2 II", kind: lens3, match: "voigtlander 50 f2 ii", ref: 959, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-50mm-f-2-apo-lanthar-ii-lens-for-nikon-z",
+      "erhardt": "https://www.foto-erhardt.de/objektive/voigtlaender-objektive/voigtlaender-apo-lanthar-50mm-f2-ii-nikon-z-mount-asphaerisch-schwarz.html"}}
+  - {id: "x-voigtlander-65-f2", name: "Voigtländer Apo-Lanthar 65mm f/2 Macro", kind: lens3, match: "voigtlander 65 f2", ref: 729, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-65mm-f-2-macro-apo-lanthar-aspherical-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-23-f1.2", name: "Voigtländer Nokton 23mm f/1.2", kind: lens3, match: "voigtlander 23 f1.2", ref: 589, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-d-23mm-f-1-2-nokton-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-28-f1.5", name: "Voigtländer Nokton 28mm f/1.5", kind: lens3, match: "voigtlander 28 f1.5", ref: 689, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-nokton-28mm-f-1-5-aspherical-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-35-f1.2", name: "Voigtländer Nokton 35mm f/1.2", kind: lens3, match: "voigtlander 35 f1.2", ref: 709, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-35mm-f-1-2-nokton-aspherical-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-35-f1.4", name: "Voigtländer Nokton 35mm f/1.4", kind: lens3, match: "voigtlander 35 f1.4", ref: 495, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-35mm-f-1-4-nokton-classic-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-40-f1.2", name: "Voigtländer Nokton 40mm f/1.2", kind: lens3, match: "voigtlander 40 f1.2", ref: 579, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-40mm-f-1-2-nokton-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-50-f1", name: "Voigtländer Nokton 50mm f/1", kind: lens3, match: "voigtlander 50 f1", ref: 1199, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-50mm-f-1-0-nokton-aspherical-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-75-f1.5", name: "Voigtländer Nokton 75mm f/1.5", kind: lens3, match: "voigtlander 75 f1.5", ref: 705, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-75mm-f-1-5-nokton-aspherical-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-40-f2", name: "Voigtländer Septon 40mm f/2", kind: lens3, match: "voigtlander 40 f2", ref: 479, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-40mm-f-2-septon-aspherical-lens-for-nikon-z"}}
+  - {id: "x-voigtlander-15-f4.5-iii", name: "Voigtländer Super Wide-Heliar 15mm f/4.5 III", kind: lens3, match: "voigtlander 15 f4.5 iii", ref: 629, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/special-order-voigtlander-15mm-f-4-5-super-wide-heliar-aspherical-iii-lens-for-nikon-z"}}
+  - {id: "x-yongnuo-35-f2", name: "Yongnuo 35mm f/2", kind: lens3, match: "yongnuo 35 f2", ref: 259, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/10813-yongnuo-yn-35mm-f20-df-dsm-lens-for-nikon-z.html"}}
+  - {id: "x-yongnuo-50-f1.8", name: "Yongnuo 50mm f/1.8", kind: lens3, match: "yongnuo 50 f1.8", ref: 315, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/6679-yongnuo-yn-50-mm-f18-df-dsm-lens-for-nikon-z.html"}}
+  - {id: "x-yongnuo-85-f1.8", name: "Yongnuo 85mm f/1.8", kind: lens3, match: "yongnuo 85 f1.8", ref: 290, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/26197-yongnuo-yn-85-mm-f18-df-dsm-lens-for-nikon-z.html"}}
+  - {id: "x-zeiss-35-f1.4", name: "Zeiss Otus ML 35mm f/1.4", kind: lens3, match: "zeiss 35 f1.4", ref: 2294, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/zeiss-35mm-f-1-4-otus-ml-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/7525-zeiss-otus-ml-35mm-f14-nikon-z.html"}}
+  - {id: "x-zeiss-50-f1.4", name: "Zeiss Otus ML 50mm f/1.4", kind: lens3, match: "zeiss 50 f1.4", ref: 2169, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/zeiss-50mm-f-1-4-otus-ml-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45794-zeiss-otus-ml-50mm-f14-nikon-z-2735-896.html"}}
+  - {id: "x-zeiss-85-f1.4", name: "Zeiss Otus ML 85mm f/1.4", kind: lens3, match: "zeiss 85 f1.4", ref: 2639, urls: {
+      "camerasdori": "https://camerasdori.com/eu/product/zeiss-85mm-f-1-4-otus-ml-lens-for-nikon-z",
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45977-zeiss-otus-ml-85mm-f14-nikon-z-2735-897.html"}}
+  - {id: "x-k-f-concept-canon-fd-to-nikon-z-adapter", name: "K&F Concept Canon FD to Nikon Z Adapter", kind: adapter, match: "=K&F Concept Canon FD to Nikon Z Adapter", ref: 52, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/5256-kf-concept-canon-fd-to-nikon-z-adapter.html"}}
+  - {id: "x-k-f-concept-contax-yashica-to-nikon-z-adapter", name: "K&F Concept Contax Yashica to Nikon Z Adapter", kind: adapter, match: "=K&F Concept Contax Yashica to Nikon Z Adapter", ref: 41, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/18767-kf-concept-contax-yashica-to-nikon-z-adapter.html"}}
+  - {id: "x-k-f-concept-k-f-lens-adapter-tamron-to-nikon-z-tam-nik-z", name: "K&F Concept K&F Lens Adapter Tamron to Nikon Z TAM-NIK Z", kind: adapter, match: "=K&F Concept K&F Lens Adapter Tamron to Nikon Z TAM-NIK Z", ref: 39, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/42967-kf-concept-kf-lens-adapter-tamron-to-nikon-z-tam-nik-z.html"}}
+  - {id: "x-k-f-concept-k-f-pentax-k-mount-to-nikon-z-adapter", name: "K&F Concept K&F Pentax K Mount to Nikon Z Adapter", kind: adapter, match: "=K&F Concept K&F Pentax K Mount uz Nikon Z adapteris KF06.491", ref: 60, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/44467-kf-concept-kf-pentax-k-mount-uz-nikon-z-adapteris-kf06491.html"}}
+  - {id: "x-k-f-concept-leica-m-lenses-to-nikon-z-camera-adapter", name: "K&F Concept Leica M Lenses to Nikon Z Camera Adapter", kind: adapter, match: "=K&F Concept Leica M Lenses to Nikon Z Camera Adapter KF06.388", ref: 62, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/32726-kf-concept-leica-m-lenses-to-nikon-z-camera-adapter-kf06388.html"}}
+  - {id: "x-k-f-concept-m39-lenses-to-nikon-z-camera-adapter", name: "K&F Concept M39 Lenses to Nikon Z Camera Adapter", kind: adapter, match: "=K&F Concept M39 Lenses to Nikon Z Camera Adapter", ref: 34, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/32614-kf-concept-m39-lenses-to-nikon-z-camera-adapter.html"}}
+  - {id: "x-k-f-concept-m42-lenses-to-nikon-z-adapter", name: "K&F Concept M42 Lenses to Nikon Z Adapter", kind: adapter, match: "=K&F Concept M42 Lenses to Nikon Z Adapter", ref: 46, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/11122-kf-concept-m42-lenses-to-nikon-z-adapter.html"}}
+  - {id: "x-k-f-concept-minolta-md-mc-lenses-to-nikon-z-camera-adapter", name: "K&F Concept Minolta MD MC Lenses to Nikon Z Camera Adapter", kind: adapter, match: "=K&F Concept Minolta MD MC Lenses to Nikon Z Camera Adapter", ref: 52, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/44318-kf-concept-minolta-md-mc-lenses-to-nikon-z-camera-adapter.html"}}
+  - {id: "x-k-f-concept-nikon-g-f-ai-ais-d-to-nikon-z-adapter", name: "K&F Concept Nikon G/F/AI/AIS/D to Nikon Z Adapter", kind: adapter, match: "=K&F Concept Nikon G/F/AI/AIS/D to Nikon Z Adapter", ref: 60, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/44366-kf-concept-nikon-gfaiaisd-to-nikon-z-adapter.html"}}
+  - {id: "x-k-f-concept-olympus-om-to-nikon-z-adapter", name: "K&F Concept Olympus OM to Nikon Z Adapter", kind: adapter, match: "=K&F Concept Olympus OM to Nikon Z Adapter", ref: 51, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/44376-kf-concept-olympus-om-to-nikon-z-adapter.html"}}
+  - {id: "x-k-f-concept-qbm-nik-z-adapter-aluminum-alloy-copper-bayonet-", name: "K&F Concept QBM-NIK Z Adapter - Aluminum alloy, copper bayonet, Nikon Z mount", kind: adapter, match: "=K&F Concept QBM-NIK Z Adapter - Aluminum alloy, copper bayonet, Nikon Z mount", ref: 39, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/4761-kf-concept-qbm-nik-z-adapter---aluminum-alloy-copper-bayonet-nikon-z-mount.html"}}
+  - {id: "x-laowa-15mm-t4-8-main-ms-bajonets-nikon-z", name: "Laowa 15MM T4.8 maināms bajonets Nikon Z", kind: adapter, match: "=LAOWA 15MM T4.8 INTERCHANGEABLE BAYONET NIKON Z VEIB1548NZ", ref: 66, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/27973-laowa-15mm-t48-interchangeable-bayonet-nikon-z-veib1548nz.html"}}
+  - {id: "x-laowa-20mm-t4-1-main-ms-bajonets-nikon-z", name: "Laowa 20MM T4.1 maināms bajonets Nikon Z", kind: adapter, match: "=LAOWA 20MM T4.1 INTERCHANGEABLE BAYONET NIKON Z VEIB2041NZ", ref: 66, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/29830-laowa-20mm-t41-interchangeable-bayonet-nikon-z-veib2041nz.html"}}
+  - {id: "x-laowa-24mm-t8-main-ms-bajonets-nikon-z", name: "Laowa 24mm T8 maināms bajonets - Nikon Z", kind: adapter, match: "=LAOWA 24mm T8 Interchangeable Bayonet - Nikon Z", ref: 73, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/53665-laowa-24mm-t8-interchangeable-bayonet---nikon-z-veib2480nz.html"}}
+  - {id: "x-laowa-aksen-17-5mm-45mm-main-ms-bajonets-nikon-z", name: "Laowa Aksen 17.5mm, 45mm maināms bajonets - Nikon Z", kind: adapter, match: "=Laowa Aksen 17.5mm, 45mm Interchangeable Bayonet - Nikon Z", ref: 76, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/61506-laowa-aksen-175mm-45mm-interchangeable-bayonet---nikon-z.html"}}
+  - {id: "x-laowa-magic-shift-converter-msc-canon-ef-nikon-z", name: "Laowa Magic Shift Converter MSC Canon EF Nikon Z", kind: adapter, match: "=LAOWA Magic Shift Converter MSC Canon EF Nikon Z VEMSCEF2NZ", ref: 266, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/8192-laowa-magic-shift-converter-msc-canon-ef-nikon-z-vemscef2nz.html"}}
+  - {id: "x-laowa-magic-shift-converter-msc-nikon-f-to-nikon-z", name: "Laowa Magic Shift Converter MSC Nikon F to Nikon Z", kind: adapter, match: "=LAOWA Magic Shift Converter MSC Nikon F to Nikon Z", ref: 445, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/12940-venus-optics-laowa-magic-shift-converter-lwmsc-14x-bayonet-adapter--nikon-f--nikon-z.html"}}
+  - {id: "x-laowa-nanomorph-27mm-t2-8-main-ms-bajonets-for-nikon-z", name: "Laowa Nanomorph 27mm T2.8 maināms bajonets for Nikon Z", kind: adapter, match: "=Laowa Nanomorph 27mm T2.8 Interchangeable Bayonet for Nikon Z", ref: 66, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/53321-laowa-nanomorph-27mmt28interchangeablebayonet---nikon-z-veib2728nz.html"}}
+  - {id: "x-laowa-nanomorph-35mm-t2-4-main-ms-bajonets-nikon-z", name: "Laowa Nanomorph 35MM T2.4 maināms bajonets - Nikon Z", kind: adapter, match: "=LAOWA NANOMORPH 35MM T2.4 INTERCHANGEABLEBAYONET - NIKON Z VEIB3524NZ", ref: 66, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/53436-laowa-nanomorph-35mm-t24-interchangeablebayonet---nikon-z-veib3524nz.html"}}
+  - {id: "x-laowa-nanomorph-65mm-80mm-t2-4-main-ms-bajonets-nikon-z", name: "Laowa NANOMORPH 65MM, 80MM T2.4 maināms bajonets - Nikon Z", kind: adapter, match: "=LAOWA NANOMORPH 65MM, 80MM T2.4 Interchangeable Bayonet - Nikon Z", ref: 66, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/53965-laowa-nanomorph-65mm-80mm-t24-interchangeable-bayonet---nikon-z-veib6580nz.html"}}
+  - {id: "x-laowa-nanomorph-zoom-28-55mm-50-100mm-t2-9-main-ms-bajonets-", name: "Laowa Nanomorph Zoom 28-55MM, 50-100MM T2.9 maināms bajonets - Nikon Z", kind: adapter, match: "=LAOWA NANOMORPH ZOOM 28-55MM, 50-100MM T2.9 INTERCHANGEABLE BAYONET - NIKON Z VEIB2850NZ", ref: 66, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/53286-laowa-nanomorph-zoom-28-55mm-50-100mm-t29-interchangeable-bayonet---nikon-z-veib2850nz.html"}}
+  - {id: "x-laowa-probe-zoom-main-ms-bajonets-nikon-z", name: "Laowa Probe Zoom maināms bajonets - Nikon Z", kind: adapter, match: "=Laowa Probe Zoom Interchangeable Bayonet - Nikon Z", ref: 74, urls: {
+      "masterfoto": ["https://www.masterfoto.lv/en/adapters-for-lens/26613-laowa-probe-zoom-interchangeable-bayonet---nikon-z-veibpznz.html",
+        "https://www.masterfoto.lv/en/adapters-for-lens/55073-laowa-probe-zoom-interchangeable-bayonet---nikon-z.html"]}}
+  - {id: "x-laowa-proteus-2x-anamorphic-zoom-main-ms-bajonets-nikon-z", name: "Laowa Proteus 2X Anamorphic Zoom maināms bajonets - Nikon Z", kind: adapter, match: "=Laowa Proteus 2X Anamorphic Zoom Interchangeable bayonet - Nikon Z", ref: 70, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/51676-laowa-proteus-2x-anamorphic-zoom-interchangeable-bayonet---nikon-z.html"}}
+  - {id: "x-laowa-ranger-ff-main-ms-bajonets-nikon-z", name: "Laowa Ranger FF maināms bajonets - Nikon Z", kind: adapter, match: "=Laowa Ranger FF Interchangeable Bayonet - Nikon Z", ref: 124, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/53557-laowa-ranger-ff-interchangeablebayonet---nikon-z-veibrangernz.html"}}
+  - {id: "x-laowa-ranger-s35-main-ms-bajonets-for-11-18mm-lens-nikon-z", name: "Laowa RANGER S35 maināms bajonets for 11-18mm Lens - Nikon Z", kind: adapter, match: "=LAOWA RANGER S35 Interchangeable Bayonet for 11-18mm Lens - Nikon Z", ref: 66, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/53599-laowa-ranger-s35-interchangeablebayonet-for-11-18mm-lens---nikon-z-veib1118nz.html"}}
+  - {id: "x-laowa-ranger-s35-main-ms-bajonets-for-17-50mm-50-130mm-lens-", name: "Laowa RANGER S35 maināms bajonets for 17-50mm & 50-130mm Lens - Nikon Z", kind: adapter, match: "=LAOWA RANGER S35 Interchangeable Bayonet for 17-50mm & 50-130mm Lens - Nikon Z", ref: 66, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/53652-laowa-ranger-s35-interchangeablebayonet-for-17-50mm-50-130mm-lens---nikon-z-veib1750nz.html"}}
+  - {id: "x-laowa-sword-15mm-t4-1-main-ms-bajonets-for-nikon-z", name: "Laowa SWORD 15mm T4.1 maināms bajonets for Nikon Z", kind: adapter, match: "=LAOWA SWORD 15mm T4.1 Interchangeable Bayonet for Nikon Z", ref: 66, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/54077-laowa-sword-15mm-t41-interchangeable-bayonet---nikon-z-veib1541swnz.html"}}
+  - {id: "x-laowa-sword-25mm-60mm-100mm-180mm-main-ms-bajonets-nikon-z", name: "Laowa Sword 25MM, 60MM, 100MM, 180MM maināms bajonets - Nikon Z", kind: adapter, match: "=LAOWA SWORD 25MM, 60MM, 100MM, 180MM INTERCHANGEABLE BAYONET - NIKON Z VEIBSWNZ", ref: 66, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/54092-laowa-sword-25mm-60mm-100mm-180mm-interchangeable-bayonet---nikon-z-veibswnz.html"}}
+  - {id: "x-laowa-sword-35mm-t2-9-main-ms-bajonets-nikon-z", name: "Laowa SWORD 35MM T2.9 maināms bajonets - Nikon Z", kind: adapter, match: "=LAOWA SWORD 35MM T2.9 Interchangeable Bayonet - Nikon Z", ref: 66, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/54160-laowa-sword-35mm-t29-interchangeable-bayonet---nikon-z-veib3529swnz.html"}}
+  - {id: "x-lensbaby-mount-converters-for-nikon-f-to-z", name: "Lensbaby Mount Converters for Nikon F to Z", kind: adapter, match: "=LENSBABY Mount Converters for Nikon F to Z", ref: 51, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/62412-lensbaby-mount-converters-for-nikon-f-to-z.html"}}
+  - {id: "x-marumi-t2-adapter-for-nikon-z", name: "Marumi T2 Adapter for Nikon Z", kind: adapter, match: "=Marumi T2 Adapter for Nikon Z", ref: 35, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/8659-marumi-t2-adapter-for-nikon-z.html"}}
+  - {id: "x-megadap-canon-ef-nikon-z-autofocus-adapter-eftz21", name: "Megadap Canon EF - Nikon Z Autofocus Adapter EFTZ21", kind: adapter, match: "=LAOWA MEGADAP CANON EF - NIKON Z AUTOFOCUS ADAPTER EFTZ21", ref: 355, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/21571-laowa-megadap-canon-ef---nikon-z-autofocus-adapter-eftz21.html"}}
+  - {id: "x-megadap-sony-e-to-nikon-z-autofocus-adapter-pro-etz21pro", name: "Megadap Sony E To Nikon Z Autofocus Adapter PRO+ ETZ21PRO+", kind: adapter, match: "=LAOWA MEGADAP SONY E TO NIKON Z AUTOFOCUS ADAPTER PRO+ ETZ21PRO+", ref: 294, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/51263-laowa-megadap-sony-e-to-nikon-z-autofocus-adapter-pro-etz21pro.html"}}
+  - {id: "x-meike-extension-tube-mk-z-af1-nikon-z", name: "Meike Extension Tube MK Z AF1 Nikon Z", kind: adapter, match: "=Meike Extension Tube MK Z AF1 Nikon Z", ref: 44, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/macro-photography/42860-meike-extension-tube-mkzaf1-nikon-z.html"}}
+  - {id: "x-meike-mk-eftz-b-autofocus-mount-adapter", name: "Meike MK EFTZ B Autofocus Mount Adapter", kind: adapter, match: "=Meike MK EFTZ B Autofocus Mount Adapter", ref: 169, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/46037-meike-autofocus-mount-adapter-for-canon-ef-to-nikon-z.html"}}
+  - {id: "x-meike-mk-eftz-c-drop-in-filter-af-mount-adapter-ef-ef-s-to-n", name: "Meike MK-EFTZ-C Drop-in Filter AF Mount Adapter (EF/EF-S to Nikon Z)", kind: adapter, match: "=Meike MK-EFTZ-C Drop-in Filter AF Mount Adapter (EF/EF-S to Nikon Z)", ref: 240, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/49038-meike-mkeftzc-dropin-filter-af-mount-adapter-efefs-to-nikon-z-mkeftzc.html"}}
+  - {id: "x-meike-mount-adapter-etz-sony-e-to-nikon-z-adapter", name: "Meike Mount Adapter ETZ Sony E to Nikon Z adapter", kind: adapter, match: "=Meike Mount Adapter ETZ Sony E naar Nikon Z adapter", ref: 170, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/28129-meike-mount-adapter-etz-sony-e-naar-nikon-z-adapter.html"}}
+  - {id: "x-metabones-fd-to-nikon-z-t-smart-adapter", name: "Metabones FD to Nikon Z T Smart Adapter", kind: adapter, match: "=Metabones FD to Nikon Z T Smart Adapter (MB_FD-NZ-BT1)", ref: 149, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/52145-metabones-fd-to-nikon-z-t-smart-adapter-mbfdnzbt1.html"}}
+  - {id: "x-metabones-leica-r-lens-to-nikon-z-mount-t-adapter", name: "Metabones Leica R Lens to Nikon Z-mount T Adapter", kind: adapter, match: "=Metabones Leica R Lens to Nikon Z-mount T Adapter", ref: 145, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/6456-metabones-leica-r-lens-to-nikon-zmount-t-adapter.html"}}
+  - {id: "x-metabones-leica-r-to-nikon-z-mount-t-adapter", name: "Metabones Leica R to Nikon Z mount T Adapter", kind: adapter, match: "=Metabones Leica R to Nikon Z mount T Adapter", ref: 119, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/2348-metabones-leica-r-to-nikon-z-mount-t-adapter.html"}}
+  - {id: "x-metabones-leica-r-to-nikon-z-t-smart-adapter", name: "Metabones Leica R to Nikon Z T Smart Adapter", kind: adapter, match: "=Metabones Leica R to Nikon Z T Smart Adapter (MB_LR-NZ-BT1)", ref: 149, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/5700-metabones-leica-r-to-nikon-z-t-smart-adapter-mblrnzbt1.html"}}
+  - {id: "x-metabones-minolta-md-to-nikon-z-mount-t-smart-adapter", name: "Metabones Minolta MD to Nikon Z mount T smart adapter", kind: adapter, match: "=Metabones Minolta MD to Nikon Z mount T smart adapter (MB_MD-NZ-BT1)", ref: 149, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/51864-metabones-minolta-md-to-nikon-z-mount-t-smart-adapter-mbmdnzbt1.html"}}
+  - {id: "x-metabones-nikon-g-to-nikon-z-mount-speed-booster-ultra-0-71x", name: "Metabones Nikon G to Nikon Z-mount Speed Booster ULTRA 0.71x", kind: adapter, match: "=Metabones Nikon G to Nikon Z-mount Speed Booster ULTRA 0.71x", ref: 526, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/49877-metabones-nikon-g-to-nikon-z-mount-speed-booster-ultra-071x.html"}}
+  - {id: "x-mtf-arri-pl-to-nikon-z-mount-adaptor", name: "MTF Arri PL to Nikon Z Mount Adaptor", kind: adapter, match: "=MTF Arri PL to Nikon Z Mount Adaptor (MTPLNIKZ)", ref: 680, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/12394-mtf-arri-pl-to-nikon-z-mount-adaptor-mtplnikz.html"}}
+  - {id: "x-techart-tzc-01-bayonet-adapter-canon-ef-nikon-z", name: "Techart TZC-01 bayonet adapter - Canon EF / Nikon Z", kind: adapter, match: "=Techart TZC-01 bayonet adapter - Canon EF / Nikon Z", ref: 305, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/2684-techart-tzc01-bayonet-adapter--canon-ef--nikon-z.html"}}
+  - {id: "x-techart-tze-02-bayonet-adapter-sony-e-nikon-z", name: "Techart TZE-02 bayonet adapter - Sony E / Nikon Z", kind: adapter, match: "=Techart TZE-02 bayonet adapter - Sony E / Nikon Z", ref: 247, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/10580-techart-tze02-bayonet-adapter--sony-e--nikon-z.html"}}
+  - {id: "x-techart-tzg-01-bayonet-adapter-contax-g-nikon-z", name: "Techart TZG-01 bayonet adapter - Contax G / Nikon Z", kind: adapter, match: "=Techart TZG-01 bayonet adapter - Contax G / Nikon Z", ref: 365, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/1271-techart-tzg-01-bayonet-adapter---contax-g-nikon-z.html"}}
+  - {id: "x-techart-tzm-01-autofocus-bayonet-adapter-leica-m-to-nikon-z", name: "Techart TZM-01 Autofocus Bayonet Adapter Leica M to Nikon Z", kind: adapter, match: "=Techart TZM-01 Autofocus Bayonet Adapter Leica M to Nikon Z", ref: 323, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/27234-techart-tzm01-autofocus-bayonet-adapter--leica-m--nikon-z.html"}}
+  - {id: "x-techart-tzm-02-autofocus-bayonet-adapter-leica-m-nikon-z", name: "Techart TZM-02 autofocus bayonet adapter - Leica M / Nikon Z", kind: adapter, match: "=Techart TZM-02 autofocus bayonet adapter - Leica M / Nikon Z", ref: 409, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/11808-techart-tzm02-autofocus-bayonet-adapter--leica-m--nikon-z.html"}}
+  - {id: "x-ttartisan-c03b-leica-m-to-nikon-z-adapter", name: "TTArtisan C03B Leica M to NIKON Z Adapter", kind: adapter, match: "=TTArtisan C03B Leica M to NIKON Z Adapter", ref: 43, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/21778-ttartisan-c03b-leica-m-to-nikon-z-adapter.html"}}
+  - {id: "x-urth-lens-mount-adapter-compatible-with-canon-ef-ef-s-lens-t", name: "Urth Lens Mount Adapter Compatible with Canon (EF / EF-S) Lens to Nikon Z", kind: adapter, match: "=Urth Lens Mount Adapter Compatible with Canon (EF / EF-S) Lens to Nikon Z", ref: 61, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/47900-urth-lens-mount-adapter-compatible-with-canon-ef-ef-s-lens-to-nikon-z.html"}}
+  - {id: "x-urth-lens-mount-adapter-compatible-with-m42-lens-to-nikon-z-", name: "Urth Lens Mount Adapter Compatible with M42 Lens to Nikon Z Camera Body", kind: adapter, match: "=Urth Lens Mount Adapter Compatible with M42 Lens to Nikon Z Camera Body ULMA M42 Z", ref: 61, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/47924-urth-lens-mount-adapter-compatible-with-m42-lens-to-nikon-z-camera-body-ulma-m42-z.html"}}
+  - {id: "x-urth-lens-mount-adapter-compatible-with-minolta-rokkor-sr-md", name: "Urth Lens Mount Adapter Compatible with Minolta Rokkor (SR / MD / MC) Lens to Nikon Z Camera Body", kind: adapter, match: "=Urth Lens Mount Adapter Compatible with Minolta Rokkor (SR / MD / MC) Lens to Nikon Z Camera Body ULMA MD Z", ref: 55, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/47923-urth-lens-mount-adapter-compatible-with-minolta-rokkor-sr-md-mc-lens-to-nikon-z-camera-body-ulma-md-z.html"}}
+  - {id: "x-urth-lens-mount-adapter-compatible-with-nikon-f-g-type-lens-", name: "Urth Lens Mount Adapter Compatible with Nikon F (G-Type) Lens to Nikon Z Camera", kind: adapter, match: "=Urth Lens Mount Adapter Compatible with Nikon F (G-Type) Lens to Nikon Z Camera", ref: 61, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/47901-urth-lens-mount-adapter-compatible-with-nikon-f-g-type-lens-to-nikon-z-camera.html"}}
+  - {id: "x-urth-lens-mount-adapter-compatible-with-pentax-k-lens-to-nik", name: "Urth Lens Mount Adapter Compatible with Pentax K Lens to Nikon Z Camera Body", kind: adapter, match: "=Urth Lens Mount Adapter Compatible with Pentax K Lens to Nikon Z Camera Body ULMA K Z", ref: 58, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/18180-urth-lens-mount-adapter-compatible-with-pentax-k-lens-to-nikon-z-camera-body-ulma-k-z.html"}}
+  - {id: "x-urth-lens-mount-adapter-compatible-with-contax-g-lens-to-nik", name: "Urth Lens Mount Adapter: Compatible with Contax G Lens to Nikon Z Camera Body", kind: adapter, match: "=Urth Lens Mount Adapter: Compatible with Contax G Lens to Nikon Z Camera Body ULMA C/G Z", ref: 96, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/48032-urth-lens-mount-adapter-compatible-with-contax-g-lens-to-nikon-z-camera-body-ulma-cg-z.html"}}
+  - {id: "x-urth-lens-mount-adapter-compatible-with-contax-yashica-c-y-l", name: "Urth Lens Mount Adapter: Compatible with Contax/Yashica (C/Y) Lens to Nikon Z Camera Body", kind: adapter, match: "=Urth Lens Mount Adapter: Compatible with Contax/Yashica (C/Y) Lens to Nikon Z Camera Body ULMA C/Y Z", ref: 61, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/47902-urth-lens-mount-adapter-compatible-with-contaxyashica-cy-lens-to-nikon-z-camera-body-ulma-cy-z.html"}}
+  - {id: "x-urth-lens-mount-adapter-compatible-with-leica-m-lens-to-niko", name: "Urth Lens Mount Adapter: Compatible with Leica M Lens to Nikon Z Camera Body", kind: adapter, match: "=Urth Lens Mount Adapter: Compatible with Leica M Lens to Nikon Z Camera Body ULMA M Z", ref: 61, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/48012-urth-lens-mount-adapter-compatible-with-leica-m-lens-to-nikon-z-camera-body-ulma-m-z.html"}}
+  - {id: "x-urth-lens-mount-adapter-compatible-with-m39-lens-to-nikon-z-", name: "Urth Lens Mount Adapter: Compatible with M39 Lens to Nikon Z Camera Body", kind: adapter, match: "=Urth Lens Mount Adapter: Compatible with M39 Lens to Nikon Z Camera Body ULMA M39 Z", ref: 57, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/48018-urth-lens-mount-adapter-compatible-with-m39-lens-to-nikon-z-camera-body-ulma-m39-z.html"}}
+  - {id: "x-urth-lens-mount-adapter-compatible-with-nikon-f-lens-to-niko", name: "Urth Lens Mount Adapter: Compatible with Nikon F Lens to Nikon Z Camera Body", kind: adapter, match: "=Urth Lens Mount Adapter: Compatible with Nikon F Lens to Nikon Z Camera Body ULMA F Z", ref: 61, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/47912-urth-lens-mount-adapter-compatible-with-nikon-f-lens-to-nikon-z-camera-body-ulma-f-z.html"}}
+  - {id: "x-urth-lens-mount-adapter-compatible-with-sony-a-minolta-af-le", name: "Urth Lens Mount Adapter: Compatible with Sony A (Minolta AF) Lens to Nikon Z Camera Body", kind: adapter, match: "=Urth Lens Mount Adapter: Compatible with Sony A (Minolta AF) Lens to Nikon Z Camera Body ULMA A Z", ref: 61, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/47916-urth-lens-mount-adapter-compatible-with-sony-a-minolta-af-lens-to-nikon-z-camera-body-ulma-a-z.html"}}
+  - {id: "x-viltrox-dg-z-extension-tube-set-12-24mm-nikon-z", name: "Viltrox DG-Z Extension Tube set 12/24mm Nikon Z", kind: adapter, match: "=Viltrox DG-Z Extension Tube set 12/24mm Nikon Z", ref: 60, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/macro-photography/19690-viltrox-dgz-extension-tube-set-1224mm-nikon-z.html"}}
+  - {id: "x-viltrox-ef-z-autofocus-adapter-for-nikon-z6-z7", name: "Viltrox EF-Z Autofocus Adapter for Nikon Z6/Z7", kind: adapter, match: "=Viltrox EF-Z Autofocus Adapter for Nikon Z6/Z7", ref: 195, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/32697-viltrox-efz-autofocus-adapter-voor-nikon-z6z7.html"}}
+  - {id: "x-viltrox-speed-booster-ef-z2", name: "Viltrox Speed Booster EF Z2", kind: adapter, match: "=Viltrox Speed Booster EF Z2", ref: 245, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/44440-viltrox-speed-booster-efz2-for-nikon-z-cameras.html"}}

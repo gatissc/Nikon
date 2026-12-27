@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from tracker import extract
-from tracker.__main__ import ROOT, best_offer, find_alerts, load_config, main, merge, shop_link
+from tracker.__main__ import ROOT, best_offer, eur_factor, find_alerts, load_config, main, merge, shop_link, usd_rate
 from tracker.extract import ExtractError, Offer, to_price, verify
 from tracker.fetch import Fetcher, FetchError
 
@@ -139,6 +139,39 @@ def test_promix():
     assert [extract.promix(page % x).stock for x in ("Nav pieejams !", "Izpārdošana !")] == ["nav", "ir"]
     with pytest.raises(ExtractError):
         extract.promix((page % "").replace("3298.70", "0.00"))
+
+
+def test_manufacturer_stores():
+    v = {"name": "Laowa 12mm f/2.8 Lite Zero-D FF", "variation": "Mount: Nikon Z, Focus: Auto Focus (5-blade Aperture)",
+         "prices": {"price": "69900", "regular_price": "79900", "currency_code": "USD"}, "is_in_stock": True}
+    o = extract.laowa_variation(json.dumps(v))
+    assert (o.price, o.regular, o.currency, o.stock) == (D(699), D(799), "USD", "ir")
+    assert extract.lens_key(o.title) == "laowa 12 f2.8 af lite"
+    o = extract.shopify(json.dumps({"title": "Viltrox AF 23mm F1.4 Nikon Z", "variants": [
+        {"price": 20000, "compare_at_price": None, "available": False},
+        {"price": 23900, "compare_at_price": 29900, "available": True}]}))
+    assert (o.price, o.regular, o.stock) == (D(239), D(299), "ir")
+
+
+def test_currency():
+    usd = {"rate": 1.1, "date": "2027-01-04"}
+    assert eur_factor({}, None) == 1
+    assert round(eur_factor({"currency": "USD", "vat": 21}, usd) * 100, 2) == 110
+    with pytest.raises(ExtractError):
+        eur_factor({"currency": "USD"}, None)
+
+    class F:
+        get = staticmethod(lambda u: "<Cube time='2027-01-04'><Cube currency='USD' rate='1.1'/></Cube>")
+    assert usd_rate(F, {}) == usd
+
+    class Broken:
+        get = staticmethod(lambda u: "")
+    assert usd_rate(Broken, {"usd": usd}) == usd
+    # kritumu salīdzina eiro: 1100 USD = 1000 €, nav zemāks par 990 €
+    old = [row("2027-01-01", "990"), row("2027-01-01", "1200", "viltrox")]
+    a, = find_alerts(old, [row("2027-01-02", "1100", "viltrox")], 5, {"viltrox": 1 / 1.1})
+    assert not a["lowest"] and a["price"] == "1000.00"
+    assert shop_link("https://a.lv/wp-json/x/1#https://a.lv/p/") == "https://a.lv/p/"
 
 
 def test_rejects_absurd_price():

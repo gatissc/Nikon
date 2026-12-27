@@ -19,6 +19,7 @@ class Offer:
     title: str
     price: Decimal
     regular: Decimal | None = None
+    currency: str = "EUR"
     stock: str = ""          # ir / pasūtāma / nav / tukšs, ja lapā nav norādīts
 
 
@@ -125,6 +126,38 @@ def fotofoto(body):
     return Offer(title, to_price(prices[0].get_text()))
 
 
+def _whole_dict(body):
+    try:
+        data = json.loads(body)
+    except ValueError:
+        raise ExtractError("atbilde nav JSON") from None
+    if not isinstance(data, dict):
+        raise ExtractError("negaidīts atbildes formāts")
+    return data
+
+
+def laowa_variation(body):
+    """venuslens.net: viens produkta variants (stiprinājums, fokusēšana) no WooCommerce API."""
+    p = _whole_dict(body)
+    prices = p["prices"]
+    price = Decimal(prices["price"]) / 100
+    regular = Decimal(prices["regular_price"] or 0) / 100
+    values = re.sub(r"(^|, )[^:,]+: ", r"\1", html.unescape(p.get("variation") or ""))
+    name = html.unescape(p["name"])
+    title = f"{name if 'laowa' in name.lower() else 'Laowa ' + name} | {values}"
+    stock = "nav" if not p.get("is_in_stock", True) else "pasūtāma" if p.get("is_on_backorder") else "ir"
+    return Offer(title, price, regular if regular > price else None, prices["currency_code"], stock)
+
+
+def shopify(body):
+    """viltrox.com: produkta .js; ja ir vairākas krāsas, ņem lētāko pieejamo. Pamatvalūta ir USD."""
+    p = _whole_dict(body)
+    v = min(p["variants"], key=lambda v: (not v["available"], v["price"]))
+    price, regular = Decimal(v["price"]) / 100, Decimal(v.get("compare_at_price") or 0) / 100
+    return Offer(p["title"], price, regular if regular > price else None, "USD",
+                 "ir" if v["available"] else "nav")
+
+
 def promix(body):
     """pro-mix.lv: cena ir .price, kurā iekļauta arī pārsvītrotā .old-price."""
     soup = BeautifulSoup(body, "html.parser")
@@ -142,7 +175,7 @@ def promix(body):
     stock = ("pasūtāma" if "pasūt" in state else "nav" if "nav " in state
              else "ir" if re.search(r"noliktav|veikal|pieejam|izpārdošana", state) else "")
     title = re.sub(r"\s*\(new\)\s*$", "", soup.h1.get_text(" ", strip=True))
-    return Offer(title, value, regular if regular and regular > value else None, stock)
+    return Offer(title, value, regular if regular and regular > value else None, stock=stock)
 
 
 def aio_md(body):
@@ -175,10 +208,10 @@ def woo_api(body):
     stock = "nav" if not items[0].get("is_in_stock", True) else (
         "pasūtāma" if items[0].get("is_on_backorder") else "ir")
     return Offer(html.unescape(items[0]["name"]), price,
-                 regular if regular and regular > price else None, stock)
+                 regular if regular and regular > price else None, stock=stock)
 
 
-STRATEGIES = {f.__name__: f for f in (jsonld, meta, og_title, aio_md, woo_api, fotofoto, promix)}
+STRATEGIES = {f.__name__: f for f in (jsonld, meta, og_title, aio_md, woo_api, fotofoto, promix, laowa_variation, shopify)}
 
 # Komplekti, piederumi un lietotas preces nav tā pati prece.
 _SET = re.compile(r"\+|\bkit\b|\bwith\b|\bplus\b|\bbundle\b|\bar objekt", re.I)
@@ -220,8 +253,8 @@ def matches(text, product):
     return bool(re.search(product["match"], re.sub(r"[\s_]+", "", text.lower())))
 
 
-def verify(offer, product):
-    """Pārliecinās, ka lapā tiešām ir meklētā prece par ticamu cenu."""
+def verify(offer, product, factor=1):
+    """Pārliecinās, ka lapā tiešām ir meklētā prece par ticamu cenu. factor pārvērš cenu eiro."""
     title = offer.title
     wrong = {"body": _NOT_BODY, "lens": _NOT_LENS}.get(product["kind"])
     is_set = (_SET if product["kind"] in ("body", "lens", "other") else _BUNDLE).search(title)
@@ -229,5 +262,6 @@ def verify(offer, product):
             or (wrong and wrong.search(title))):
         raise ExtractError(f"lapā ir cita prece: {title[:70]}")
     low, high = product["ref"] * 0.45, product["ref"] * 2.2
-    if not low <= offer.price <= high:
-        raise ExtractError(f"neticama cena {offer.price} € (gaidīts {low:.0f}-{high:.0f} €)")
+    price = float(offer.price) * factor
+    if not low <= price <= high:
+        raise ExtractError(f"neticama cena {price:.2f} € (gaidīts {low:.0f}-{high:.0f} €)")

@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-27T11:39:54+00:00",
+ "last_run": "2026-12-27T12:13:58+00:00",
  "errors": [
   {
    "product": "z24-50-f4-6.3",
@@ -58,6 +58,17 @@
   "x-viltrox-33-f1.4/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-69751/",
   "x-viltrox-50-f1.4/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-77716/",
   "x-techart-tze-02-bayonet-adapter-sony-e-nikon-z/promix": "https://www.pro-mix.lv/lv/foto/objektivi/adapteri/item-69989/",
-  "zf/dateks": "https://dateks.lv/cenas/digitalas-kameras/1461255-nikon-z-f-body-srebrny"
+  "zf/dateks": "https://dateks.lv/cenas/digitalas-kameras/1461255-nikon-z-f-body-srebrny",
+  "x-laowa-11-f4.5/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/61486#https://www.venuslens.net/product/laowa-11mm-f-4-5-ff-rl-copy-2/",
+  "x-laowa-15-t2.1/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/61627#https://www.venuslens.net/product/laowa-15mm-t2-1-zero-d-cine-zm/",
+  "x-laowa-65-t2.9/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/61605#https://www.venuslens.net/product/laowa-65mm-t2-9-2x-macro-apo-cine-xz/",
+  "x-laowa-9-t2.9/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/61588#https://www.venuslens.net/product/laowa-9mm-t2-9-zero-d-cine-xlz/",
+  "x-laowa-10-f4/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/44475#https://www.venuslens.net/product/laowa-10mm-f-4-cookie/",
+  "x-laowa-15-f5/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/52550#https://www.venuslens.net/product/laowa-15mm-f-5-cookie-ff/",
+  "x-laowa-magic-shift-converter-msc-canon-ef-nikon-z/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/61583#https://www.venuslens.net/product/laowa-magic-shift-converter-msc-efz/"
+ },
+ "usd": {
+  "rate": 1.0695,
+  "date": "2026-12-24"
  }
 }

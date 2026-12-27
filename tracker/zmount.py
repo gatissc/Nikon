@@ -45,7 +45,7 @@ def lens_key(title):
     if key == ["laowa", "14", "t4"]:        # FotoFoto pārrakstīšanās, tas ir f/4
         key[2] = "f4"
     words = set(re.split(r"[^a-z0-9]+", t))
-    if "tilt" in t or "t/s" in t:
+    if ("tilt" in t or "t/s" in t) and "shift only" not in t:
         key.append("ts")
     elif "shift" in t:
         key.append("shift")
@@ -61,7 +61,7 @@ def lens_key(title):
             key.append("af" if re.search(r"auto ?focus", t) else "mf")
             if "lite" in words:
                 key.append("lite")
-        if "coaxial" in t:
+        if re.search(r"(?<!non-)coaxial", t):
             key.append("coaxial")
         if "nanomorph" in t:
             key.append("nanomorph")

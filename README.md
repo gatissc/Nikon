@@ -2,7 +2,7 @@
 
 Katru dienu nolasa Nikon fototehnikas cenas interneta veikalos, krāj vēsturi un parāda to lapā ar grafikiem. Viss darbojas GitHub vidē; atsevišķs serveris nav vajadzīgs.
 
-- **70 preces:** Nikon Z kameras (bez objektīva), Nikkor Z objektīvi, FTZ II, telekonverteri, Coolpix P950 un P1100
+- **367 preces:** Nikon Z kameras (bez objektīva), Nikkor Z objektīvi, citu ražotāju objektīvi ar Z bajonetu (Viltrox, Sigma, Tamron, Laowa, TTArtisan, Voigtländer u. c.), adapteri un starpgredzeni
 - **6 veikali:** mpPhoto, Master Foto, FotoFoto.lt, Foto Erhardt, E-Infinity un CamerasDori (pēdējie divi preces ieved no valstīm ārpus ES); ne katrā ir visas preces
 - **Paziņojumi:** ja cena krītas par 5 % vai vairāk, vai ir vismaz 1 % zem līdzšinējā minimuma, repozitorijā tiek izveidots "Issue". GitHub par to var atsūtīt e-pastu.
 
@@ -17,6 +17,8 @@ Lapas adrese būs `https://<lietotājs>.github.io/<repozitorijs>/`.
 ## Kā pievienot preci vai veikalu
 
 Papildini `config.yaml`; faila sākumā ir paskaidrots katrs lauks. Precei vajag nosaukuma pazīmi (`match`), aptuveno cenu (`ref`) un produktu lapu adreses. Veikalam vajag nolasīšanas veidu (`strategy`); parasti der `jsonld` vai `meta`. Pēc izmaiņu saglabāšanas cenas tiek savāktas uzreiz.
+
+Citu ražotāju objektīviem `match` ir atslēga, ko no veikala nosaukuma izveido `tracker/zmount.py`, piemēram, `viltrox 35 f1.8 ii`. Ja vairāki veikali vienu objektīvu raksta dažādi, atslēga tik un tā ir viena.
 
 ## Kur ir dati
 

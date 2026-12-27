@@ -108,9 +108,20 @@ def test_every_product_name_matches_only_itself():
             return True
         except ExtractError:
             return False
-    for a in P.values():
+    own = [p for p in P.values() if p["kind"] in ("body", "lens", "other")]
+    for a in own:
         title = a["name"] + (" Body" if a["kind"] == "body" else "")
         assert [b["id"] for b in P.values() if fits(title, b)] == [a["id"]]
+
+
+def test_other_brands():
+    """Īsti veikalu nosaukumi: katrs der savai precei un nevienai citai no līdzīgajām."""
+    keyed = [p for p in P.values() if p["kind"] == "lens3" and not p["match"].startswith("=")]
+    assert len({p["match"] for p in keyed}) == len(keyed)
+    for pid, title, price in json.loads((ROOT / "tests/nosaukumi.json").read_text()):
+        verify(Offer(title, D(str(price))), P[pid])
+    for wrong in ("Viltrox AF 35mm F1.8 Sony E", "Viltrox AF 35mm F1.8 II EVO Nikon Z", "Viltrox AF 35mm F1.2 Nikon Z"):
+        assert not extract.matches(wrong, P["x-viltrox-35-f1.8"])
 
 
 def test_rejects_absurd_price():

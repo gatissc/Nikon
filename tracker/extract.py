@@ -7,6 +7,8 @@ from decimal import Decimal, InvalidOperation
 
 from bs4 import BeautifulSoup
 
+from .zmount import lens_key, same_title
+
 
 class ExtractError(Exception):
     """Lapa atvērta, bet cenu nevar droši nolasīt."""
@@ -160,6 +162,7 @@ STRATEGIES = {f.__name__: f for f in (jsonld, meta, og_title, aio_md, woo_api, f
 
 # Komplekti, piederumi un lietotas preces nav tā pati prece.
 _SET = re.compile(r"\+|\bkit\b|\bwith\b|\bplus\b|\bbundle\b|\bar objekt", re.I)
+_BUNDLE = re.compile(r"\s\+\s|\bbundle\b", re.I)
 _NOT_BODY = re.compile(r"\bftz|\bgrip\b|\d{2,3}\s*(-\s*\d{2,3}\s*)?mm\b", re.I)
 _NOT_LENS = re.compile(r"\bbody\b|\bkorpuss\b|\bfilt|\bhood\b|\bgegenlicht"
                        r"|\bz(5|6|7|8|9|30|50|fc?|r)\b|\bz f\b|\bz ?\d i", re.I)
@@ -187,6 +190,10 @@ def lens_matches(text, spec):
 
 
 def matches(text, product):
+    if product["match"].startswith("="):
+        return same_title(text, product["match"][1:])
+    if product["kind"] == "lens3":
+        return lens_key(text) == product["match"] and "nikon" in text.lower()
     if product["kind"] == "lens":
         return lens_matches(text, product["match"])
     return bool(re.search(product["match"], re.sub(r"[\s_]+", "", text.lower())))
@@ -196,7 +203,8 @@ def verify(offer, product):
     """Pārliecinās, ka lapā tiešām ir meklētā prece par ticamu cenu."""
     title = offer.title
     wrong = {"body": _NOT_BODY, "lens": _NOT_LENS}.get(product["kind"])
-    if (not matches(title, product) or _SET.search(title) or _USED.search(title)
+    is_set = (_SET if product["kind"] in ("body", "lens", "other") else _BUNDLE).search(title)
+    if (not matches(title, product) or is_set or _USED.search(title)
             or (wrong and wrong.search(title))):
         raise ExtractError(f"lapā ir cita prece: {title[:70]}")
     low, high = product["ref"] * 0.45, product["ref"] * 1.8

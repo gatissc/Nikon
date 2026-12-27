@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikon cenas</title>
-<meta name="description" content="Nikon Z kameru un objektīvu cenas interneta veikalos un to izmaiņas laikā.">
+<meta name="description" content="Nikon Z kameru, Nikon un citu ražotāju Z bajoneta objektīvu un adapteru cenas interneta veikalos un to izmaiņas laikā.">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#191919;--ink2:#666;--line:#e4e4e4;--soft:#f6f6f6;--link:#1b64be;--good:#006c10;--bad:#b32627;
 --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
@@ -67,8 +67,8 @@ dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);colo
 <p class="m" id="lz"></p></section>
 <div class="f sk2"><input type="search" id="q" placeholder="Meklēt preci" aria-label="Meklēt preci">
 <select id="v" aria-label="Veikals"></select>
-<select id="gr" aria-label="Grupa"><option value="">Visas grupas</option><option value="body">Kameras</option><option value="lens">Objektīvi</option><option value="other">Citas preces</option></select>
-<label><input type="checkbox" id="m" checked>Vismaz 2 veikalos</label>
+<select id="gr" aria-label="Grupa"><option value="">Visas grupas</option><option value="body">Kameras</option><option value="lens">Nikon objektīvi</option><option value="lens3">Citu ražotāju objektīvi</option><option value="adapter">Adapteri un gredzeni</option><option value="other">Citas Nikon preces</option></select>
+<label><input type="checkbox" id="m">Vismaz 2 veikalos</label>
 <label><input type="checkbox" id="im">Bez importa veikaliem</label>
 <label><input type="checkbox" id="p">Tikai nopērkamās</label>
 <select id="i" aria-label="Manas preces"><option value="">Visas preces</option><option value="1">Man jau ir</option><option value="0">Man vēl nav</option></select>
@@ -205,7 +205,7 @@ async function sekot(sak){
     if(r.conclusion=="cancelled"){zin("Atjaunošana tika atcelta.");break}
     if(r.conclusion!="success"){zin("Atjaunošana beidzās ar kļūdu. Skaties GitHub sadaļā Actions.");break}
     gatavs=Date.now();continue}
-   zin(`Atjauno datus: pagājušas ${min} min, parasti vajag ap 15. Lapu vari aizvērt.`)}
+   zin(`Atjauno datus: pagājušas ${min} min, parasti vajag ap 25. Lapu vari aizvērt.`)}
   await gaidi(20000)}}finally{gl.set(AK);$("atj").disabled=false}}
 async function palaist(){
  $("atj").disabled=true;zin("Palaižu atjaunošanu…");

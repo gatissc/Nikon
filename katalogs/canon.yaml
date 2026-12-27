@@ -2,7 +2,6 @@
 products:
   - {id: "c-r", name: "Canon EOS R", kind: body, match: "r", ref: 1555, urls: {
       "promix": "https://www.pro-mix.lv/lv/foto/fotokameras/hibridkameras-bezspogulu-kameras/item-50575/",
-      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/38783-commlite-cm-ef-eos-r---canon-ef-canon-rf.html",
       "erhardt": "https://www.foto-erhardt.de/kameras/systemkameras/canon-eos-r.html"}}
   - {id: "c-r1", name: "Canon EOS R1", kind: body, match: "r1", ref: 6589, urls: {
       "mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=canon-eos-r1-body",
@@ -14,8 +13,7 @@ products:
       "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/canon-eos-r10-body",
       "promix": "https://www.pro-mix.lv/lv/foto/fotokameras/hibridkameras-bezspogulu-kameras/item-66141/",
       "einfin": "https://www.e-infin.com/eu/item/11193/canon_eos_r10_mirrorless_digital_camera_(body_only)",
-      "camerasdori": "https://camerasdori.com/eu/product/canon-eos-r10-mirrorless-camera-body",
-      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/43738-canon-eos-r10-body-mt-adp-ef-eos-r.html"}}
+      "camerasdori": "https://camerasdori.com/eu/product/canon-eos-r10-mirrorless-camera-body"}}
   - {id: "c-r100", name: "Canon EOS R100", kind: body, match: "r100", ref: 498, urls: {
       "fotofoto": "https://www.fotofoto.lt/fotoaparatai/sisteminiai-fotoaparatai/canon-eos-r100body",
       "camerasdori": "https://camerasdori.com/eu/product/canon-eos-r100-mirrorless-camera-body",
@@ -839,8 +837,7 @@ products:
   - {id: "c-laowa-27-t2.8-nanomorph", name: "Laowa Nanomorph 27mm T2.8 Anamorphic APS-C", kind: lens3, match: "laowa 27 t2.8 nanomorph", ref: 1047, urls: {
       "promix": ["https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83740/",
         "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83732/",
-        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83724/"],
-      "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/53305-laowa-nanomorph-27mm-t28-canon-rf.html"}}
+        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83724/"]}}
   - {id: "c-laowa-35-t2.4-nanomorph", name: "Laowa Nanomorph 35mm T2.4 Anamorphic APS-C", kind: lens3, match: "laowa 35 t2.4 nanomorph", ref: 1047, urls: {
       "promix": ["https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83764/",
         "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83756/",

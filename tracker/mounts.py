@@ -22,6 +22,8 @@ def _gen(x):
 
 def _clean(title):
     t = re.sub(r"[_\s]+", " ", title.lower().replace("α", "a").replace("ä", "a").replace("–", "-").replace("’", ""))
+    t = re.sub(r"(?<=\d)(?: -+ |-{2,})(?=\d+(?: ?mm)?\b)", "-", t)      # "100 - 400"
+    t = re.sub(r"(?<=\d)-5-6\b", "-5.6", t)                             # "f4-5-6"
     t = re.sub(r"\b1:(?=\d)", "f/", t)
     t = re.sub(r"(?<=\d)mm/(?=[t\d])", "mm f/", t).replace("f/t", "t")
     t = re.sub(r"(?<=\d)l\b", " l", t)

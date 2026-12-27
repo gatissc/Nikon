@@ -41,6 +41,11 @@ def save_history(path, rows):
 def load_config(path):
     """Izslēgtos veikalus (enabled: false) izņem gan no savākšanas, gan no lapas."""
     config = yaml.safe_load(path.read_text(encoding="utf-8"))
+    for p in config["products"]:
+        p["system"] = "nikon"
+    for extra in sorted((path.parent / "katalogs").glob("*.yaml")):      # katalogs/canon.yaml, katalogs/sony.yaml
+        more = yaml.safe_load(extra.read_text(encoding="utf-8"))["products"]
+        config["products"] += [{**p, "system": extra.stem} for p in more]
     config["shops"] = {k: v for k, v in config["shops"].items() if v.get("enabled", True)}
     for p in config["products"]:
         p["urls"] = {s: u for s, u in p["urls"].items() if s in config["shops"]}
@@ -212,18 +217,23 @@ def build_site(root, config, history, status, today):
                                "r": round(float(h[-1]["regular_price"] or 0) * f, 2),
                                "h": [[r["first"], r["last"], round(float(r["price"]) * f, 2), r["stock"], int(i > 0)]
                                      for i, r in enumerate(h)]})
-        products.append({"k": p["id"], "n": p["name"], "g": p["kind"], "p": offers})
+        products.append({"k": p["id"], "n": p["name"], "g": p["kind"], "b": p["system"], "p": offers})
     shops = []
+    system = {p["id"]: p["system"] for p in config["products"]}
     for k, v in config["shops"].items():
-        mine = [h[-1]["last"] for (_, s), h in runs.items() if s == k]
-        errs = errors.get(k, [])
         note = v.get("note", "")
         if v.get("currency") == "USD" and usd:
             note += f" Kurss: 1 € = {usd['rate']} USD (ECB, {usd['date']})."
+        part = {}
+        for b in dict.fromkeys(system.values()):
+            mine = [h[-1]["last"] for (p, s), h in runs.items() if s == k and system.get(p) == b]
+            part[b] = {"sk": sum(d >= fresh for d in mine),
+                       "nn": sum(k in p["urls"] for p in config["products"] if p["system"] == b),
+                       "d": max(mine, default=""),
+                       "kl": [[names[e["product"]], e["error"]] for e in errors.get(k, [])
+                              if system.get(e["product"]) == b]}
         shops.append({"k": k, "n": v["name"], "c": v["country"], "u": v["home"], "imp": v.get("import", False),
-                      "z": note, "sk": sum(d >= fresh for d in mine),
-                      "nn": sum(k in p["urls"] for p in config["products"]), "d": max(mine, default=""),
-                      "kl": [[names[e["product"]], e["error"]] for e in errs if e["product"] in names]})
+                      "z": note, "b": part})
     data = {"t": status["last_run"], "repo": os.environ.get("GITHUB_REPOSITORY", "gatissc/Nikon"),
             "skirnes": products, "veikali": shops}
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")

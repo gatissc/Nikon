@@ -3,14 +3,14 @@ import shutil
 from decimal import Decimal as D
 
 import pytest
-import yaml
+
 
 from tracker import extract
 from tracker.__main__ import ROOT, best_offer, eur_factor, find_alerts, load_config, main, merge, shop_link, usd_rate
 from tracker.extract import ExtractError, Offer, to_price, verify
 from tracker.fetch import Fetcher, FetchError
 
-CONFIG = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+CONFIG = load_config(ROOT / "config.yaml")
 P = {p["id"]: p for p in CONFIG["products"]}
 
 
@@ -108,15 +108,16 @@ def test_every_product_name_matches_only_itself():
             return True
         except ExtractError:
             return False
-    own = [p for p in P.values() if p["kind"] in ("body", "lens", "other")]
+    nikon = [p for p in P.values() if p["system"] == "nikon"]
+    own = [p for p in nikon if p["kind"] in ("body", "lens", "other")]
     for a in own:
         title = a["name"] + (" Body" if a["kind"] == "body" else "")
-        assert [b["id"] for b in P.values() if fits(title, b)] == [a["id"]]
+        assert [b["id"] for b in nikon if fits(title, b)] == [a["id"]]
 
 
 def test_other_brands():
     """Īsti veikalu nosaukumi: katrs der savai precei un nevienai citai no līdzīgajām."""
-    keyed = [p for p in P.values() if p["kind"] == "lens3" and not p["match"].startswith("=")]
+    keyed = [p for p in P.values() if p["system"] == "nikon" and p["kind"] == "lens3" and not p["match"].startswith("=")]
     assert len({p["match"] for p in keyed}) == len(keyed)
     for pid, title, price in json.loads((ROOT / "tests/nosaukumi.json").read_text()):
         verify(Offer(title, D(str(price))), P[pid])
@@ -271,7 +272,7 @@ def test_links_and_config():
 
 
 def test_failed_run_keeps_history(tmp_path):
-    for d in ("data", "tracker"):
+    for d in ("data", "tracker", "katalogs"):
         shutil.copytree(ROOT / d, tmp_path / d)
     shutil.copy(ROOT / "config.yaml", tmp_path)
     before = (tmp_path / "data/prices.csv").read_text().splitlines()
@@ -284,3 +285,41 @@ def test_failed_run_keeps_history(tmp_path):
     status = json.loads((tmp_path / "data/status.json").read_text())
     assert len(status["errors"]) == sum(len(p["urls"]) for p in load_config(ROOT / "config.yaml")["products"])
     assert "/*DATI*/" not in (tmp_path / "docs/index.html").read_text()
+
+
+# --- Canon un Sony -------------------------------------------------------------------------------------------
+
+from tracker.mounts import identify  # noqa: E402
+
+
+@pytest.mark.parametrize("title,want", [
+    ("Canon EOS R6 Mark II Body", ("canon", "body", "r6 ii")),
+    ("Canon EOS R5 C", ("canon", "body", "r5 c")),
+    ("Canon EOS R50 V Body", ("canon", "body", "r50 v")),
+    ("Canon PowerShot G7 X Mark III Silver", ("canon", "body", "powershot g7x iii")),
+    ("Sony Alpha ILCE-7 V (ILCE7M5) Gehäuse", ("sony", "body", "a7 v")),
+    ("Sony Alpha A7C R Silver", ("sony", "body", "a7cr")),
+    ("Sony A9 Mark II Body (ILCE-9M2)", ("sony", "body", "a9 ii")),
+    ("Canon RF 100-500mm F4.5-7.1L IS USM", ("canon", "lens", "100-500 f4.5-7.1")),
+    ("Canon RF 70-200mm F2.8L IS USM Z", ("canon", "lens", "70-200 f2.8 z")),
+    ("Sony SEL 24-240mm 1:3,5-6,3 FE OSS", ("sony", "lens", "24-240 f3.5-6.3")),
+    ("Sony SEL-24F14GM lens FE 24mm F1.4 GM", ("sony", "lens", "24 f1.4")),
+    ("Sony FE 24-70mm f/2.8 GM II", ("sony", "lens", "24-70 f2.8 ii")),
+    ("Sigma 30mm F1.4 DC DN Canon RF", ("canon", "lens3", "sigma 30 f1.4")),
+    # Komplekti, citi bajoneti un piederumi
+    ("Canon EOS R7 + RF-S 18-150mm f/3.5-6.3 IS STM", None), ("Canon EF 24-70mm f/2.8L II USM", None),
+    ("Sony A7 IV kit 28-70mm (ILCE-7M4K)", None), ("Sony FE 1.4x Teleconverter", None),
+    ("Sigma 24-70mm f/2.8 DG OS HSM Art Canon EF", None), ("Tamron 90mm F/2.8 Di III Macro VXD Nikon Z", None),
+    ("Canon Extender RF 2x", None), ("Laowa 105mm f/2 STF | Sony A", None),
+])
+def test_identify(title, want):
+    assert identify(title) == want
+
+
+def test_canon_sony_catalogue():
+    mine = [p for p in CONFIG["products"] if p["system"] != "nikon"]
+    assert {p["system"] for p in CONFIG["products"]} == {"nikon", "canon", "sony"}
+    assert len({(p["system"], p["kind"], p["match"]) for p in mine}) == len(mine)
+    assert len({p["id"] for p in CONFIG["products"]}) == len(CONFIG["products"])
+    for pid, title, price in json.loads((ROOT / "tests/nosaukumi_canon_sony.json").read_text()):
+        verify(Offer(title, D(str(price))), P[pid])

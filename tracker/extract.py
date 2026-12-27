@@ -7,6 +7,7 @@ from decimal import Decimal, InvalidOperation
 
 from bs4 import BeautifulSoup
 
+from .mounts import identify
 from .zmount import lens_key, same_title
 
 
@@ -243,6 +244,9 @@ def lens_matches(text, spec):
 
 
 def matches(text, product):
+    if product.get("system", "nikon") != "nikon":
+        kind = product["kind"]
+        return identify(text) in [(product["system"], kind, m) for m in product["match"].split(" | ")]
     if product["kind"] in ("lens3", "adapter"):
         z_mount = re.search(r"nikon|z.mount", text, re.I)
         return any(same_title(text, m[1:]) if m.startswith("=") else lens_key(text) == m and bool(z_mount)
@@ -257,6 +261,8 @@ def verify(offer, product, factor=1):
     """Pārliecinās, ka lapā tiešām ir meklētā prece par ticamu cenu. factor pārvērš cenu eiro."""
     title = offer.title
     wrong = {"body": _NOT_BODY, "lens": _NOT_LENS}.get(product["kind"])
+    if product.get("system", "nikon") != "nikon":
+        wrong = None          # identify() komplektus un piederumus jau atsijā
     is_set = (_SET if product["kind"] in ("body", "lens", "other") else _BUNDLE).search(title)
     if (not matches(title, product) or is_set or _USED.search(title)
             or (wrong and wrong.search(title))):

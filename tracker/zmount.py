@@ -17,12 +17,8 @@ def _n(x):
     return f"{float(x.replace(',', '.')):g}"
 
 
-def lens_key(title):
-    t = re.sub(r"\s+", " ", title.lower().replace("ä", "a").replace("–", "-"))
-    brand = next((b for b in BRANDS if b in t), "laowa" if "aksen" in t else "sirui" if "saturn" in t else None)
-    if not brand:
-        return None
-    t = t.replace("7artisans", "7artisans ")
+def optics(t):
+    """(fokuss, diafragma) no nosaukuma ar mazajiem burtiem, piemēram ("24-70", "f2.8", ...)."""
     zoom = re.search(rf"(?<![\w.,])({_NUM})(?:\s*-\s*|\s)({_NUM})\s*(?:mm|(?=f/))", t)
     prime = re.search(rf"(?<![\d.,])({_NUM})\s*(?:mm|(?=f/?\d))", t)
     if zoom and float(_n(zoom[1])) >= float(_n(zoom[2])):      # "MK-60 60mm" nav tālummaiņa
@@ -40,8 +36,19 @@ def lens_key(title):
         second = re.match(r"\s*[-\s]\s*(\d(?:[.,]\d)?)(?![\d.,]*x)\b", rest[ap.end():])
         if second:
             aperture += "-" + _n(second[1])
-    focal = "-".join(_n(x) for x in m.groups())
-    key = [brand, focal, ("t" if ap[1] == "t" else "f") + aperture]
+    return "-".join(_n(x) for x in m.groups()), ("t" if ap[1] == "t" else "f") + aperture
+
+
+def lens_key(title):
+    t = re.sub(r"\s+", " ", title.lower().replace("ä", "a").replace("–", "-"))
+    brand = next((b for b in BRANDS if b in t), "laowa" if "aksen" in t else "sirui" if "saturn" in t else None)
+    if not brand:
+        return None
+    t = t.replace("7artisans", "7artisans ")
+    found = optics(t)
+    if not found:
+        return None
+    key = [brand, *found]
     if key == ["laowa", "14", "t4"]:        # FotoFoto pārrakstīšanās, tas ir f/4
         key[2] = "f4"
     words = set(re.split(r"[^a-z0-9]+", t))
@@ -58,7 +65,7 @@ def lens_key(title):
         key.append("ii")
     if brand == "laowa":
         if key[1:3] in (["10", "f2.8"], ["12", "f2.8"]):
-            key.append("af" if re.search(r"auto ?focus", t) else "mf")
+            key.append("af" if re.search(r"auto ?focus|\baf\b", t) else "mf")
             if "lite" in words:
                 key.append("lite")
         if re.search(r"(?<!non-)coaxial", t):

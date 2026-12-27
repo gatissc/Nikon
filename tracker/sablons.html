@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nikon cenas</title>
-<meta name="description" content="Nikon Z kameru, Nikon un citu ražotāju Z bajoneta objektīvu un adapteru cenas interneta veikalos un to izmaiņas laikā.">
+<title>Nikon, Canon un Sony cenas</title>
+<meta name="description" content="Nikon Z, Canon RF un Sony E kameru un objektīvu cenas interneta veikalos un to izmaiņas laikā.">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#191919;--ink2:#666;--line:#e4e4e4;--soft:#f6f6f6;--link:#1b64be;--good:#006c10;--bad:#b32627;
 --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;--s9:#8a5a2b;--s10:#5f6b7a}
@@ -47,8 +47,9 @@ dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);colo
 @media(max-width:600px){.x{display:none}th,td{padding:8px 5px}#hd th button,.n .m{white-space:normal}.ck{width:26px;padding-left:0}.nm{overflow-wrap:anywhere;min-width:80px}#hd th,.sk td{padding:8px 3px}#t .n{font-size:14px}#t .n .m{font-size:12px}#hd button{font-size:13px}}
 @media(max-width:800px){.y,#hd [data-k=v],.sk td:nth-child(3){display:none}}
 .tg{font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}details summary{cursor:pointer}
+#sys{font-size:24px;font-weight:700;padding:4px 8px;margin-right:4px;cursor:pointer}#sl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style></head><body><main>
-<div class="top"><div><h1>Nikon cenas</h1><p id="ks"></p><p><a id="ls" href="#letakas">Diagramma: kurā veikalā preces ir lētākās</a></p></div><div class="bt"><button id="atj" type="button">Atjaunot</button></div></div>
+<div class="top"><div><h1><label for="sys" id="sl">Sistēma</label><select id="sys"><option value="nikon">Nikon</option><option value="canon">Canon</option><option value="sony">Sony</option></select> cenas</h1><p id="ks"></p><p><a id="ls" href="#letakas">Diagramma: kurā veikalā preces ir lētākās</a></p></div><div class="bt"><button id="atj" type="button">Atjaunot</button></div></div>
 <p id="ast" role="status" hidden></p>
 <dialog id="dl"><form method="dialog"><h2>Atjaunošana no lapas</h2>
 <p>Lai poga strādātu, vienreiz jāievada GitHub atslēga. To var izveidot tikai repozitorija īpašnieks.</p>
@@ -67,7 +68,7 @@ dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);colo
 <p class="m" id="lz"></p></section>
 <div class="f sk2"><input type="search" id="q" placeholder="Meklēt preci" aria-label="Meklēt preci">
 <select id="v" aria-label="Veikals"></select>
-<select id="gr" aria-label="Grupa"><option value="">Visas grupas</option><option value="body">Kameras</option><option value="lens">Nikon objektīvi</option><option value="lens3">Citu ražotāju objektīvi</option><option value="adapter">Adapteri un gredzeni</option><option value="other">Citas Nikon preces</option></select>
+<select id="gr" aria-label="Grupa"><option value="">Visas grupas</option><option value="body">Kameras</option><option value="lens"></option><option value="lens3">Citu ražotāju objektīvi</option><option value="adapter">Adapteri un gredzeni</option><option value="other">Citas preces</option></select>
 <label><input type="checkbox" id="m">Vismaz 2 veikalos</label>
 <label><input type="checkbox" id="im">Bez importa veikaliem</label>
 <label><input type="checkbox" id="p">Tikai nopērkamās</label>
@@ -75,17 +76,19 @@ dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);colo
 <label>Kārtot pēc <select id="o"><option value="n">nosaukuma</option><option value="v">veikalu skaita</option><option value="l">zemākās cenas</option><option value="k">veikala</option><option value="h">augstākās cenas</option><option value="z">izmaiņas</option><option value="d">cenu starpības</option></select></label><button id="dir" type="button"></button></div>
 <div class="gr sk2"><div><div class="w"><table><thead><tr id="hd"><td class="ck" title="Man jau ir"></td><th data-k="n"><button>Prece</button></th><th class="n x" data-k="v"><button>Veikali</button></th><th class="n" data-k="l"><button>Zemākā cena</button></th><th class="x" data-k="k"><button>Kur</button></th><th class="n x y" data-k="h"><button>Augstākā</button></th><th class="n" data-k="z"><button>Izmaiņa</button><div class="m" id="zv"></div></th></tr></thead><tbody id="t"></tbody></table></div>
 <p id="nav"></p>
-<p class="m">Cenas ir bez piegādes. Zemākā cena ir lētākais pieejamais piedāvājums; ja viss izpārdots, tas ir norādīts. Ja veikals pieejamību nenorāda, tā nav zināma. Kolonna "Izmaiņa" attiecas tikai uz lētāko piedāvājumu, bet, ja izvēlēts veikals, uz šī veikala cenu; izmaiņu skaita kopš novērojumu sākuma. Ar "imports" atzīmētie veikali preces ieved no valstīm ārpus ES, tāpēc pirms pirkuma pārbaudi garantiju un piegādi. Dolāru cenas pārrēķinātas eiro pēc jaunākā ECB kursa. Kameras ir bez objektīva, komplekti nav iekļauti. Atzīmes "Man jau ir" glabājas tikai šajā pārlūkā. Lapa nav saistīta ar Nikon.</p></div><aside id="pan" class="det" aria-label="Izvēlētās preces cenu vēsture"></aside></div>
+<p class="m">Cenas ir bez piegādes. Zemākā cena ir lētākais pieejamais piedāvājums; ja viss izpārdots, tas ir norādīts. Ja veikals pieejamību nenorāda, tā nav zināma. Kolonna "Izmaiņa" attiecas tikai uz lētāko piedāvājumu, bet, ja izvēlēts veikals, uz šī veikala cenu; izmaiņu skaita kopš novērojumu sākuma. Ar "imports" atzīmētie veikali preces ieved no valstīm ārpus ES, tāpēc pirms pirkuma pārbaudi garantiju un piegādi. Dolāru cenas pārrēķinātas eiro pēc jaunākā ECB kursa. Kameras ir bez objektīva, komplekti nav iekļauti. Atzīmes "Man jau ir" glabājas tikai šajā pārlūkā. Canon un Sony sarakstā ir bezspoguļa kameras, kompaktkameras un RF vai E bajoneta objektīvi. Lapa nav saistīta ar Nikon, Canon vai Sony.</p></div><aside id="pan" class="det" aria-label="Izvēlētās preces cenu vēsture"></aside></div>
 <h2 class="sk2">Veikali</h2><div class="w sk2"><table><thead><tr><th>Veikals</th><th class="n">Nolasītas preces</th><th class="x">Pārbaudīts</th><th>Statuss</th></tr></thead><tbody id="s"></tbody></table></div>
 </main><script>
 const D=/*DATI*/null;
 const $=i=>document.getElementById(i),E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Izvēlētā sistēma. Lapa vienmēr atveras ar Nikon; D.skirnes satur tikai izvēlētās sistēmas preces.
+const VISAS=D.skirnes,SN={nikon:"Nikon",canon:"Canon",sony:"Sony"};let sys="nikon",lsel=null;
 const V=Object.fromEntries(D.veikali.map((v,i)=>[v.k,{...v,i}])),vn=k=>V[k]?V[k].n:k,href=u=>/^https?:/.test(u)?E(u):"#";
 const eur=x=>x.toLocaleString("lv",{useGrouping:"always",minimumFractionDigits:2,maximumFractionDigits:2})+" €",dat=d=>d?d.split("-").reverse().join("."):"–",ts=d=>Date.parse(d+"T00:00Z");
 const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f'’]/g,"").toLowerCase();
 const tg=k=>V[k]?.imp?' <span class="tg">imports</span>':"",kr=k=>`var(--s${(V[k]?.i??7)%10+1})`;
 const last=o=>o.h[o.h.length-1],cena=o=>last(o)[2],nop=o=>o.akt&&last(o)[3]!="nav";
-for(const s of D.skirnes)s.p.sort((a,b)=>(V[a.v]?.i??99)-(V[b.v]?.i??99)||cena(a)-cena(b));
+for(const s of VISAS)s.p.sort((a,b)=>(V[a.v]?.i??99)-(V[b.v]?.i??99)||cena(a)-cena(b));
 function kops(s,p,v){
  let a=s.p.filter(o=>o.akt&&(!$("im").checked||!V[o.v]?.imp)&&(!p||nop(o)));if(!a.length)return null;
  const b=a.some(nop)?a.filter(nop):a,lo=b.reduce((x,y)=>cena(y)<cena(x)?y:x),hi=a.reduce((x,y)=>cena(y)>cena(x)?y:x);
@@ -146,21 +149,28 @@ function graf(s){const g=$("g");if(!g)return;const S=ser(s);if(!S.length){g.remo
  g.onpointerleave=()=>{tip.hidden=true;cx.setAttribute("visibility","hidden")};
 }
 $("t").onclick=e=>{if(e.target.closest(".ck,.d"))return;const r=e.target.closest(".sk");if(!r)return;open=open==r.dataset.i&&!plats()?null:+r.dataset.i;zim();$("t").querySelector(`[data-i="${r.dataset.i}"] button`)?.focus({preventScroll:true})};
-$("v").innerHTML='<option value="">Visi veikali</option>'+D.veikali.map(v=>`<option value="${E(v.k)}"${v.sk?"":" disabled"}>${E(v.n)}${v.sk?"":" (nav datu)"}</option>`).join("");
 addEventListener("change",e=>{const i=e.target.dataset?.man;if(i==null)return;const pan=!!e.target.closest(".det");atzimet(D.skirnes[i],e.target.checked);
  document.querySelector(`${pan?".det":".ck"} [data-man="${i}"]`)?.focus({preventScroll:true})});
 addEventListener("storage",e=>{if(e.key==GL||e.key==null){lasitMan();zim()}});lasitMan();
 $("hd").onclick=e=>{const t=e.target.closest("th[data-k]");if(t)kart(t.dataset.k)};$("o").onchange=()=>kart($("o").value);$("dir").onclick=()=>kart(srt.k);
 for(const i of["q","v","m","p","i","gr","im"])$(i).oninput=()=>{open=null;zim()};let bij=plats();addEventListener("resize",()=>{if(plats()!=bij){bij=plats();if(!bij)open=null;zim()}else if(open!=null)graf(D.skirnes[open])});
 addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){per=+b.dataset.p;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));graf(D.skirnes[open])}});
-$("s").innerHTML=D.veikali.map(v=>`<tr><td><a href="${href(v.u)}" target="_blank" rel="noopener">${E(v.n)}</a>${tg(v.k)} <span class="m">${E(v.c)}</span>${v.z?`<div class="m">${E(v.z)}</div>`:""}</td><td class="n">${v.sk} no ${v.nn}</td><td class="x">${dat(v.d)}</td><td>${v.kl.length?`<details><summary>⚠ nenolasītas: ${v.kl.length}</summary><div class="m">${v.kl.map(x=>E(x[0]+": "+x[1])).join("<br>")}</div></details>`:v.d?"✓ nolasīts":"vēl nav pārbaudīts"}</td></tr>`).join("");
-const pd=D.veikali.map(v=>v.d).filter(Boolean).sort().pop();$("ks").textContent=pd?`${D.skirnes.length} preces, ${D.veikali.filter(v=>v.sk).length} veikali. Pēdējā pārbaude ${D.t?new Date(D.t).toLocaleString("lv",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):dat(pd)}.`:"";
+function sistema(k){
+ sys=k;$("sys").value=k;document.title=SN[k]+" cenas";open=null;D.skirnes=VISAS.filter(s=>s.b==k);
+ const W=D.veikali.map(v=>({...v,...v.b[k]})).filter(v=>v.nn||v.sk),bv=$("v").value,bg=$("gr").value;
+ $("v").innerHTML='<option value="">Visi veikali</option>'+W.map(v=>`<option value="${E(v.k)}"${v.sk?"":" disabled"}>${E(v.n)}${v.sk?"":" (nav datu)"}</option>`).join("");
+ $("v").value=W.some(v=>v.k==bv&&v.sk)?bv:"";
+ for(const o of $("gr").options){if(o.value=="lens")o.textContent=SN[k]+" objektīvi";o.hidden=o.disabled=!!o.value&&!D.skirnes.some(s=>s.g==o.value)}
+ $("gr").value=[...$("gr").options].some(o=>o.value==bg&&!o.disabled)?bg:"";
+ $("s").innerHTML=W.map(v=>`<tr><td><a href="${href(v.u)}" target="_blank" rel="noopener">${E(v.n)}</a>${tg(v.k)} <span class="m">${E(v.c)}</span>${v.z?`<div class="m">${E(v.z)}</div>`:""}</td><td class="n">${v.sk} no ${v.nn}</td><td class="x">${dat(v.d)}</td><td>${v.kl.length?`<details><summary>⚠ nenolasītas: ${v.kl.length}</summary><div class="m">${v.kl.map(x=>E(x[0]+": "+x[1])).join("<br>")}</div></details>`:v.d?"✓ nolasīts":"vēl nav pārbaudīts"}</td></tr>`).join("");
+ const pd=W.map(v=>v.d).filter(Boolean).sort().pop();$("ks").textContent=pd?`${D.skirnes.length} preces, ${W.filter(v=>v.sk).length} veikali. Pēdējā pārbaude ${D.t?new Date(D.t).toLocaleString("lv",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):dat(pd)}.`:"";}
+sistema("nikon");$("sys").onchange=()=>{lsel=null;sistema($("sys").value);document.body.classList.contains("pie")?zimL():zim()};
 zim();
 // Skats #letakas: katru preci pieskaita veikalam ar zemāko nopērkamo cenu.
 const LT=min=>D.skirnes.map(s=>kops(s,true)).filter(k=>k&&k.sh>=min).map(k=>({...k,vien:[...new Set(k.a.filter(o=>nop(o)&&cena(o)-cena(k.lo)<.025).map(o=>o.v))],nak:k.a.filter(o=>o.v!=k.lo.v).sort((a,b)=>cena(a)-cena(b))[0]}));
 const skaiti=L=>{const m=new Map;for(const k of L)m.set(k.lo.v,(m.get(k.lo.v)||0)+1);return[...m].sort((a,b)=>b[1]-a[1]||vn(a[0]).localeCompare(vn(b[0]),"lv"))};
 // Krāsa pieder veikalam un nemainās, pārslēdzot skatu; pārējiem aiz astotā ir pelēka.
-const kras=kr;let lsel=null;
+const kras=kr;
 function zimL(){
  const L=LT($("lm").checked?2:1),S=skaiti(L),N=L.length;if(!S.some(x=>x[0]==lsel))lsel=null;
  const pc=n=>(n/N*100).toLocaleString("lv",{maximumFractionDigits:n/N<.1?1:0})+" %",W=Math.max(280,$("pg").clientWidth||280),plt=W>=480,R=plt?130:Math.min(120,W/2-44),H=2*R+56,cx=W/2,cy=H/2;let a=-Math.PI/2,o="",t="";
@@ -196,7 +206,7 @@ $("rp").textContent=D.repo.split("/")[1];$("ga").href=`https://github.com/${D.re
 async function jaunaLapa(){const t=await(await fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"})).text(),m=t.match(/"t":"(\d{4}-[^"]+)"/);return m&&m[1]!=D.t}
 async function sekot(sak){
  $("atj").disabled=true;let gatavs=0,kl=0;
- try{while(Date.now()-sak<50*6e4){
+ try{while(Date.now()-sak<130*6e4){
   const min=Math.round((Date.now()-sak)/6e4);
   if(gatavs){zin("Dati savākti, gaidu, kad GitHub publicēs jauno lapu…");if(await jaunaLapa().catch(()=>0)){gl.set(AK);location.reload();return}
    if(Date.now()-gatavs>6*6e4){zin("Dati ir savākti, bet lapa vēl nav publicēta. Pārlādē to pēc dažām minūtēm.");break}}
@@ -205,7 +215,7 @@ async function sekot(sak){
     if(r.conclusion=="cancelled"){zin("Atjaunošana tika atcelta.");break}
     if(r.conclusion!="success"){zin("Atjaunošana beidzās ar kļūdu. Skaties GitHub sadaļā Actions.");break}
     gatavs=Date.now();continue}
-   zin(`Atjauno datus: pagājušas ${min} min, parasti vajag ap 25. Lapu vari aizvērt.`)}
+   zin(`Atjauno datus: pagājušas ${min} min, parasti vajag ap stundu. Lapu vari aizvērt.`)}
   await gaidi(20000)}}finally{gl.set(AK);$("atj").disabled=false}}
 async function palaist(){
  $("atj").disabled=true;zin("Palaižu atjaunošanu…");
@@ -221,5 +231,5 @@ $("atj").onclick=()=>{if(!gl.get(TK))return logs();const m=Math.round((Date.now(
 $("tks").onclick=()=>{const t=$("tk").value.trim();if(!t){$("tk").focus();return}gl.set(TK,t);$("dl").close();if(gl.get(TK)!=t)return zin("Pārlūks neļauj saglabāt atslēgu.");palaist()};
 $("tk").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();$("tks").click()}};
 $("tkd").onclick=()=>{gl.set(TK);$("dl").close();zin("Atslēga izdzēsta no šī pārlūka. Atsauc to arī GitHub iestatījumos.")};
-{const s=+gl.get(AK);if(s&&gl.get(TK)&&Date.now()-s<50*6e4){if(Date.parse(D.t)>s+6e4)gl.set(AK);else sekot(s)}}
+{const s=+gl.get(AK);if(s&&gl.get(TK)&&Date.now()-s<130*6e4){if(Date.parse(D.t)>s+6e4)gl.set(AK);else sekot(s)}}
 </script></body></html>

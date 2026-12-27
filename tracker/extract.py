@@ -179,6 +179,39 @@ def promix(body):
     return Offer(title, value, regular if regular and regular > value else None, stock=stock)
 
 
+def center(body, url):
+    """center.lv: visas kategorijas preces ir vienā saraksta lapā; vajadzīgo atrod pēc numura adresē aiz #."""
+    number = re.search(r"/(\d+)-[^/]*$", url)[1]
+    m = re.search(rf'<div data-item_id="{number}">.*?(?=<div data-item_id=|</main>|\Z)', body, re.S)
+    if not m:
+        raise ExtractError("preces vairs nav veikala sarakstā")
+    item = BeautifulSoup(m[0], "html.parser")
+    box = item.select_one("p.price")
+    if not box or not item.h3:
+        raise ExtractError("sarakstā nav cenas")
+    for extra in box.find_all("b"):          # "CASHBACK 200", "Ietaupi 600" nav preces cena
+        extra.extract()
+    old = box.select_one("s.Price")
+    prices = box.select("span.Price")
+    if len(prices) != 1:
+        raise ExtractError(f"gaidīta viena cena, atrastas {len(prices)}")
+    price, regular = to_price(prices[0].get_text()), to_price(old.get_text()) if old else None
+    title = item.h3.get_text(" ", strip=True)
+    title = re.sub(r"\bG Master 2\b", "GM II", title)
+    title = re.sub(r"\b(a6\d00)A\b", r"\1", title)
+    title = re.sub(r"\s+ar fiksēto objektīvu", "", title)
+    title = re.sub(r"^(SONY .*)\bZEISS\b", r"\1ZA", title)
+    title = re.sub(r"^(SONY (?:35|50)mm F1\.8) (?=.*APS-C)", r"\1 OSS ", title)
+    code = re.search(r"(?<=-)(SEL-?\d\w*)$", url)                 # atšķir, piemēram, FE 35/1.8 no E 35/1.8 OSS
+    if code and title.startswith("SONY"):
+        title += f" ({code[1].replace('-', '')})"
+    return Offer(title, price, regular if regular and regular > price else None,
+                 stock="ir" if item.select_one("p.stock_is") else "pasūtāma")      # preces lapā tad raksta "Drīzumā"
+
+
+center.listing = True       # adrese pirms # ir kopīga daudzām precēm, tāpēc to ielādē vienreiz
+
+
 def aio_md(body):
     title = re.search(r"^#\s+(.+)$", body, re.M)
     price = re.search(r"^\W*Price:\W*([\d\s.,]+)\s*EUR", body, re.M)
@@ -212,7 +245,7 @@ def woo_api(body):
                  regular if regular and regular > price else None, stock=stock)
 
 
-STRATEGIES = {f.__name__: f for f in (jsonld, meta, og_title, aio_md, woo_api, fotofoto, promix, laowa_variation, shopify)}
+STRATEGIES = {f.__name__: f for f in (jsonld, meta, og_title, aio_md, woo_api, fotofoto, promix, laowa_variation, shopify, center)}
 
 # Komplekti, piederumi un lietotas preces nav tā pati prece.
 _SET = re.compile(r"\+|\bkit\b|\bwith\b|\bplus\b|\bbundle\b|\bar objekt", re.I)

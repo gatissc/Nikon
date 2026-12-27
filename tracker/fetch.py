@@ -21,7 +21,7 @@ class Fetcher:
         contact = f" (+https://github.com/{repo})" if repo else ""
         self.session.headers.update({"User-Agent": f"{AGENT}/1.0{contact}",
                                      "Accept-Language": "lv,en;q=0.8"})
-        self.robots, self.last, self.refused = {}, {}, {}
+        self.robots, self.last, self.refused, self.listings = {}, {}, {}, {}
 
     def _get(self, url):
         try:
@@ -59,3 +59,14 @@ class Fetcher:
         if "charset" not in r.headers.get("Content-Type", "").lower():
             r.encoding = "utf-8"
         return r.text
+
+    def listing(self, url):
+        """Saraksta lapa, no kuras nolasa daudzas preces: to (arī kļūdu) atceras līdz savākšanas beigām."""
+        if url not in self.listings:
+            try:
+                self.listings[url] = self.get(url)
+            except FetchError as e:
+                self.listings[url] = e
+        if isinstance(self.listings[url], FetchError):
+            raise self.listings[url]
+        return self.listings[url]

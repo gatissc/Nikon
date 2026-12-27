@@ -142,6 +142,40 @@ def test_promix():
         extract.promix((page % "").replace("3298.70", "0.00"))
 
 
+def test_center():
+    item = """<div data-item_id="%s"><a href="/x"><h3>%s</h3></a>%s<p class="price">%s</p></div>"""
+    body = "<main>" + item % (7, "SONY 24-70mm F2.8 G Master 2, E-mount pilna kadra objektīvs", '<p class="stock_is">Saņem rīt</p>',
+        '<s class="Price">2499</s> <b>CASHBACK <span class="Price">100</span></b><span class="Price">2199</span>') \
+        + item % (77, "SONY 55mm F1.8 ZEISS, E-mount pilna kadra objektīvs", "", '<span class="Price">869</span>') + "</main>"
+    o = extract.center(body, "https://center.lv/s/#https://center.lv/s/7-24-70mm-F2-8")
+    assert (o.price, o.regular, o.stock) == (D(2199), D(2499), "ir")
+    verify(o, P["s-24-70-f2.8-ii"])
+    o = extract.center(body, "https://center.lv/s/#https://center.lv/s/77-55mm-F1-8-SEL-55F18Z")
+    assert (o.price, o.regular, o.stock) == (D(869), None, "pasūtāma")
+    verify(o, P["s-55-f1.8"])
+    with pytest.raises(ExtractError, match="vairs nav"):
+        extract.center(body, "https://center.lv/s/#https://center.lv/s/8-x")
+
+
+def test_listing_is_loaded_once_even_when_it_fails():
+    for reply in ("lapa", FetchError("nav savienojuma")):
+        f, calls = Fetcher(0), []
+
+        def get(url):
+            calls.append(url)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+        f.get = get
+        for _ in range(3):
+            if isinstance(reply, Exception):
+                with pytest.raises(FetchError):
+                    f.listing("u")
+            else:
+                assert f.listing("u") == reply
+        assert calls == ["u"]
+
+
 def test_manufacturer_stores():
     v = {"name": "Laowa 12mm f/2.8 Lite Zero-D FF", "variation": "Mount: Nikon Z, Focus: Auto Focus (5-blade Aperture)",
          "prices": {"price": "69900", "regular_price": "79900", "currency_code": "USD"}, "is_in_stock": True}

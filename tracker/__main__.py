@@ -84,7 +84,10 @@ def best_offer(read, fetcher, product, urls, shop=None, usd=None):
     found, error = [], None
     for url in urls:
         try:
-            offer = read(fetcher.get(url))
+            if getattr(read, "listing", False):
+                offer = read(fetcher.listing(url.split("#")[0]), url)
+            else:
+                offer = read(fetcher.get(url))
             if offer.currency != (shop or {}).get("currency", "EUR"):
                 raise ExtractError(f"negaidīta valūta {offer.currency}")
             verify(offer, product, eur_factor(shop or {}, usd))

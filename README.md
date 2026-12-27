@@ -5,7 +5,7 @@ Katru dienu nolasa Nikon, Canon un Sony fototehnikas cenas interneta veikalos, k
 - **Izvēlne Nikon / Canon / Sony** lapas augšā; lapa vienmēr atveras ar Nikon
 - **Canon (188) un Sony (461):** bezspoguļa kameras un kompaktkameras bez komplektiem, ražotāja RF vai E/FE objektīvi un citu ražotāju objektīvi, ko pārdod vismaz divi no šiem veikaliem. Spoguļkameru un EF tehnikas nav
 - **Nikon (465):** Nikon Z kameras (bez objektīva), Nikkor Z objektīvi, citu ražotāju objektīvi ar Z bajonetu (Viltrox, Sigma, Tamron, Laowa, TTArtisan, Voigtländer u. c.), adapteri un starpgredzeni
-- **10 veikali:** mpPhoto, Master Foto, Pro-mix.lv, Dateks.lv, FotoFoto.lt, Foto Erhardt; preces no valstīm ārpus ES ieved E-Infinity, CamerasDori un ražotāju veikali Laowa (venuslens.net) un Viltrox (viltrox.com). Ne katrā ir visas preces
+- **11 veikali:** mpPhoto, Master Foto, Pro-mix.lv, Sony Center (center.lv), Dateks.lv, FotoFoto.lt, Foto Erhardt; preces no valstīm ārpus ES ieved E-Infinity, CamerasDori un ražotāju veikali Laowa (venuslens.net) un Viltrox (viltrox.com). Ne katrā ir visas preces
 - **Paziņojumi:** ja cena krītas par 5 % vai vairāk, vai ir vismaz 1 % zem līdzšinējā minimuma, repozitorijā tiek izveidots "Issue". GitHub par to var atsūtīt e-pastu.
 
 ## Uzstādīšana

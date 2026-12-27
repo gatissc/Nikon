@@ -1,35 +1,23 @@
-import re,json
+import re,collections
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin
+from urllib.parse import urljoin,urlsplit
 from tracker.fetch import Fetcher, FetchError
-from tracker import extract
 f=Fetcher(3); H="https://www.balticdata.lv"
-RX=r"nikon|nikkor|viltrox|tamron|sigma|laowa|samyang|ttartisan|7artisans|meike|sirui|voigtl|z-mount"
-hits=[]; todo=[H+"/sitemap.xml"]; seen=set()
-while todo and len(seen)<60:
-    u=todo.pop(0)
-    if u in seen: continue
-    seen.add(u)
-    try: b=f.get(u)
-    except FetchError as e: print("@@ FAIL",u,e,flush=True); continue
-    L=[x.replace("&amp;","&") for x in re.findall(r"<loc>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</loc>",b,re.S)]
-    print("@@ MAP",u,len(L),L[:2],flush=True)
-    if "<sitemapindex" in b: todo+=L
-    else: hits+=[x for x in L if re.search(RX,x.lower())]
-hits=list(dict.fromkeys(hits)); print("@@ hits",len(hits))
-for h in hits[:400]: print("@@ H",h)
-for u in [H+"/lv/audio-foto-video"]:
-    try: b=f.get(u)
-    except FetchError as e: print("@@ FAIL",u,e); continue
+L=re.findall(r"<loc>\s*(.*?)\s*</loc>",f.get(H+"/sitemap.xml"),re.S)
+lv=[x for x in L if "/lv/" in x]
+print("@@ depth",collections.Counter(urlsplit(x).path.count("/") for x in lv))
+print("@@ top",collections.Counter(urlsplit(x).path.split("/")[2] for x in lv).most_common(25))
+print("@@ foto",[x for x in lv if re.search("foto|kamer|objektiv|canon|sony-a|fuji",x.lower())][:60])
+print("@@ sample",lv[5000:5006])
+for q in ("nikon","nikkor","nikon z","viltrox","tamron","sigma","canon eos","fotokamera","objektīvs"):
+    try: b=f.get(H+"/lv/produkti-meklet?q="+q.replace(" ","+"))
+    except FetchError as e: print("@@ Q",q,e); continue
     d=BeautifulSoup(b,"html.parser")
-    c=sorted({urljoin(u,a["href"]) for a in d.find_all("a",href=True) if re.search("foto|kamer|objekt",a["href"])}); print("@@ cats",c[:60])
-    print("@@ forms",[(x.get("action"),[i.get("name") for i in x.find_all("input")]) for x in d.find_all("form")][:5])
-p=[h for h in hits if "/lv/" in h and re.search("nikon|nikkor",h.lower())][:3]
-for u in p:
-    b=f.get(u); d=BeautifulSoup(b,"html.parser"); print("@@ PAGE",u,len(b),d.h1 and d.h1.get_text(" ",strip=True))
-    for s in ("jsonld","meta"):
-        try: print("@@  ",s,extract.STRATEGIES[s](b))
-        except Exception as e: print("@@  ",s,"-",e)
-    for m in d.find_all("meta"):
-        k=m.get("property") or m.get("itemprop") or ""
-        if re.search("price|avail|og:title",k): print("@@   meta",k,(m.get("content") or "")[:120])
+    for x in d(["script","style","nav","header","footer"]): x.decompose()
+    t=d.get_text(" ",strip=True)
+    links=list(dict.fromkeys(urljoin(H,a["href"])+" | "+a.get_text(" ",strip=True)[:90] for a in d.find_all("a",href=True) if a.get_text(strip=True)))
+    print("@@ Q",q,len(b),"h1",d.h1 and d.h1.get_text(strip=True),"|",t[:260].replace("\n"," "))
+    for l in links[:14]: print("@@    ",l)
+for c in ("/lv/audio-foto-video",):
+    d=BeautifulSoup(f.get(H+c),"html.parser")
+    print("@@ sub",sorted({a["href"].replace(H,"")+"="+a.get_text(" ",strip=True)[:40] for a in d.find_all("a",href=True) if "audio-foto-video" in a["href"]}))

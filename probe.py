@@ -1,27 +1,55 @@
 import re,json
+from concurrent.futures import ThreadPoolExecutor
 from bs4 import BeautifulSoup
 from tracker.fetch import Fetcher, FetchError
-from tracker import extract
-f=Fetcher(3); H="https://www.mpb.com"
-for u in (H+"/en-eu/product/nikon-z6-iii",H+"/en-eu/product/nikon-nikkor-z-40mm-f2"):
+def P(*x): print("@@",*x,flush=True)
+def page(f,u):
     try: b=f.get(u)
-    except FetchError as e: print("@@ FAIL",u,e,flush=True); continue
-    d=BeautifulSoup(b,"html.parser"); print("@@ OK",u,len(b),d.h1 and d.h1.get_text(" ",strip=True),"crawl",f.robots[H].crawl_delay("x"))
-    for s in d.find_all("script",type="application/ld+json"): print("@@ LD",(s.string or "")[:900])
+    except FetchError as e: P("FAIL",u,e); return
+    d=BeautifulSoup(b,"html.parser"); P("PAGE",u,len(b),d.title and d.title.get_text(strip=True)[:90])
     for m in d.find_all("meta"):
-        k=m.get("property") or m.get("name") or ""
-        if re.search("price|title|descr",k): print("@@ meta",k,(m.get("content") or "")[:200])
-    print("@@ TXT",d.get_text(" ",strip=True)[:900])
-    for m in list(re.finditer(r'(?i)"[a-z_]*price[a-z_]*":[^,}]{1,60}',b))[:12]: print("@@ js",m[0])
-todo=[H+"/sitemap.xml"]; seen=set(); Z=set()
-while todo and len(seen)<25:
-    u=todo.pop(0)
-    if u in seen: continue
-    seen.add(u)
-    try: b=f.get(u)
-    except FetchError as e: print("@@ MAPFAIL",u,e,flush=True); continue
-    L=re.findall(r"<loc>\s*(.*?)\s*</loc>",b,re.S); print("@@ MAP",u,len(L),L[:2],flush=True)
-    if "<sitemapindex" in b: todo+=[x for x in L if re.search("en-eu|product",x)]
-    else: Z|={x for x in L if "/en-eu/product/" in x and re.search(r"nikon-z|nikkor-z|nikon-fit|-z-fit|z-mount|for-nikon-z",x)}
-print("@@ Z",len(Z))
-for x in sorted(Z): print("@Z",x)
+        k=m.get("property") or m.get("itemprop") or ""
+        if re.search("price|currency",k): P("  meta",k,m.get("content"))
+    for s in d.find_all("script",type="application/ld+json")[:3]: P("  LD",(s.string or "")[:500])
+    t=d.get_text(" ",strip=True)
+    for m in list(re.finditer(r"(?i)\bVAT\b|customs|import dut|ship(s|ping)? (from|to)|warehouse|warranty|Europe",t))[:8]: P("  txt",t[max(0,m.start()-80):m.end()+110])
+def vil():
+    f=Fetcher(3); H="https://viltrox.com"
+    page(f,H+"/"); page(f,H+"/policies/shipping-policy")
+    for u in (H+"/cart.js",H+"/meta.json"):
+        try: P(u,f.get(u)[:700])
+        except FetchError as e: P("FAIL",u,e)
+    n=0
+    for p in range(1,8):
+        try: a=json.loads(f.get(f"{H}/products.json?limit=250&page={p}"))["products"]
+        except Exception as e: P("products.json",p,repr(e)[:200]); break
+        if not a: break
+        for x in a:
+            n+=1
+            for v in x["variants"]:
+                if re.search(r"(?i)nikon|\bz\b|z.mount",x["title"]+" "+v["title"]): print("@V",json.dumps([x["handle"],x["title"],v["id"],v["title"],v["price"],v.get("compare_at_price"),v["available"]],ensure_ascii=False),flush=True)
+    P("viltrox products",n)
+    try: P("contextual EUR",json.dumps(json.loads(f.get(H+"/products.json?limit=2&country=LV"))["products"][0]["variants"][0])[:300])
+    except Exception as e: P("ctx",repr(e)[:150])
+def ven():
+    f=Fetcher(3); H="https://www.venuslens.net"
+    page(f,H+"/")
+    for u in (H+"/shipping/",H+"/shipping-policy/",H+"/faq/"): page(f,u)
+    n=0
+    for p in range(1,12):
+        try: a=json.loads(f.get(f"{H}/wp-json/wc/store/v1/products?per_page=100&page={p}"))
+        except Exception as e: P("woo",p,repr(e)[:200]); break
+        for x in a:
+            n+=1; pr=x["prices"]
+            at=[(z["name"],[y["name"] for y in z.get("terms",[])]) for z in x.get("attributes",[])]
+            print("@L",json.dumps([x["slug"],x["name"],x["type"],pr["price"],pr["regular_price"],pr["currency_code"],pr.get("price_range"),x["is_in_stock"],at,[(v["id"],[(q["name"],q["value"]) for q in v["attributes"]]) for v in x.get("variations",[]) if re.search("nikon.?z|z.?mount",json.dumps(v).lower())]],ensure_ascii=False),flush=True)
+        if len(a)<100: break
+    P("venus products",n)
+def ecb():
+    f=Fetcher(1)
+    try: b=f.get("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"); P("ECB",re.findall(r"time='([\d-]+)'",b),re.findall(r"currency='USD' rate='([\d.]+)'",b))
+    except FetchError as e: P("ECB",e)
+with ThreadPoolExecutor(3) as ex:
+    for x in [ex.submit(g) for g in (vil,ven,ecb)]:
+        try: x.result()
+        except Exception as e: P("ERR",repr(e))

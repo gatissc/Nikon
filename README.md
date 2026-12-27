@@ -2,8 +2,8 @@
 
 Katru dienu nolasa Nikon fototehnikas cenas interneta veikalos, krāj vēsturi un parāda to lapā ar grafikiem. Viss darbojas GitHub vidē; atsevišķs serveris nav vajadzīgs.
 
-- **464 preces:** Nikon Z kameras (bez objektīva), Nikkor Z objektīvi, citu ražotāju objektīvi ar Z bajonetu (Viltrox, Sigma, Tamron, Laowa, TTArtisan, Voigtländer u. c.), adapteri un starpgredzeni
-- **8 veikali:** mpPhoto, Master Foto, Pro-mix.lv, Dateks.lv, FotoFoto.lt, Foto Erhardt, E-Infinity un CamerasDori (pēdējie divi preces ieved no valstīm ārpus ES); ne katrā ir visas preces
+- **465 preces:** Nikon Z kameras (bez objektīva), Nikkor Z objektīvi, citu ražotāju objektīvi ar Z bajonetu (Viltrox, Sigma, Tamron, Laowa, TTArtisan, Voigtländer u. c.), adapteri un starpgredzeni
+- **10 veikali:** mpPhoto, Master Foto, Pro-mix.lv, Dateks.lv, FotoFoto.lt, Foto Erhardt; preces no valstīm ārpus ES ieved E-Infinity, CamerasDori un ražotāju veikali Laowa (venuslens.net) un Viltrox (viltrox.com). Ne katrā ir visas preces
 - **Paziņojumi:** ja cena krītas par 5 % vai vairāk, vai ir vismaz 1 % zem līdzšinējā minimuma, repozitorijā tiek izveidots "Issue". GitHub par to var atsūtīt e-pastu.
 
 ## Uzstādīšana
@@ -36,6 +36,7 @@ Pirms ierakstīšanas trekeris salīdzina preces nosaukumu un cenu ar `config.ya
 
 ## Ierobežojumi
 
+- Laowa un Viltrox veikalu cenas ir dolāros. Vēsturē glabājas veikala cena USD, bet lapā tā pārrēķināta pēc jaunākā ECB kursa (Laowa: arī ar 21 % PVN). Muita var būt papildus.
 - Tiek ņemta lapā publiski redzamā cena. Lojalitātes programmu cenas, kuponi un piegāde nav ieskaitīti.
 - Trekeris ievēro `robots.txt` un pauzes, un neapiet robotu aizsardzību. Tāpēc nav iekļauti 1a.lv, KurPirkt.lv, B&H Photo, Smartech.ee un MPB, bet 220.lv, RD Electronics, Photopoint un AiO.lv ir sagatavoti `config.yaml` un izslēgti (`enabled: false`), jo GitHub serverus noraida.
 - Ja veikals maina lapas uzbūvi vai produkta adresi, attiecīgais ieraksts jāatjauno `config.yaml`.

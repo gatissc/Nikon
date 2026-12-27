@@ -8,6 +8,9 @@
 #   woo_api   - WooCommerce publiskais veikala API
 #   fotofoto  - fotofoto.lt lapas uzbūve
 #   promix    - pro-mix.lv lapas uzbūve
+#   laowa_variation - venuslens.net API, viens produkta variants (adrese pēc # ir veikala lapa)
+#   shopify   - Shopify veikala produkta .js
+# currency, vat  - ja cenas nav eiro vai ir bez PVN; vēsturē glabā veikala cenu, lapā rāda pārrēķināto
 # import: true   - veikals preces ieved no valsts ārpus ES; lapā šos veikalus var paslēpt
 # enabled: false - veikals netiek apmeklēts un lapā nav redzams
 
@@ -26,6 +29,11 @@ shops:
                 note: "Lapā norādīts, ka ievedmuitas nodoklis ir iekļauts; veikala 12 mēnešu garantija."}
   camerasdori: {name: CamerasDori,  country: Honkonga, home: "https://camerasdori.com/eu/", strategy: jsonld, import: true,
                 note: "Pēc veikala norādēm ES klientiem papildu nodokļu nav; 18 mēnešu veikala, nevis ražotāja garantija."}
+  laowa:       {name: Laowa veikals, country: Honkonga, home: "https://www.venuslens.net/", strategy: laowa_variation, import: true,
+                currency: USD, vat: 21,
+                note: "Ražotāja veikals. Cenas ir USD bez nodokļiem; te pieskaitīts 21 % PVN, bet muita var būt papildus. Pirkumu nevar atgriezt, ja vienkārši pārdomā."}
+  viltrox:     {name: Viltrox veikals, country: Honkonga, home: "https://viltrox.com/", strategy: shopify, import: true, currency: USD,
+                note: "Ražotāja veikals. Cenas ir USD; PVN nav pieskaitīts, jo veikals raksta, ka papildu nodokļus vairumā gadījumu sedz pats. Pārbaudi to pirms pirkuma."}
   # Šie veikali 2026-12-26 GitHub serveru pieprasījumus noraidīja ar HTTP 403.
   "220":       {name: 220.lv,         country: Latvija,  home: "https://220.lv/",               strategy: jsonld,   enabled: false}
   rdveikals:   {name: RD Electronics, country: Latvija,  home: "https://www.rdveikals.lv/",     strategy: og_title, enabled: false}
@@ -724,57 +732,70 @@ products:
   - {id: "x-laowa-10-18-f4.5-5.6", name: "Laowa 10-18mm f/4.5-5.6", kind: lens3, match: "laowa 10-18 f4.5-5.6", ref: 682, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8109-laowa-10-18mm-f45-56-zoom-nikon-z-ve1018nz.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-objektyvai/laowa-objektyvas-10-18mm-f-4-5-5-6-zoomnikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-52695/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-52695/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/25996#https://www.venuslens.net/product/laowa-10-18mm-f-4-5-5-6-fe-zoom/"}}
   - {id: "x-laowa-100-f2.8", name: "Laowa 100mm f/2.8 Macro", kind: lens3, match: "laowa 100 f2.8", ref: 568, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-100mm-f-2-8-2x-ultra-macro-apo-lens-for-nikon-z",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/makro-objektyvai/laowa-venus-optics-objektyvas-100mm-f-2-8-2x-ultra-macro-aponikon-z",
       "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-100mm-f-2-8-2-1-ultramacro-apo-fuer-nikon-z.html",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/40593-laowa-ca-dreamer-100-mm-f28-macro-21-for-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-59390/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-59390/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/29380#https://www.venuslens.net/product/laowa-100mm-f-2-8-2x-macro-apo/"}}
   - {id: "x-laowa-100-f2.8-ts", name: "Laowa 100mm f/2.8 Macro Tilt-Shift", kind: lens3, match: "laowa 100 f2.8 ts", ref: 1415, urls: {
-      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/49239-laowa-100mm-f28-tilt-shift-1x-macro-lens---nikon-z-ve10028ts-nz.html"}}
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/49239-laowa-100mm-f28-tilt-shift-1x-macro-lens---nikon-z-ve10028ts-nz.html",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/53112#https://www.venuslens.net/product/laowa-100mm-f-2-8-tilt-shift-1x-macro/"}}
   - {id: "x-laowa-10-f2.8-af", name: "Laowa 10mm f/2.8 Zero-D AF", kind: lens3, match: "laowa 10 f2.8 af", ref: 899, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-10mm-f-2-8-zero-d-ff-lens-for-nikon-z-autofocus",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8082-laowa-10mm-f28-zero-d-ff-auto-focus-nikon-z-ve1028afnz.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-objektyvas-10mm-f-2-8-zero-d-ffauto-focusnikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71626/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71626/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/50000#https://www.venuslens.net/product/laowa-10mm-f-2-8-ff-zero-d/"}}
   - {id: "x-laowa-10-f2.8-mf", name: "Laowa 10mm f/2.8 Zero-D MF", kind: lens3, match: "laowa 10 f2.8 mf", ref: 1075, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/slr-lenses/11701-laowa-10mm-f28-zero-d-ff-14mm-blades-manual-focus-nikon-z-ve1028mf14nz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71629/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71629/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/50002#https://www.venuslens.net/product/laowa-10mm-f-2-8-ff-zero-d/"}}
   - {id: "x-laowa-10-t2.9", name: "Laowa 10mm T2.9 Zero-D", kind: lens3, match: "laowa 10 t2.9", ref: 1950, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/488-laowa-10mm-t29-zero-d-vv-cine-lens-nikon-z-ve1029vvnz.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84200/"}}
   - {id: "x-laowa-11-f4.5", name: "Laowa 11mm f/4.5 FF RL", kind: lens3, match: "laowa 11 f4.5", ref: 827, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/17379-lens-venus-optics-laowa-11mm-f45-ff-rl-for-nikon-z.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-11mm-f-4-5-ff-rl-nikon-zblack",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-60953/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-60953/",
+      "laowa": ["https://www.venuslens.net/wp-json/wc/store/v1/products/61486#https://www.venuslens.net/product/laowa-11mm-f-4-5-ff-rl-copy-2/",
+        "https://www.venuslens.net/wp-json/wc/store/v1/products/32259#https://www.venuslens.net/product/laowa-11mm-f-4-5-ff-rl/"]}}
   - {id: "x-laowa-12-24-f5.6", name: "Laowa 12-24mm f/5.6", kind: lens3, match: "laowa 12-24 f5.6", ref: 705, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8111-laowa-12-24mm-f56-zoom-nikon-z-ve1224nz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67517/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67517/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/44239#https://www.venuslens.net/product/laowa-12-24mm-f-5-6-zoom/"}}
   - {id: "x-laowa-12-24-f5.6-shift", name: "Laowa 12-24mm f/5.6 APS-C Shift", kind: lens3, match: "laowa 12-24 f5.6 shift", ref: 779, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/laowa-12-24mm-f5-6-zoom-shift-fuer-nikon-z-aps-c.html",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/38224-laowa-12-24mm-f56-zoom-shift-cf-lens-nikon-z-ve1224s-nz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83708/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83708/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/52333#https://www.venuslens.net/product/laowa-12-24mm-f-5-6-zoom-shift-cf/"}}
   - {id: "x-laowa-12-f2.8-af-lite", name: "Laowa 12mm f/2.8 Zero-D AF Lite", kind: lens3, match: "laowa 12 f2.8 af lite", ref: 727, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-12mm-f-2-8-lite-zero-d-ff-lens-for-nikon-z-autofocus",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/13916-laowa-12mm-f28-lite-zero-d-ff-nikon-z-auto-focus-ve1228afnz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-75804/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-75804/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/59882#https://www.venuslens.net/product/laowa-12mm-f-2-8-lite-zero-d-ff/"}}
   - {id: "x-laowa-12-f2.8-mf", name: "Laowa 12mm f/2.8 Zero-D MF", kind: lens3, match: "laowa 12 f2.8 mf", ref: 909, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/40598-laowa-d-dreamer-12-mm-f28-zero-d-for-nikon-z.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-objektyvas12mm-f-2-8-zero-dnikon-z",
       "promix": ["https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83620/",
-        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-57203/"]}}
+        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-57203/"],
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/28012#https://www.venuslens.net/product/laowa-12mm-f2-8-zero-d/"}}
   - {id: "x-laowa-12-f2.8-mf-lite", name: "Laowa 12mm f/2.8 Zero-D MF Lite", kind: lens3, match: "laowa 12 f2.8 mf lite", ref: 737, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-12mm-f-2-8-lite-zero-d-ff-lens-for-nikon-z-manual-focus-14-blade-aperture",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/55277-laowa-12mm-f28-lite-zero-d-ff-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84284/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84284/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/59884#https://www.venuslens.net/product/laowa-12mm-f-2-8-lite-zero-d-ff/"}}
   - {id: "x-laowa-12-t2.9", name: "Laowa 12mm T2.9 Zero-D", kind: lens3, match: "laowa 12 t2.9", ref: 1726, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/810-laowa-12mm-t29-lite-zero-d-vv-cine-lens-nikon-z-ve1229vvnz.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84205/"}}
   - {id: "x-laowa-14-f4", name: "Laowa 14mm f/4 Zero-D FF RL", kind: lens3, match: "laowa 14 f4", ref: 634, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/14874-laowa-14-mm-f40-ff-rl-zero-d-for-nikon-z.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-objektyvas-14mm-t-4-ff-rl-zero-dnikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-60957/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-60957/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/32822#https://www.venuslens.net/product/14mm-f4-ff-rl-zero-d/"}}
   - {id: "x-laowa-14-t2.6", name: "Laowa 14mm T2.6 Zero-D", kind: lens3, match: "laowa 14 t2.6", ref: 1726, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/853-laowa-14mm-t26-zero-d-vv-cine-lens-nikon-z-ve1426vvnz.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84210/"}}
@@ -782,182 +803,229 @@ products:
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/10583-laowa-d-dreamer-15-mm-f-20-zero-d-for-nikon-z.html",
       "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-15mm-f2-zero-d-fuer-nikon-z.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-objektyvas-15mm-f-2-zero-dnikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-53581/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-53581/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/25998#https://www.venuslens.net/product/laowa-15mm-f2/"}}
   - {id: "x-laowa-15-f4.5", name: "Laowa 15mm f/4.5 Macro", kind: lens3, match: "laowa 15 f4.5", ref: 396, urls: {
-      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/26487-laowa-15mm-f45-05x-wide-angle-macro-lens---nikon-z-auto-aperture-ven1545nz.html"}}
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/26487-laowa-15mm-f45-05x-wide-angle-macro-lens---nikon-z-auto-aperture-ven1545nz.html",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/53912#https://www.venuslens.net/product/laowa-15mm-f-4-5-0-5x-wide-angle-macro/"}}
   - {id: "x-laowa-15-f4.5-shift", name: "Laowa 15mm f/4.5 Zero-D Shift", kind: lens3, match: "laowa 15 f4.5 shift", ref: 1184, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-15mm-f-4-5-zero-d-shift-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/31077-lens-venus-optics-laowa-15-mm-f_45-zero-d-shift-for-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62865/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62865/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/33721#https://www.venuslens.net/product/15mm-f-4-5-zero-d-shift/"}}
   - {id: "x-laowa-15-f4.5-shift-r", name: "Laowa 15mm f/4.5 Zero-D Shift (R)", kind: lens3, match: "laowa 15 f4.5 shift r", ref: 1309, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8092-laowa-15mm-f45r-zero-d-shift-nikon-z-ve1545nzr.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83610/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83610/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/42986#https://www.venuslens.net/product/15mm-f-4-5-zero-d-shift/"}}
   - {id: "x-laowa-15-t2.1", name: "Laowa 15mm T2.1 Zero-D", kind: lens3, match: "laowa 15 t2.1", ref: 1285, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/12992-laowa-15mm-t21-zero-d-cine-lens---nikon-z-ve1521nzcm.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83691/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83691/",
+      "laowa": ["https://www.venuslens.net/wp-json/wc/store/v1/products/61627#https://www.venuslens.net/product/laowa-15mm-t2-1-zero-d-cine-zm/",
+        "https://www.venuslens.net/wp-json/wc/store/v1/products/39047#https://www.venuslens.net/product/1521cine/",
+        "https://www.venuslens.net/wp-json/wc/store/v1/products/39048#https://www.venuslens.net/product/1521cine/"]}}
   - {id: "x-laowa-17-f4-shift", name: "Laowa 17mm f/4 Zero-D Shift", kind: lens3, match: "laowa 17 f4 shift", ref: 999, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-17mm-f-4-zero-d-shift-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/56258-laowa-17mm-f4-zero-d-shift-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84332/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84332/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/62442#https://www.venuslens.net/product/laowa-17mm-f-4-zero-d-tilt-shift-shift/"}}
   - {id: "x-laowa-17-f4-ts", name: "Laowa 17mm f/4 Zero-D Tilt-Shift", kind: lens3, match: "laowa 17 f4 ts", ref: 1189, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-17mm-f-4-zero-d-tilt-shift-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/56099-laowa-17mm-f4-zero-d-tilt-shift-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84326/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84326/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/62441#https://www.venuslens.net/product/laowa-17mm-f-4-zero-d-tilt-shift-shift/"}}
   - {id: "x-laowa-180-f4.5", name: "Laowa 180mm f/4.5 Macro", kind: lens3, match: "laowa 180 f4.5", ref: 519, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-180mm-f4.5-1.5x-ultra-macro-apo-af-lens-for-nikon-z",
       "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-af-180mm-f4-5-1-5x-macro-fuer-nikon-z.html",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/31416-laowa-180mm-f45-15x-ultra-macro-apo-auto-focus-nikon-z-ve18045afnz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76012/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76012/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/60667#https://www.venuslens.net/product/laowa-180mm-f-4-5-1-5x-ultra-macro-apo/"}}
   - {id: "x-laowa-200-f2", name: "Laowa 200mm f/2", kind: lens3, match: "laowa 200 f2", ref: 2069, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-200mm-f-2-af-ff-lens-for-nikon-z-mount",
       "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-200mm-f2-0-nikon-z.html",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/25255-laowa-200mm-f2-af-ff-nikon-z-ve20020afnz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76144/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76144/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/61058#https://www.venuslens.net/product/laowa-200mm-f-2-af-ff/"}}
   - {id: "x-laowa-20-f4-shift", name: "Laowa 20mm f/4 Zero-D Shift", kind: lens3, match: "laowa 20 f4 shift", ref: 1135, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/27604-lens-venus-optics-laowa-20mm-f40-zero-d-shift-for-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-66858/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-66858/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/42622#https://www.venuslens.net/product/laowa-20mm-f-4-zero-d-shift/"}}
   - {id: "x-laowa-24-f14", name: "Laowa 24mm f/14 Macro Probe", kind: lens3, match: "laowa 24 f14", ref: 1060, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/macro-photography/8155-laowa-24mm-f14-2x-macro-probe-standard-nikon-z-ve2414nz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-75513/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-75513/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/39043#https://www.venuslens.net/product/laowa-24mm-f-14-2x-macro-probe/"}}
   - {id: "x-laowa-24-f2-ts", name: "Laowa 24mm f/2 Zero-D Tilt-Shift", kind: lens3, match: "laowa 24 f2 ts", ref: 1319, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-24mm-f-2-zero-d-tilt-shift-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/63839-laowa-24mm-f2-zero-d-tilt-shift-lens-for-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84409/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84409/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/65901#https://www.venuslens.net/product/laowa-24mm-f2-zero-d-tilt-shift/"}}
   - {id: "x-laowa-24-t14", name: "Laowa 24mm T14 Periprobe", kind: lens3, match: "laowa 24 t14", ref: 1672, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-24mm-t-14-2x-periprobe-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/41730-laowa-24mm-t14-2x-periprobe---cine-nikon-z-ve2414p-nz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83659/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83659/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/43504#https://www.venuslens.net/product/laowa-24mm-t14-2x-periprobe/"}}
   - {id: "x-laowa-25-f2.8", name: "Laowa 25mm f/2.8 Macro", kind: lens3, match: "laowa 25 f2.8", ref: 448, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-25mm-f-2-8-2-5-5x-ultra-macro-lens-for-nikon-z",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/makro-objektyvai/laowa-objektyvas-25mm-f-2-8-2-5-5x-ultra-macronikon-z",
       "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-25mm-f-2-8-ultra-macro-2-5-5x-fuer-nikon-z.html",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8078-laowa-25mm-f28-25-5x-ultra-macro-nikon-z-ve2528nz.html",
       "promix": ["https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83638/",
-        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-57198/"]}}
+        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-57198/"],
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/28017#https://www.venuslens.net/product/laowa-25mm-f-2-8-2-5-5x-ultra-macro-2/"}}
   - {id: "x-laowa-35-f2.8-ts", name: "Laowa 35mm f/2.8 Zero-D Macro Tilt-Shift", kind: lens3, match: "laowa 35 f2.8 ts", ref: 1157, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-35mm-f-2-8-zero-d-tilt-shift-0-5x-macro-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/31544-laowa-35mm-f28-zero-d-ts-05x-macro-lens---nikon-z-ve3528ts-nz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84312/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84312/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/61694#https://www.venuslens.net/product/the-laowa-35mm-f-2-8-zero-d-tilt-shift-0-5x-macro/"}}
   - {id: "x-laowa-4.5-10-f2.8", name: "Laowa 4.5-10mm f/2.8 Fisheye APS-C", kind: lens3, match: "laowa 4.5-10 f2.8", ref: 452, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-4-5-10mm-f-2-8-cf-zoom-fisheye-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/47388-laowa-45-10mm-f28-cf-zoom-fisheye-lens---nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84337/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84337/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/63284#https://www.venuslens.net/product/4-5-10mm-f-2-8-cf-zoom-fisheye/"}}
   - {id: "x-laowa-4-f2.8", name: "Laowa 4mm f/2.8 Fisheye", kind: lens3, match: "laowa 4 f2.8", ref: 279, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/slr-lenses/8143-laowa-4mm-f28-circular-fisheye-nikon-z-ve428nz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67731/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67731/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/39039#https://www.venuslens.net/product/laowa-4mm-f-2-8-mft/"}}
   - {id: "x-laowa-55-f2.8-ts", name: "Laowa 55mm f/2.8 Macro Tilt-Shift", kind: lens3, match: "laowa 55 f2.8 ts", ref: 1407, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-55mm-f2-8-macro-tilt-shift-nikon-z.html",
-      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/28058-laowa-55mm-f28-tilt-shift-1x-macro-lens---nikon-z-ve5528ts-nz.html"}}
-  - {id: "x-laowa-58-f2.82", name: "Laowa 58mm f/2.82 Macro", kind: lens3, match: "laowa 58 f2.8", ref: 599, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/28058-laowa-55mm-f28-tilt-shift-1x-macro-lens---nikon-z-ve5528ts-nz.html",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/53082#https://www.venuslens.net/product/laowa-55mm-f-2-8-tilt-shift-1x-macro/"}}
+  - {id: "x-laowa-58-f2.82", name: "Laowa 58mm f/2.8 Macro", kind: lens3, match: "laowa 58 f2.8", ref: 599, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/slr-lenses/8072-laowa-58mm-f282-x-ultra-macro-apo-nikon-z-ve5828nz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67803/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67803/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/45152#https://www.venuslens.net/product/5828-2x-ultra-macro-apo/"}}
   - {id: "x-laowa-65-f2.8", name: "Laowa 65mm f/2.8 Macro", kind: lens3, match: "laowa 65 f2.8", ref: 427, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-65mm-f-2-8-2x-ultra-macro-apo-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/31144-laowa-65mm-f28-2x-ultra-macro-apo-lens-for-nikon-z.html",
       "promix": ["https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83669/",
-        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62395/"]}}
+        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62395/"],
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/35650#https://www.venuslens.net/product/laowa-65mm-f-2-8-2x-ultra-macro-apo/"}}
   - {id: "x-laowa-65-t2.9", name: "Laowa 65mm T2.9 Macro", kind: lens3, match: "laowa 65 t2.9", ref: 705, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/10763-laowa-65mm-t29-2x-macro-apo-cine-lens---nikon-z-ve6529nzc.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67255/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67255/",
+      "laowa": ["https://www.venuslens.net/wp-json/wc/store/v1/products/61605#https://www.venuslens.net/product/laowa-65mm-t2-9-2x-macro-apo-cine-xz/",
+        "https://www.venuslens.net/wp-json/wc/store/v1/products/45689#https://www.venuslens.net/product/laowa-65mm-t2-9-2x-macro-apo-cine/"]}}
   - {id: "x-laowa-7.5-t2.9", name: "Laowa 7.5mm T2.9 Zero-D APS-C", kind: lens3, match: "laowa 7.5 t2.9", ref: 806, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/49279-laowa-75mm-t29-zero-d-s35-cine-lens---nikon-z-ve7529nz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-66884/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-66884/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/42264#https://www.venuslens.net/product/laowa-7-5mm-t2-9-zero-d-s35-cine/"}}
   - {id: "x-laowa-8-15-f2.8", name: "Laowa 8-15mm f/2.8 Fisheye", kind: lens3, match: "laowa 8-15 f2.8", ref: 689, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-8-15mm-f-2-8-ff-zoom-fisheye-lens-for-nikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84268/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84268/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/58771#https://www.venuslens.net/product/laowa-8-15mm-f-2-8-ff-zoom-fisheye-2/"}}
   - {id: "x-laowa-8-16-f3.5-5", name: "Laowa 8-16mm f/3.5-5 APS-C", kind: lens3, match: "laowa 8-16 f3.5-5", ref: 517, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8132-laowa-8-16mm-f35-5-zoom-cf-nikon-z-ve816nz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84006/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84006/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/49352#https://www.venuslens.net/product/laowa-8-16mm-f3-5-5-zoom-cf/"}}
   - {id: "x-laowa-85-f5.6", name: "Laowa 85mm f/5.6 Macro", kind: lens3, match: "laowa 85 f5.6", ref: 500, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-85mm-f5-6-2x-ultra-macro-apo-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/28948-venus-optics-laowa-85mm-f56-2x-ultra-macro-apo-lens-for-nikon-z.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/makro-objektyvai/laowa-objektyvas-85mm-f-5-6-2x-ultra-macro-aponikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-64668/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-64668/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/40586#https://www.venuslens.net/product/laowa-85mm-f-5-6-2x-ultra-macro-apo/"}}
   - {id: "x-laowa-90-f2.8", name: "Laowa 90mm f/2.8 Macro", kind: lens3, match: "laowa 90 f2.8", ref: 579, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-90mm-f-2-8-2x-ultra-macro-apo-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/25549-venus-optics-laowa-90mm-f28-ultra-macro-apo-lens-for-nikon-z.html",
       "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-90mm-f2-8-2x-ultra-macro-apo-fuer-nikon-z.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/makro-objektyvai/laowa-venus-optics-objektyvas-90mm-f-2-8-2x-ultra-macro-apo-nikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71399/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71399/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/43835#https://www.venuslens.net/product/laowa-90mm-f-2-8-2x-macro-apo/"}}
   - {id: "x-laowa-9-f2.8", name: "Laowa 9mm f/2.8 Zero-D", kind: lens3, match: "laowa 9 f2.8", ref: 351, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/29846-venus-optics-laowa-cd-dreamer-9mm-f28-zero-d-lens-for-nikon-z.html",
       "erhardt": "https://www.foto-erhardt.de/objektive/laowa-objektive/laowa-9mm-f2-8-zero-d-fuer-nikon-z.html",
       "camerasdori": "https://camerasdori.com/eu/product/laowa-9mm-f-2-8-zero-d-lens-for-nikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83646/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83646/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/39040#https://www.venuslens.net/product/9mm/"}}
   - {id: "x-laowa-9-f5.6", name: "Laowa 9mm f/5.6 FF RL", kind: lens3, match: "laowa 9 f5.6", ref: 897, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/14887-laowa-9-mm-f56-ff-rl-for-nikon-z.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-objektyvas-9mm-f-5-6-ff-rl-nikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-60949/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-60949/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/30798#https://www.venuslens.net/product/laowa-9mm-f-5-6-ff-rl/"}}
   - {id: "x-laowa-9-t2.9", name: "Laowa 9mm T2.9 Zero-D", kind: lens3, match: "laowa 9 t2.9", ref: 690, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/11788-laowa-9mm-t29-zero-d-cine-lens---nikon-z-ve929nzc.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83686/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83686/",
+      "laowa": ["https://www.venuslens.net/wp-json/wc/store/v1/products/61588#https://www.venuslens.net/product/laowa-9mm-t2-9-zero-d-cine-xlz/",
+        "https://www.venuslens.net/wp-json/wc/store/v1/products/39044#https://www.venuslens.net/product/0929cine/"]}}
   - {id: "x-laowa-9-t5.8", name: "Laowa 9mm T5.8", kind: lens3, match: "laowa 9 t5.8", ref: 1786, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/258-laowa-9mm-t58-vv-cine-lens-nikon-z-ve958vvnz.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84195/"}}
   - {id: "x-laowa-35-f2.8", name: "Laowa Acris 35mm f/2.8 Macro", kind: lens3, match: "laowa 35 f2.8", ref: 539, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/nikon-z-objektive/laowa-acris-af-35mm-f-2-8-1x-macro-nikon-z.html",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/63256-laowa-acris-35mm-f28-1x-macro-apo-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84401/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84401/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/65118#https://www.venuslens.net/product/acris-35mm-f-2-8-1x-macro-apo/"}}
   - {id: "x-laowa-17.5-f1.7", name: "Laowa Aksen 17.5mm f/1.7 Macro", kind: lens3, match: "laowa 17.5 f1.7", ref: 757, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-aksen-17-5mm-f-1-7-5-10x-ultra-macro-apo-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/61479-laowa-aksen-175mm-f17-5-10x-ultra-macro-apo-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84366/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84366/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/64655#https://www.venuslens.net/product/laowa-aksen-ultra-macro-apo/"}}
   - {id: "x-laowa-17.5-f1.7-coaxial", name: "Laowa Aksen 17.5mm f/1.7 Macro Coaxial", kind: lens3, match: "laowa 17.5 f1.7 coaxial", ref: 827, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-aksen-17-5mm-f-1-7-5-10x-ultra-macro-apo-lens-with-coaxial-illumination-for-nikon-z",
-      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/61488-aksen-175mm-f17-5-10x-ultra-macro-apo-coaxial-illumination-version-nikon-z.html"}}
+      "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/61488-aksen-175mm-f17-5-10x-ultra-macro-apo-coaxial-illumination-version-nikon-z.html",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/64647#https://www.venuslens.net/product/laowa-aksen-ultra-macro-apo/"}}
   - {id: "x-laowa-45-f2.8", name: "Laowa Aksen 45mm f/2.8 Macro", kind: lens3, match: "laowa 45 f2.8", ref: 757, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/laowa-aksen-45mm-f-2-8-1-5x-ultra-macro-apo-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/61470-aksen-45mm-f-2-8-1-5x-ultra-macro-apo-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84357/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84357/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/64639#https://www.venuslens.net/product/laowa-aksen-ultra-macro-apo/"}}
   - {id: "x-laowa-18-t1", name: "Laowa Argus 18mm T1 APS-C", kind: lens3, match: "laowa 18 t1", ref: 969, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52259-laowa-argus-s35-cine-18mm-t1---nikon-z-ve1810nzc.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84037/"}}
   - {id: "x-laowa-25-f0.95", name: "Laowa Argus 25mm f/0.95 APS-C", kind: lens3, match: "laowa 25 f0.95", ref: 485, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8149-laowa-argus-25mm-f095-cf-apo-nikon-z-ve2595nz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67798/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67798/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/45944#https://www.venuslens.net/product/laowa-argus-25mm-f-0-95-apsc-apo/"}}
   - {id: "x-laowa-25-t1", name: "Laowa Argus 25mm T1 APS-C", kind: lens3, match: "laowa 25 t1", ref: 969, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52280-laowa-argus-s35-cine-25mm-t1---nikon-z-ve2510nzc.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84042/"}}
   - {id: "x-laowa-28-f1.2", name: "Laowa Argus 28mm f/1.2", kind: lens3, match: "laowa 28 f1.2", ref: 513, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/12188-laowa-venus-optics-argus-28mm-f12-ff-lens-for-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83978/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83978/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/47629#https://www.venuslens.net/product/laowa-argus-28mm-f-1-2-ff/"}}
   - {id: "x-laowa-28-t1", name: "Laowa Argus 28mm T1", kind: lens3, match: "laowa 28 t1", ref: 1709, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52420-laowa-argus-ff-cine-28mm-t1---nikon-z-ve2810nzc.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84053/"}}
   - {id: "x-laowa-33-f0.95", name: "Laowa Argus 33mm f/0.95 APS-C", kind: lens3, match: "laowa 33 f0.95", ref: 464, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/30133-laowa-venus-optics-argus-33mm-f095-apo-cf-lens-for-nikon-z.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/laowa-objektyvas-argus-33mm-f-0-95-cf-aponikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62623/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62623/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/37002#https://www.venuslens.net/product/laowa-argus-33mm-f-0-95-cf-apo/"}}
   - {id: "x-laowa-33-t1", name: "Laowa Argus 33mm T1 APS-C", kind: lens3, match: "laowa 33 t1", ref: 969, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52388-laowa-argus-s35-cine-33mm-t1---nikon-z-ve3310nzc.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84046/"}}
   - {id: "x-laowa-35-f0.95", name: "Laowa Argus 35mm f/0.95", kind: lens3, match: "laowa 35 f0.95", ref: 890, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/29838-laowa-venus-optics-argus-35mm-f095-apo-ff-lens-for-nikon-z.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/laowa-objektyvas-argus-35mm-f-0-95-ffnikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-64132/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-64132/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/39001#https://www.venuslens.net/product/laowa-argus-35mm-f-0-95-ff/"}}
   - {id: "x-laowa-35-t1", name: "Laowa Argus 35mm T1", kind: lens3, match: "laowa 35 t1", ref: 1709, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52512-laowa-argus-ff-cine-35mm-t1---nikon-z-ve3510nzc.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84056/"}}
   - {id: "x-laowa-45-f0.95", name: "Laowa Argus 45mm f/0.95", kind: lens3, match: "laowa 45 f0.95", ref: 495, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/28649-laowa-venus-optics-argus-lens-45-mm-f095-apo-ff-for-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-65785/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-65785/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/41396#https://www.venuslens.net/product/argus-45mm-f-0-95-ff/"}}
   - {id: "x-laowa-45-t1", name: "Laowa Argus 45mm T1", kind: lens3, match: "laowa 45 t1", ref: 1709, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52605-laowa-argus-ff-cine-45mm-t1---nikon-z-ve4510nzc.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84059/"}}
   - {id: "x-laowa-aurogon-lenses-ff-10-50x-supermicro-apo-nikon-z", name: "Laowa Aurogon Lenses FF 10-50x Supermicro APO Nikon Z", kind: lens3, match: "=LAOWA Aurogon Lenses FF 10-50x Supermicro APO Nikon Z | =Laowa Aurogon FF 10-50x NA0.5 supermicro APO - Nikon Z", ref: 1589, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/slr-lenses/51715-laowa-aurogon-lenses-ff-10-50x-supermicro-apo-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83716/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-83716/",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/49135#https://www.venuslens.net/product/laowa-aurogon-ff-10-50x-na0-5-supermicro-apo/"}}
   - {id: "x-laowa-10-f4", name: "Laowa Cookie 10mm f/4", kind: lens3, match: "laowa 10 f4", ref: 408, urls: {
       "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/8135-laowa-10mm-f4-cookie-silver-nikon-z-ve1040nzsil.html",
         "https://www.masterfoto.lv/en/mirrorless-lenses/24153-laowa-venus-optics10mm-f40-cookie-lens-for-nikon-z.html"],
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/laowa-venus-optics-objektyvas-10mm-f-4-cookieblnikon-z",
       "promix": ["https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67594/",
-        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67587/"]}}
+        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67587/"],
+      "laowa": ["https://www.venuslens.net/wp-json/wc/store/v1/products/44475#https://www.venuslens.net/product/laowa-10mm-f-4-cookie/",
+        "https://www.venuslens.net/wp-json/wc/store/v1/products/44476#https://www.venuslens.net/product/laowa-10mm-f-4-cookie/"]}}
   - {id: "x-laowa-15-f5", name: "Laowa Cookie 15mm f/5", kind: lens3, match: "laowa 15 f5", ref: 405, urls: {
       "masterfoto": ["https://www.masterfoto.lv/en/mirrorless-lenses/12897-laowa-15mm-f5-cookie-ff-silver-nikon-z-auto-aperture-ve1550nzaesil.html",
         "https://www.masterfoto.lv/en/mirrorless-lenses/38245-laowa-15mm-f5-cookie-ff-black-nikon-z-auto-aperture-ve1550nzaeblk.html"],
       "promix": ["https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84013/",
-        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84008/"]}}
+        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-84008/"],
+      "laowa": ["https://www.venuslens.net/wp-json/wc/store/v1/products/52550#https://www.venuslens.net/product/laowa-15mm-f-5-cookie-ff/",
+        "https://www.venuslens.net/wp-json/wc/store/v1/products/52551#https://www.venuslens.net/product/laowa-15mm-f-5-cookie-ff/"]}}
   - {id: "x-laowa-27-t2.8-nanomorph", name: "Laowa Nanomorph 27mm T2.8 Anamorphic APS-C", kind: lens3, match: "laowa 27 t2.8 nanomorph", ref: 1099, urls: {
       "masterfoto": ["https://www.masterfoto.lv/en/cinema-video-lenses/49286-laowananomorph27mmt2815xs35-blue---nikon-z-ve2728nzb.html",
         "https://www.masterfoto.lv/en/cinema-video-lenses/49767-laowananomorph27mmt2815xs35-amber---nikon-z-ve2728nza.html",
@@ -1359,71 +1427,89 @@ products:
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-135mm-f1-8-nikon-z.html",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/58365-viltrox-af-135mm-f18-nikon-z-lab-autofocus-lens.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-135mm-1-8-lab-nikon-z-mount",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-75279/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-75279/",
+      "viltrox": "https://viltrox.com/products/af-135mm-f1-8-lab-z.js"}}
   - {id: "x-viltrox-13-f1.4", name: "Viltrox 13mm f/1.4 APS-C", kind: lens3, match: "viltrox 13 f1.4", ref: 462, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-13mm-f1-4-nikon-z.html",
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-13mm-f-1-4-aps-c-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45951-viltrox-z-13-f14-af-nikon-z-mount-aps-c.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-13mm-f1-4-af-nikon-z-mount-aps-c",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67658/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67658/",
+      "viltrox": "https://viltrox.com/products/af-13mmf14-z-mount-aps-c-prime-lens-for-nikon-z.js"}}
   - {id: "x-viltrox-14-f4", name: "Viltrox 14mm f/4", kind: lens3, match: "viltrox 14 f4", ref: 155, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-14mm-f4-0-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76062/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76062/",
+      "viltrox": "https://viltrox.com/products/af-14mm-f4-0-z.js"}}
   - {id: "x-viltrox-15-f1.7", name: "Viltrox 15mm f/1.7 Air", kind: lens3, match: "viltrox 15 f1.7", ref: 207, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-15mm-f1-7-nikon-z-mount.html",
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-15mm-f-1-7-air-z-lens-for-nikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-75871/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-75871/",
+      "viltrox": "https://viltrox.com/products/af-15mm-f1-7-z.js"}}
   - {id: "x-viltrox-16-f1.8", name: "Viltrox 16mm f/1.8", kind: lens3, match: "viltrox 16 f1.8", ref: 539, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-16mm-f-1-8-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/slr-lenses/11607-viltrox-af-16mm-f18-nikon-z-af-1618z.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-16mm-f-1-8-nikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-72053/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-72053/",
+      "viltrox": "https://viltrox.com/products/viltrox-af-16mm-f1-8-z.js"}}
   - {id: "x-viltrox-20-f1.8", name: "Viltrox 20mm f/1.8", kind: lens3, match: "viltrox 20 f1.8", ref: 459, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/5862-viltrox-z-20-f18-mf-nikon-z-mount.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/viltrox-20mm-f1-8-asphnikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-53505/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-53505/",
+      "viltrox": "https://viltrox.com/products/viltrox-20mm-f1-8-full-frame-wide-angle-fixed-prime-lens-for-nikon-z-mount-mirrorless.js"}}
   - {id: "x-viltrox-20-f2.8", name: "Viltrox 20mm f/2.8", kind: lens3, match: "viltrox 20 f2.8", ref: 135, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-20mm-f-2-8-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71448/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71448/",
+      "viltrox": "https://viltrox.com/products/viltrox-af-20mm-f2-8-full-frame-lens-for-nikon-z-mount.js"}}
   - {id: "x-viltrox-23-f1.4", name: "Viltrox 23mm f/1.4 APS-C", kind: lens3, match: "viltrox 23 f1.4", ref: 345, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45358-viltrox-z-23-f14-af-nikon-z-mount-aps-c.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62767/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62767/",
+      "viltrox": "https://viltrox.com/products/viltrox-af-23mm-f1-4-aps-c-lens-for-nikon-z-mount.js"}}
   - {id: "x-viltrox-24-f1.8", name: "Viltrox 24mm f/1.8", kind: lens3, match: "viltrox 24 f1.8", ref: 420, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45216-viltrox-z-24-f18-af-nikon-z-mount.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62764/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62764/",
+      "viltrox": "https://viltrox.com/products/viltrox-af-24mm-f18-z-mount-full-frame-prime-lens.js"}}
   - {id: "x-viltrox-25-f1.7", name: "Viltrox 25mm f/1.7", kind: lens3, match: "viltrox 25 f1.7", ref: 145, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-25mm-f1-7-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-75125/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-75125/",
+      "viltrox": "https://viltrox.com/products/af-25mm-f1-7-z.js"}}
   - {id: "x-viltrox-26-f2.8", name: "Viltrox 26mm f/2.8 EVO", kind: lens3, match: "viltrox 26 f2.8", ref: 279, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-26mm-f-2-8-evo-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/2191-viltrox-af-26mm-f28-evo-for-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-78850/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-78850/",
+      "viltrox": "https://viltrox.com/products/af-26mm-f2-8-z.js"}}
   - {id: "x-viltrox-27-f1.2", name: "Viltrox 27mm f/1.2 Pro", kind: lens3, match: "viltrox 27 f1.2", ref: 544, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-27mm-f-1-2-lens-for-nikon-z",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/placiakampiai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-27mm-f1-2-af-pro-nikon-z-mount",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71718/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71718/",
+      "viltrox": "https://viltrox.com/products/viltrox-af-27mm-f1-2-aps-c-lens-for-nikno-z-mount.js"}}
   - {id: "x-viltrox-28-f1.8", name: "Viltrox 28mm f/1.8", kind: lens3, match: "viltrox 28 f1.8", ref: 380, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-28mm-f-1-8-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/1721-viltrox-af-28mm-f18-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-70588/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-70588/",
+      "viltrox": "https://viltrox.com/products/viltrox-af-28mm-f1-8.js"}}
   - {id: "x-viltrox-28-f4.5", name: "Viltrox 28mm f/4.5", kind: lens3, match: "viltrox 28 f4.5", ref: 130, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/59547-viltrox-af-28mm-f45-nikon-z.html",
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-28mm-f-4-5-lens-for-nikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76545/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76545/",
+      "viltrox": "https://viltrox.com/products/af-28mm-f4-5-z.js"}}
   - {id: "x-viltrox-33-f1.4", name: "Viltrox 33mm f/1.4 APS-C", kind: lens3, match: "viltrox 33 f1.4", ref: 185, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/54522-viltrox-33mm-f14-af-aps-c-for-nikon-z-z-mount-viltroxaf33f14z.html",
       "promix": ["https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-69751/",
-        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62768/"]}}
+        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62768/"],
+      "viltrox": "https://viltrox.com/products/viltrox-af-33mm-f1-4-aps-c-lens-for-nikon-z-mount.js"}}
   - {id: "x-viltrox-35-f1.2", name: "Viltrox 35mm f/1.2 LAB", kind: lens3, match: "viltrox 35 f1.2", ref: 822, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-35mm-f-1-2-lab-z-lens-for-nikon-z",
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-35-mm-f1-2-nikon-z-mount.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76607/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76607/",
+      "viltrox": "https://viltrox.com/products/af-35mm-f1-2-z.js"}}
   - {id: "x-viltrox-35-f1.4", name: "Viltrox 35mm f/1.4 Pro", kind: lens3, match: "viltrox 35 f1.4", ref: 800, urls: {
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-79655/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-79655/",
+      "viltrox": "https://viltrox.com/products/af-35mm-f1-4-z.js"}}
   - {id: "x-viltrox-35-f1.7", name: "Viltrox 35mm f/1.7 Air APS-C", kind: lens3, match: "viltrox 35 f1.7", ref: 172, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-35-mm-f-1-7-nikon-z-mount.html",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/46444-viltrox-af-35mm-f17-air-aps-c-lens-for-nikon-z-mount-af-35f17-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-74146/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-74146/",
+      "viltrox": "https://viltrox.com/products/viltrox-af-35mm-f1-7-aps-c-lens-for-nikon-z-mount.js"}}
   - {id: "x-viltrox-35-f1.8", name: "Viltrox 35mm f/1.8", kind: lens3, match: "viltrox 35 f1.8", ref: 400, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45359-viltrox-z-35-f18-af-nikon-z-mount.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62765/"}}
@@ -1431,47 +1517,59 @@ products:
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-35mm-f-1-8-ii-full-frame-lens-for-nikon-z",
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-35mm-f1-8-nikon-z-evo.html",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/58415-viltrox-af-35mm-f18-ii-evo-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-77712/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-77712/",
+      "viltrox": "https://viltrox.com/products/af-35mm-f1-8-z.js"}}
   - {id: "x-viltrox-40-f1.2", name: "Viltrox 40mm f/1.2 Pro", kind: lens3, match: "viltrox 40 f1.2", ref: 459, urls: {
-      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-40mm-f-1-2-pro-z-lens-for-nikon-z"}}
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-40mm-f-1-2-pro-z-lens-for-nikon-z",
+      "viltrox": "https://viltrox.com/products/af-40mm-f1-2-z.js"}}
   - {id: "x-viltrox-40-f2.5", name: "Viltrox 40mm f/2.5 Air", kind: lens3, match: "viltrox 40 f2.5", ref: 168, urls: {
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71992/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71992/",
+      "viltrox": "https://viltrox.com/products/viltrox-af-40mm-f2-5-z.js"}}
   - {id: "x-viltrox-50-f1.4", name: "Viltrox 50mm f/1.4 Pro", kind: lens3, match: "viltrox 50 f1.4", ref: 539, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/58422-viltrox-af-50mm-f14-pro-nikon-z-full-frame-prime-lens.html",
       "promix": ["https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-77716/",
-        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-77510/"]}}
+        "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-77510/"],
+      "viltrox": "https://viltrox.com/products/af-50mm-f1-4-z.js"}}
   - {id: "x-viltrox-50-f1.8", name: "Viltrox 50mm f/1.8", kind: lens3, match: "viltrox 50 f1.8", ref: 315, urls: {
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62766/"}}
   - {id: "x-viltrox-50-f2", name: "Viltrox 50mm f/2", kind: lens3, match: "viltrox 50 f2", ref: 199, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/46450-viltrox-af-50mm-f20-z-lens-for-nikon-z-mount-cameras-af-5020-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-75336/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-75336/",
+      "viltrox": "https://viltrox.com/products/af-50mm-f2-z.js"}}
   - {id: "x-viltrox-55-f1.8", name: "Viltrox 55mm f/1.8 EVO", kind: lens3, match: "viltrox 55 f1.8", ref: 309, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-55mm-f1-8-nikon-z-evo.html",
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-55mm-f-1-8-full-frame-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/58424-viltrox-af-55mm-f18-for-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-77714/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-77714/",
+      "viltrox": "https://viltrox.com/products/af-55mm-f1-8-z.js"}}
   - {id: "x-viltrox-56-f1.2", name: "Viltrox 56mm f/1.2 Pro APS-C", kind: lens3, match: "viltrox 56 f1.2", ref: 542, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-56mm-f-1-2-pro-aps-c-lens-for-nikon-z",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-56mm-f-1-2-pro-nikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76537/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76537/",
+      "viltrox": "https://viltrox.com/products/af-56mm-f1-2-z.js"}}
   - {id: "x-viltrox-56-f1.4", name: "Viltrox 56mm f/1.4 APS-C", kind: lens3, match: "viltrox 56 f1.4", ref: 205, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-z-56mm-f1-4-af-nikon-z.html",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/45361-viltrox-z-56-f14-af-nikon-z-mount-aps-c.html",
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-56mm-f1-4-af-nikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62769/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-62769/",
+      "viltrox": "https://viltrox.com/products/viltrox-af-56mm-f1-4-aps-c-lens-for-nikon-z-mount.js"}}
   - {id: "x-viltrox-56-f1.7", name: "Viltrox 56mm f/1.7", kind: lens3, match: "viltrox 56 f1.7", ref: 204, urls: {
       "fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/standartiniai-fiksuoto-zidinio-objektyvai/viltrox-objektyvas-af-56mm-f-1-7-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/8233-viltrox-af-56mm-f17-nikon-z-af-5617-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71993/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-71993/",
+      "viltrox": "https://viltrox.com/products/viltrox-af-56mm-f1-7-aps-c-lens-for-nikno-z-mount.js"}}
   - {id: "x-viltrox-75-f1.2", name: "Viltrox 75mm f/1.2 Pro APS-C", kind: lens3, match: "viltrox 75 f1.2", ref: 520, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/26425-viltrox-75mm-f12-af-lens-for-nikon-z.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-70005/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-70005/",
+      "viltrox": "https://viltrox.com/products/viltrox-af-75mm-f1-2-aps-c-lens-for-nikon-z-mount.js"}}
   - {id: "x-viltrox-75-f1.8", name: "Viltrox 75mm f/1.8 EVO", kind: lens3, match: "viltrox 75 f1.8", ref: 289, urls: {
-      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-75mm-f-1-8-evo-lens-for-nikon-z"}}
+      "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-75mm-f-1-8-evo-lens-for-nikon-z",
+      "viltrox": "https://viltrox.com/products/af-75mm-f1-8-z.js"}}
   - {id: "x-viltrox-85-f1.4", name: "Viltrox 85mm f/1.4 Pro", kind: lens3, match: "viltrox 85 f1.4", ref: 542, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-85mm-f-1-4-pro-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/58435-viltrox-af-85mm-f14-pro-for-nikon-z-mount.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76679/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76679/",
+      "viltrox": "https://viltrox.com/products/af-85mm-f1-4-z.js"}}
   - {id: "x-viltrox-85-f1.8", name: "Viltrox 85mm f/1.8", kind: lens3, match: "viltrox 85 f1.8", ref: 382, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-85mm-f1.8-lens-for-nikon-z",
       "masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/44832-viltrox-af-85mm-f18-mk-ii-nikon-z.html"}}
@@ -1481,14 +1579,17 @@ products:
   - {id: "x-viltrox-85-f2", name: "Viltrox 85mm f/2 EVO", kind: lens3, match: "viltrox 85 f2", ref: 244, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-85mm-f2-0-nikon-z-mount.html",
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-85mm-f-2-evo-full-frame-lens-for-nikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76360/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76360/",
+      "viltrox": "https://viltrox.com/products/af-85mm-f2-0-z.js"}}
   - {id: "x-viltrox-90-f2.2", name: "Viltrox 90mm f/2.2 EVO", kind: lens3, match: "viltrox 90 f2.2", ref: 319, urls: {
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-90mm-f-2-2-evo-lens-for-nikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-79649/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-79649/",
+      "viltrox": "https://viltrox.com/products/af-90mm-f2-2-z.js"}}
   - {id: "x-viltrox-9-f2.8", name: "Viltrox 9mm f/2.8 Air APS-C", kind: lens3, match: "viltrox 9 f2.8", ref: 194, urls: {
       "erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-9mm-f2-8-nikon-z.html",
       "camerasdori": "https://camerasdori.com/eu/product/viltrox-af-9mm-f-2-8-air-aps-c-lens-for-nikon-z",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76064/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-76064/",
+      "viltrox": "https://viltrox.com/products/af-9mm-f2-8-z.js"}}
   - {id: "x-voigtlander-35-f2-ultron", name: "Voigtländer 35mm f/2 Ultron Macro", kind: lens3, match: "voigtlander 35 f2 ultron", ref: 748, urls: {
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-67826/"}}
   - {id: "x-voigtlander-50-f2", name: "Voigtländer 50mm f/2", kind: lens3, match: "voigtlander 50 f2", ref: 1100, urls: {
@@ -1612,9 +1713,12 @@ products:
       "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/61506-laowa-aksen-175mm-45mm-interchangeable-bayonet---nikon-z.html"}}
   - {id: "x-laowa-magic-shift-converter-msc-canon-ef-nikon-z", name: "Laowa Magic Shift Converter MSC Canon EF Nikon Z", kind: adapter, match: "=LAOWA Magic Shift Converter MSC Canon EF Nikon Z VEMSCEF2NZ | =Laowa Magic Shift Converter MSC - Canon EF - Nikon Z", ref: 266, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/8192-laowa-magic-shift-converter-msc-canon-ef-nikon-z-vemscef2nz.html",
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/adapteri/item-84096/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/adapteri/item-84096/",
+      "laowa": ["https://www.venuslens.net/wp-json/wc/store/v1/products/61583#https://www.venuslens.net/product/laowa-magic-shift-converter-msc-efz/",
+        "https://www.venuslens.net/wp-json/wc/store/v1/products/46524#https://www.venuslens.net/product/laowa-magic-shift-converter/"]}}
   - {id: "x-laowa-magic-shift-converter-msc-nikon-f-to-nikon-z", name: "Laowa Magic Shift Converter MSC Nikon F to Nikon Z", kind: adapter, match: "=LAOWA Magic Shift Converter MSC Nikon F to Nikon Z", ref: 445, urls: {
-      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/12940-venus-optics-laowa-magic-shift-converter-lwmsc-14x-bayonet-adapter--nikon-f--nikon-z.html"}}
+      "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/12940-venus-optics-laowa-magic-shift-converter-lwmsc-14x-bayonet-adapter--nikon-f--nikon-z.html",
+      "laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/46525#https://www.venuslens.net/product/laowa-magic-shift-converter/"}}
   - {id: "x-laowa-nanomorph-27mm-t2-8-main-ms-bajonets-for-nikon-z", name: "Laowa Nanomorph 27mm T2.8 maināms bajonets for Nikon Z", kind: adapter, match: "=Laowa Nanomorph 27mm T2.8 Interchangeable Bayonet for Nikon Z", ref: 66, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/53321-laowa-nanomorph-27mmt28interchangeablebayonet---nikon-z-veib2728nz.html"}}
   - {id: "x-laowa-nanomorph-35mm-t2-4-main-ms-bajonets-nikon-z", name: "Laowa Nanomorph 35MM T2.4 maināms bajonets - Nikon Z", kind: adapter, match: "=LAOWA NANOMORPH 35MM T2.4 INTERCHANGEABLEBAYONET - NIKON Z VEIB3524NZ", ref: 66, urls: {
@@ -1770,15 +1874,20 @@ products:
   - {id: "x-urth-lens-mount-adapter-compatible-with-sony-a-minolta-af-le", name: "Urth Lens Mount Adapter: Compatible with Sony A (Minolta AF) Lens to Nikon Z Camera Body", kind: adapter, match: "=Urth Lens Mount Adapter: Compatible with Sony A (Minolta AF) Lens to Nikon Z Camera Body ULMA A Z", ref: 61, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/47916-urth-lens-mount-adapter-compatible-with-sony-a-minolta-af-lens-to-nikon-z-camera-body-ulma-a-z.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/adapteri/item-69683/"}}
-  - {id: "x-viltrox-dg-z-extension-tube-set-12-24mm-nikon-z", name: "Viltrox DG-Z Extension Tube set 12/24mm Nikon Z", kind: adapter, match: "=Viltrox DG-Z Extension Tube set 12/24mm Nikon Z", ref: 60, urls: {
-      "masterfoto": "https://www.masterfoto.lv/en/macro-photography/19690-viltrox-dgz-extension-tube-set-1224mm-nikon-z.html"}}
+  - {id: "x-viltrox-dg-z-extension-tube-set-12-24mm-nikon-z", name: "Viltrox DG-Z Extension Tube set 12/24mm Nikon Z", kind: adapter, match: "=Viltrox DG-Z Extension Tube set 12/24mm Nikon Z | =Viltrox DG-Z AF Macro Extension Tube Ring", ref: 60, urls: {
+      "masterfoto": "https://www.masterfoto.lv/en/macro-photography/19690-viltrox-dgz-extension-tube-set-1224mm-nikon-z.html",
+      "viltrox": "https://viltrox.com/products/viltrox-dg-z-brass-bayonet-auto-focus-af-macro-extension-tube-ring-set-12mm-24mm-for-nikon-z6-z7-z50-z-mount-mirrorless-camera.js"}}
   - {id: "x-viltrox-e-z-af-lens-mount-adapter", name: "Viltrox E-Z AF Lens Mount Adapter", kind: adapter, match: "=Viltrox E-Z AF Lens Mount Adapter", ref: 98, urls: {
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/adapteri/item-76155/"}}
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/adapteri/item-76155/",
+      "viltrox": "https://viltrox.com/products/viltrox-e-z-af-lens-adapter.js"}}
   - {id: "x-viltrox-ef-z-autofocus-adapter-for-nikon-z6-z7", name: "Viltrox EF-Z Autofocus Adapter for Nikon Z6/Z7", kind: adapter, match: "=Viltrox EF-Z Autofocus Adapter for Nikon Z6/Z7 | =VILTROX EF-Z Adapter Canon EF to Nikon Z Body / for Z6 , Z7 ( FTZ )", ref: 195, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/32697-viltrox-efz-autofocus-adapter-voor-nikon-z6z7.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/adapteri/item-56931/"}}
-  - {id: "x-viltrox-nf-z-auto-focus-mount-adapter-nikon-f-nikon-z-ftz", name: "Viltrox NF-Z Auto Focus Mount Adapter / Nikon F - Nikon-Z / FTZ", kind: adapter, match: "=Viltrox NF-Z Auto Focus Mount Adapter / Nikon F - Nikon-Z / FTZ", ref: 140, urls: {
-      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/adapteri/item-66955/"}}
+  - {id: "x-viltrox-nf-z-auto-focus-mount-adapter-nikon-f-nikon-z-ftz", name: "Viltrox NF-Z Auto Focus Mount Adapter / Nikon F - Nikon-Z / FTZ", kind: adapter, match: "=Viltrox NF-Z Auto Focus Mount Adapter / Nikon F - Nikon-Z / FTZ | =Viltrox NF-Z AF F-mount Adapter", ref: 140, urls: {
+      "promix": "https://www.pro-mix.lv/lv/foto/objektivi/adapteri/item-66955/",
+      "viltrox": "https://viltrox.com/products/nf-z-auto-focus-f-mount-to-nikon-z-camera-mount-adapter.js"}}
   - {id: "x-viltrox-speed-booster-ef-z2", name: "Viltrox Speed Booster EF Z2", kind: adapter, match: "=Viltrox Speed Booster EF Z2 | =Viltrox Speed Booster EF-Z2 / Canon EF to Nikon Z Body / for Z6 , Z7", ref: 245, urls: {
       "masterfoto": "https://www.masterfoto.lv/en/adapters-for-lens/44440-viltrox-speed-booster-efz2-for-nikon-z-cameras.html",
       "promix": "https://www.pro-mix.lv/lv/foto/objektivi/adapteri/item-61927/"}}
+  - {id: "x-viltrox-tc-2-0x-teleconverter-for-nikon", name: "Viltrox TC-2.0X Teleconverter for Nikon", kind: adapter, match: "=Viltrox TC-2.0X Teleconverter for Nikon", ref: 262, urls: {
+      "viltrox": "https://viltrox.com/products/tc-2-0x-teleconverter-for-nikon.js"}}

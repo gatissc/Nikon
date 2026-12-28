@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-27T16:03:50+00:00",
+ "last_run": "2026-12-28T05:27:10+00:00",
  "errors": [
   {
    "product": "s-tamron-150-500-f5-6.7",
@@ -57,14 +57,19 @@
    "error": "cena nav norādīta (0 €)"
   },
   {
-   "product": "z35-f1.4",
-   "shop": "camerasdori",
-   "error": "lapa nav atrasta (HTTP 500)"
+   "product": "s-zeiss-135-f2.8-batis",
+   "shop": "promix",
+   "error": "lapā ir cita prece: Zeiss Batis 135mm f/2.8"
   },
   {
-   "product": "c-laowa-9-f2.8",
-   "shop": "camerasdori",
-   "error": "lapa nav atrasta (HTTP 500)"
+   "product": "s-zeiss-18-f2.8-batis",
+   "shop": "promix",
+   "error": "lapā ir cita prece: Zeiss Batis 18mm f/2.8"
+  },
+  {
+   "product": "s-zeiss-40-f2-batis",
+   "shop": "promix",
+   "error": "lapā ir cita prece: Zeiss Batis 40mm f/2.0 CF"
   },
   {
    "product": "s-a7cr",
@@ -177,7 +182,7 @@
   "s-55-210-f4.5-6.3/masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/20708-sony-e-55-210mm-f45-63-oss-lens-for-e-mount-cameras-sel55210s.html",
   "s-16-50-f3.5-5.6-ii/masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/9329-sony-e-pz-16-50mm-f35-56-oss-ii-lens.html",
   "s-7artisans-35-f0.95/masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/42800-7artisans-35mm-f095-sony-e-mount.html",
-  "s-laowa-10-18-f4.5-5.6/masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/38804-laowa-lens-c-dreamer-10-18-mm-f-45-56-for-sony-e.html",
+  "s-laowa-10-18-f4.5-5.6/masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/32928-laowa-10-18mm-f45-56-fe-zoom-for-sony-e.html",
   "s-laowa-105-f2/masterfoto": "https://www.masterfoto.lv/en/mirrorless-lenses/38504-laowa-lens-105mm-f-20-smooth-trans-focus-for-sony-e.html",
   "s-laowa-12-t2.9/masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/52360-laowa-12mm-t29-lite-zero-d-vv-cine-lens-sony-fe.html",
   "s-laowa-15-t2.1/masterfoto": "https://www.masterfoto.lv/en/cinema-video-lenses/14889-laowa-15-mm-t21-zerod-cine-for-sony-e.html",
@@ -211,7 +216,7 @@
   "s-laowa-15-t2.1/fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/filmavimo-objektyvaivdsl/laowa-15mm-t-2-1-zero-d-cinesony-fe-feet",
   "s-laowa-24-f14/fotofoto": "https://www.fotofoto.lt/objektyvai-ir-aksesuarai/objektyvai-sisteminiams-fotoaparatams/makro-objektyvai/laowa-objektyvas-24mm-f-14-macro-probesony-fe",
   "c-70-200-f2.8-z/erhardt": "https://www.foto-erhardt.de/objektive/canon-objektive/rf-objektive/canon-rf-70-200mm-f2-8-l-is-usm-z-weiss.html",
-  "c-18-45-f4.5-6.3/erhardt": "https://www.foto-erhardt.de/objektive/canon-objektive/rf-objektive/canon-rf-s-18-45mm-f4-5-6-3-is-stm.html",
+  "c-18-45-f4.5-6.3/erhardt": "https://www.foto-erhardt.de/objektive/canon-objektive/rf-objektive/canon-rf-s-18-45mm-f4-5-6-3-is-stm-bulk.html",
   "s-a7c-ii/erhardt": "https://www.foto-erhardt.de/kameras/systemkameras/sony-systemkameras/sony-alpha-ilce-7c-ii-gehaeuse-silber.html",
   "s-a7cr/erhardt": "https://www.foto-erhardt.de/kameras/systemkameras/sony-systemkameras/sony-alpha-ilce-7cr-gehaeuse-schwarz.html",
   "s-100-f2.8/erhardt": "https://www.foto-erhardt.de/objektive/sony-e-objektive/sony-sel-fe-100mm-f2-8-stf-gm-oss.html",

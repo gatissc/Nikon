@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-30T05:15:23+00:00",
+ "last_run": "2026-12-31T05:14:53+00:00",
  "errors": [
   {
    "product": "s-tamron-150-500-f5-6.7",
@@ -47,6 +47,11 @@
    "error": "lapā nav schema.org cenas"
   },
   {
+   "product": "x-megadap-etz21-autofokus-adapter-nikon-z-sony-fe-mount",
+   "shop": "promix",
+   "error": "cena nav norādīta (0 €)"
+  },
+  {
    "product": "s-7artisans-60-f2.8",
    "shop": "promix",
    "error": "cena nav norādīta (0 €)"
@@ -82,6 +87,11 @@
    "error": "lapā ir cita prece: Zeiss Batis 40mm f/2.0 CF"
   },
   {
+   "product": "z70",
+   "shop": "camerasdori",
+   "error": "lapa nav atrasta (HTTP 404)"
+  },
+  {
    "product": "x-thypoch-24-50-f2.8",
    "shop": "camerasdori",
    "error": "lapa nav atrasta (HTTP 404)"
@@ -90,6 +100,51 @@
    "product": "s-a7cr",
    "shop": "camerasdori",
    "error": "neticama cena 1649.00 € (gaidīts 1665-8138 €)"
+  },
+  {
+   "product": "x-laowa-10-18-f4.5-5.6",
+   "shop": "laowa",
+   "error": "nav savienojuma (ReadTimeout)"
+  },
+  {
+   "product": "x-laowa-100-f2.8",
+   "shop": "laowa",
+   "error": "nav savienojuma (ReadTimeout)"
+  },
+  {
+   "product": "x-laowa-100-f2.8-ts",
+   "shop": "laowa",
+   "error": "nav savienojuma (ReadTimeout)"
+  },
+  {
+   "product": "x-laowa-10-f2.8-af",
+   "shop": "laowa",
+   "error": "nav savienojuma (ReadTimeout)"
+  },
+  {
+   "product": "x-laowa-10-f2.8-mf",
+   "shop": "laowa",
+   "error": "nav savienojuma (ReadTimeout)"
+  },
+  {
+   "product": "x-laowa-11-f4.5",
+   "shop": "laowa",
+   "error": "nav savienojuma (ReadTimeout)"
+  },
+  {
+   "product": "x-laowa-12-24-f5.6",
+   "shop": "laowa",
+   "error": "nav savienojuma (ReadTimeout)"
+  },
+  {
+   "product": "x-laowa-12-24-f5.6-shift",
+   "shop": "laowa",
+   "error": "nav savienojuma (ReadTimeout)"
+  },
+  {
+   "product": "x-laowa-12-f2.8-af-lite",
+   "shop": "laowa",
+   "error": "nav savienojuma (ReadTimeout)"
   }
  ],
  "chosen": {
@@ -143,7 +198,7 @@
   "x-viltrox-33-f1.4/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-69751/",
   "x-viltrox-50-f1.4/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-77716/",
   "x-techart-tze-02-bayonet-adapter-sony-e-nikon-z/promix": "https://www.pro-mix.lv/lv/foto/objektivi/adapteri/item-69989/",
-  "zf/dateks": "https://dateks.lv/cenas/digitalas-kameras/1461255-nikon-z-f-body-srebrny",
+  "zf/dateks": "https://dateks.lv/cenas/digitalas-kameras/1159453-nikon-zf-body",
   "x-laowa-11-f4.5/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/61486#https://www.venuslens.net/product/laowa-11mm-f-4-5-ff-rl-copy-2/",
   "x-laowa-15-t2.1/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/61627#https://www.venuslens.net/product/laowa-15mm-t2-1-zero-d-cine-zm/",
   "x-laowa-65-t2.9/laowa": "https://www.venuslens.net/wp-json/wc/store/v1/products/61605#https://www.venuslens.net/product/laowa-65mm-t2-9-2x-macro-apo-cine-xz/",
@@ -162,7 +217,7 @@
   "s-samyang-24-f1.8-af/mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=samyang-af-24mm-f-1-8-sony-fe-full-frame-aps-c",
   "s-sigma-35-f1.4-hsm/mpphoto": "https://mpphoto.lv/wp-json/wc/store/v1/products?slug=sigma-af-35mm-f-1-4-dg-hsm-art-sony-e-mount-2",
   "c-r5-ii/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/9806-canon-eos-r5-mark-ii-body.html",
-  "c-r50/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/15236-canon-eos-r50-mirrorless-camera-body-white-242mp-4k-5812c002.html",
+  "c-r50/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/48613-canon-eos-r50-mirrorless-camera-body-242mp-uhd-4k-15fps.html",
   "c-r6-ii/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/23964-canon-eos-r6-mark-ii-body.html",
   "c-r6-iii/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/59762-canon-eos-r6-mark-iii-body-v5-eu26.html",
   "c-r6-v/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/60099-canon-eos-r6-v-full-frame-325mp-7k-raw-open-gate-4k-120p-ibis-lp-e6p.html",
@@ -186,7 +241,7 @@
   "s-a7-iv/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/43157-sony-a7-iv-body-33mp-4k-60p-422-iso-51200.html",
   "s-a7-v/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/59911-sony-a7-v-body-mirrorless-digital-camera-ilce7m5b.html",
   "s-a7c/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/41950-sony-a7c-body-silver--ilce7cs--7c--alpha-7c.html",
-  "s-a7c-ii/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/57260-sony-a7c-ii-body-black-ilce-7cm2b-7c-alpha-7c-ii.html",
+  "s-a7c-ii/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/57261-sony-a7c-ii-body-silver-ilce-7cm2s-7c-alpha-7c-ii.html",
   "s-a7r-iv/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/39057-sony-a7r-mark-iv-a-body-black-ilce7rm4ab.html",
   "s-a7s-iii/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/41146-sony-a7s-mark-iii-body-black-7s-mark-iii-alpha-7s-mark-iii-a7s-iii.html",
   "s-zv-1-ii/masterfoto": "https://www.masterfoto.lv/en/mirrorless-cameras/29967-sony-zv-1-ii-vlog-camera-body-black---zv1m2b-zv1m2b.html",
@@ -370,7 +425,7 @@
   "s-viltrox-35-f1.2/center": "https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Objektivi/#https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Objektivi/10925-AF-35mm-F-1-2-LAB-N-Sony-E-mount-pilna-kadra-objek"
  },
  "usd": {
-  "rate": 1.0662,
-  "date": "2026-12-29"
+  "rate": 1.0597,
+  "date": "2026-12-30"
  }
 }

@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-31T05:14:53+00:00",
+ "last_run": "2027-01-01T05:16:49+00:00",
  "errors": [
   {
    "product": "s-tamron-150-500-f5-6.7",
@@ -32,6 +32,11 @@
    "error": "lapā nav schema.org cenas"
   },
   {
+   "product": "z70-200-f2.8",
+   "shop": "erhardt",
+   "error": "lapā nav schema.org cenas"
+  },
+  {
    "product": "c-r",
    "shop": "erhardt",
    "error": "lapā nav schema.org cenas"
@@ -43,6 +48,11 @@
   },
   {
    "product": "s-tamron-20-40-f2.8",
+   "shop": "erhardt",
+   "error": "lapā nav schema.org cenas"
+  },
+  {
+   "product": "s-viltrox-35-f1.7",
    "shop": "erhardt",
    "error": "lapā nav schema.org cenas"
   },
@@ -100,51 +110,6 @@
    "product": "s-a7cr",
    "shop": "camerasdori",
    "error": "neticama cena 1649.00 € (gaidīts 1665-8138 €)"
-  },
-  {
-   "product": "x-laowa-10-18-f4.5-5.6",
-   "shop": "laowa",
-   "error": "nav savienojuma (ReadTimeout)"
-  },
-  {
-   "product": "x-laowa-100-f2.8",
-   "shop": "laowa",
-   "error": "nav savienojuma (ReadTimeout)"
-  },
-  {
-   "product": "x-laowa-100-f2.8-ts",
-   "shop": "laowa",
-   "error": "nav savienojuma (ReadTimeout)"
-  },
-  {
-   "product": "x-laowa-10-f2.8-af",
-   "shop": "laowa",
-   "error": "nav savienojuma (ReadTimeout)"
-  },
-  {
-   "product": "x-laowa-10-f2.8-mf",
-   "shop": "laowa",
-   "error": "nav savienojuma (ReadTimeout)"
-  },
-  {
-   "product": "x-laowa-11-f4.5",
-   "shop": "laowa",
-   "error": "nav savienojuma (ReadTimeout)"
-  },
-  {
-   "product": "x-laowa-12-24-f5.6",
-   "shop": "laowa",
-   "error": "nav savienojuma (ReadTimeout)"
-  },
-  {
-   "product": "x-laowa-12-24-f5.6-shift",
-   "shop": "laowa",
-   "error": "nav savienojuma (ReadTimeout)"
-  },
-  {
-   "product": "x-laowa-12-f2.8-af-lite",
-   "shop": "laowa",
-   "error": "nav savienojuma (ReadTimeout)"
   }
  ],
  "chosen": {
@@ -293,9 +258,9 @@
   "s-35-f1.8/erhardt": "https://www.foto-erhardt.de/objektive/sony-e-objektive/sony-sel-35mm-1-8.html",
   "s-50-f1.8/erhardt": "https://www.foto-erhardt.de/objektive/sony-e-objektive/sony-fe-50mm-f1-8-prime-sel-50f18f.html",
   "s-sigma-20-f2/erhardt": "https://www.foto-erhardt.de/objektive/sigma-objektive/sigma-20mm-f2-dg-c-sony-e-mount-schwarz.html",
-  "s-sigma-24-f3.5/erhardt": "https://www.foto-erhardt.de/objektive/sigma-objektive/sigma-24mm-f3-5-dg-c-sony-e-mount-schwarz.html",
+  "s-sigma-24-f3.5/erhardt": "https://www.foto-erhardt.de/objektive/sigma-objektive/fuer-sony-e/sigma-24mm-f3-5-dg-dn-c-sony-e.html",
   "s-sigma-45-f2.8/erhardt": "https://www.foto-erhardt.de/objektive/sigma-objektive/sigma-45mm-f2-8-dg-c-sony-e-mount-schwarz.html",
-  "s-sigma-65-f2/erhardt": "https://www.foto-erhardt.de/objektive/sigma-objektive/sigma-65mm-f2-dg-c-sony-e-mount-schwarz.html",
+  "s-sigma-65-f2/erhardt": "https://www.foto-erhardt.de/objektive/sigma-objektive/fuer-sony-e/sigma-65mm-f2-dg-dn-c-sony-e.html",
   "s-viltrox-26-f2.8/erhardt": "https://www.foto-erhardt.de/objektive/viltrox-objektive/viltrox-af-26mm-f-2-8-fe-evo-e-mount.html",
   "s-voigtlander-35-f1.2/erhardt": "https://www.foto-erhardt.de/objektive/voigtlaender-objektive/voigtlaender-nokton-se-35mm-f1-2-e-mount-asphaerisch-schwarz.html",
   "c-50-f1.8/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-60889/",
@@ -356,7 +321,7 @@
   "s-samyang-35-f1.4-ii-af/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-65023/",
   "s-samyang-35-f1.8-af/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-77589/",
   "s-samyang-50-f1.4-ii-af/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-64041/",
-  "s-samyang-12-f2-mf/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-35484/",
+  "s-samyang-12-f2-mf/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-35483/",
   "s-samyang-14-f2.8-mf/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-59543/",
   "s-samyang-85-f1.4-mf/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-59548/",
   "s-samyang-8-f2.8-ii-mf/promix": "https://www.pro-mix.lv/lv/foto/objektivi/hibridkameru-objektivi/item-35455/",
@@ -425,7 +390,7 @@
   "s-viltrox-35-f1.2/center": "https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Objektivi/#https://center.lv/lv/sony/Fotokameras-Videokameras-un-Optika/Objektivi/10925-AF-35mm-F-1-2-LAB-N-Sony-E-mount-pilna-kadra-objek"
  },
  "usd": {
-  "rate": 1.0597,
-  "date": "2026-12-30"
+  "rate": 1.0585,
+  "date": "2026-12-31"
  }
 }
